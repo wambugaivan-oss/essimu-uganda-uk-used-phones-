@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /api/product-feed.xml
 Disallow: /api/
 Disallow: /admin.html
 

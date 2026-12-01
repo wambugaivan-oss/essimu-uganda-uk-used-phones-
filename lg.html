@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/assets/js/shell.js"></script>
 <title>Essimu, Computer, TV ne Gadgets | Essimu Uganda (Mu Luganda)</title>
 <meta name="description" content="Noonya essimu, ba computer, laptop, TV ne gadgets endala ku Essimu Uganda — empya (Brand New) oba ez'e Bungereza ezaakozesebwa (UK Used) ku muwendo ogusaanira ggwe. Tukubirire ku WhatsApp leero.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://essimuuganda.site/lg/">
 <link rel="alternate" hreflang="lg" href="https://essimuuganda.site/lg/">
 <link rel="alternate" hreflang="en" href="https://essimuuganda.site/">
+<link rel="alternate" hreflang="x-default" href="https://essimuuganda.site/">
 <link rel="alternate" hreflang="x-default" href="https://essimuuganda.site/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Essimu, Computer, TV ne Gadgets | Essimu Uganda">
@@ -162,6 +164,9 @@ html[data-theme="light"] .footer-brand img.logo-on-light{display:block;}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:768px){.nav-right .nav-wa,.nav-right .theme-toggle{display:none;}.nav-ham{display:flex;}.section{padding:14px 6% 48px;}.content-block{padding:22px 20px;}}
 @media(max-width:480px){.footer-grid{grid-template-columns:1fr;}.hero{padding:110px 6% 40px;}.content-block h2{font-size:1.15rem;}}
+.mobile-nav{overflow-y:auto;}
+.mobile-nav.open{z-index:1100;}
+.mobile-nav .menu-theme{margin-top:16px;flex-shrink:0;background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px;font-family:var(--font-body);font-size:.85rem;font-weight:600;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -196,6 +201,7 @@ html[data-theme="light"] .footer-brand img.logo-on-light{display:block;}
   <a href="#okutereeza" onclick="closeMobileNav()">🔧 Okutereeza</a>
   <a href="/" onclick="closeMobileNav()">🇬🇧 Mu Icungereza</a>
   <a href="https://wa.me/256756922058" target="_blank" style="color:var(--green);">📲 WhatsApp</a>
+  <button class="menu-theme" type="button" data-theme-toggle>Kyuusa endabika</button>
 </div>
 
 <!-- HERO -->
@@ -403,6 +409,7 @@ html[data-theme="light"] .footer-brand img.logo-on-light{display:block;}
       <a href="/accessories.html">Accessories</a>
       <a href="/repair.html">Okutereeza</a>
       <a href="/wholesale.html">Wholesale</a>
+      <a href="/installments.html">Weekly Installments</a>
       <a href="/terms.html">Terms &amp; Conditions</a>
     </div>
     <div class="footer-col">
