@@ -1,0 +1,11 @@
+-- APPLIED 2026-12-01 to project ptlciktuhfmmbrgmowid (approved by the site owner).
+-- Record of a one-off data correction. Nothing was deleted. Do not re-run.
+--  * ids 151,152,57,58,281,282 (duplicate copies) set active=false
+--  * ids 1-6 (kept originals) given the series name from their twin (it was empty)
+--  * id 1155 (Galaxy S26 Ultra, price 0, stock 0) set active=false
+--  * id 261 (iPhone 13 UK Used 128GB) wholesale_price cleared; it was 1950000 (above retail 900000)
+
+-- ROLLBACK (run by hand only if needed):
+-- update public.products set active = true where id in (151,152,57,58,281,282,1155);
+-- update public.products set series = null where id in (1,2,3,4,5,6);
+-- update public.products set wholesale_price = 1950000 where id = 261;
