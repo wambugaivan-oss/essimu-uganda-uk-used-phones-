@@ -1,0 +1,540 @@
+// ============================================================
+// ESSIMU UGANDA — PRODUCT CATALOGUE (shared logic)
+// assets/js/catalogue.js
+//
+// One place for turning rows from the Supabase `products` table
+// into what the site shows: names, prices, specs, links, search.
+//
+// Classic script on purpose: it works with a plain <script> tag
+// in the browser (window.EssimuCatalogue) and can also be
+// imported by the serverless functions in /api
+// (globalThis.EssimuCatalogue). It has no dependencies, so pages
+// that use it do not need to download the Supabase library just
+// to read products.
+//
+// Only the PUBLISHABLE key is used here. Never add a secret or
+// service-role key to this file.
+// ============================================================
+(function (root) {
+  'use strict';
+
+  const SUPABASE_URL = 'https://ptlciktuhfmmbrgmowid.supabase.co';
+  const PUBLISHABLE_KEY = 'sb_publishable_lBRCkzGE-erx7XgD3NhPag_3znsuUju';
+  const SITE_URL = 'https://essimuuganda.site';
+  const WHATSAPP = '256756922058';
+
+  const COLUMNS = 'id,brand,model,category,condition,storage,ram,colour,price,price_max,' +
+    'original_price,stock,specs,description,series,featured,is_hot_deal,image_url,updated_at';
+
+  // Photos the homepage already used before it moved to the database.
+  // A photo uploaded in the admin dashboard (image_url) always wins.
+  // These are linked from a third-party site and should be replaced
+  // with Essimu Uganda's own photos over time.
+  const LEGACY_PHOTO_BASE = 'https://fdn2.gsmarena.com/vv/bigpic/';
+  const LEGACY_PHOTOS = {
+    'samsung galaxy s7 edge': 'samsung-galaxy-s7-edge',
+    'samsung galaxy s7': 'samsung-galaxy-s7',
+    'samsung galaxy s8': 'samsung-galaxy-s8',
+    'samsung galaxy s8 plus': 'samsung-galaxy-s8plus',
+    'samsung galaxy s9': 'samsung-galaxy-s9',
+    'samsung galaxy s9 plus': 'samsung-galaxy-s9plus',
+    'samsung galaxy s10e': 'samsung-galaxy-s10e',
+    'samsung galaxy s10': 'samsung-galaxy-s10',
+    'samsung galaxy s10 plus': 'samsung-galaxy-s10plus',
+    'samsung galaxy s10 5g': 'samsung-galaxy-s10-5g',
+    'samsung galaxy s20': 'samsung-galaxy-s20',
+    'samsung galaxy s20 plus': 'samsung-galaxy-s20plus-5g',
+    'samsung galaxy s20 ultra': 'samsung-galaxy-s20-ultra-5g',
+    'samsung galaxy s20 fe': 'samsung-galaxy-s20-fe',
+    'samsung galaxy s21': 'samsung-galaxy-s21-5g',
+    'samsung galaxy s21 plus': 'samsung-galaxy-s21-plus-5g',
+    'samsung galaxy s21 ultra': 'samsung-galaxy-s21-ultra-5g',
+    'samsung galaxy s21 fe': 'samsung-galaxy-s21-fe-5g',
+    'samsung galaxy s22': 'samsung-galaxy-s22-5g',
+    'samsung galaxy s22 plus': 'samsung-galaxy-s22-plus-5g',
+    'samsung galaxy s22 ultra': 'samsung-galaxy-s22-ultra-5g',
+    'samsung galaxy s23': 'samsung-galaxy-s23',
+    'samsung galaxy s23 plus': 'samsung-galaxy-s23-plus',
+    'samsung galaxy s23 ultra': 'samsung-galaxy-s23-ultra',
+    'samsung galaxy s23 fe': 'samsung-galaxy-s23-fe',
+    'samsung galaxy s24': 'samsung-galaxy-s24',
+    'samsung galaxy s24 plus': 'samsung-galaxy-s24-plus',
+    'samsung galaxy s24 ultra': 'samsung-galaxy-s24-ultra',
+    'samsung galaxy s24 fe': 'samsung-galaxy-s24-fe',
+    'samsung galaxy s25': 'samsung-galaxy-s25',
+    'samsung galaxy s25 plus': 'samsung-galaxy-s25-plus',
+    'samsung galaxy s25 ultra': 'samsung-galaxy-s25-ultra-sm-s938',
+    'samsung galaxy s25 edge': 'samsung-galaxy-s25-edge',
+    'samsung galaxy s26': 'samsung-galaxy-s26',
+    'samsung galaxy s26 plus': 'samsung-galaxy-s26-plus',
+    'samsung galaxy s26 ultra': 'samsung-galaxy-s26-ultra',
+    'apple iphone x': 'apple-iphone-x',
+    'apple iphone xs': 'apple-iphone-xs',
+    'apple iphone xs max': 'apple-iphone-xs-max',
+    'apple iphone xr': 'apple-iphone-xr',
+    'apple iphone 11': 'apple-iphone-11',
+    'apple iphone 11 pro': 'apple-iphone-11-pro',
+    'apple iphone 11 pro max': 'apple-iphone-11-pro-max',
+    'apple iphone 12 mini': 'apple-iphone-12-mini',
+    'apple iphone 12': 'apple-iphone-12',
+    'apple iphone 12 pro': 'apple-iphone-12-pro',
+    'apple iphone 12 pro max': 'apple-iphone-12-pro-max',
+    'apple iphone 13 mini': 'apple-iphone-13-mini',
+    'apple iphone 13': 'apple-iphone-13',
+    'apple iphone 13 pro': 'apple-iphone-13-pro',
+    'apple iphone 13 pro max': 'apple-iphone-13-pro-max',
+    'apple iphone 14': 'apple-iphone-14',
+    'apple iphone 14 plus': 'apple-iphone-14-plus',
+    'apple iphone 14 pro': 'apple-iphone-14-pro',
+    'apple iphone 14 pro max': 'apple-iphone-14-pro-max',
+    'apple iphone 15': 'apple-iphone-15',
+    'apple iphone 15 plus': 'apple-iphone-15-plus',
+    'apple iphone 15 pro': 'apple-iphone-15-pro',
+    'apple iphone 15 pro max': 'apple-iphone-15-pro-max',
+    'apple iphone 16': 'apple-iphone-16',
+    'apple iphone 16 plus': 'apple-iphone-16-plus',
+    'apple iphone 16 pro': 'apple-iphone-16-pro',
+    'apple iphone 16 pro max': 'apple-iphone-16-pro-max',
+    'apple iphone 16e': 'apple-iphone-16e',
+    'apple iphone 17': 'apple-iphone-17',
+    'apple iphone 17 air': 'apple-iphone-17-air',
+    'apple iphone 17 pro': 'apple-iphone-17-pro',
+    'apple iphone 17 pro max': 'apple-iphone-17-pro-max',
+    'google pixel 3': 'google-pixel-3',
+    'google pixel 3 xl': 'google-pixel-3-xl',
+    'google pixel 3a': 'google-pixel-3a',
+    'google pixel 4': 'google-pixel-4',
+    'google pixel 4 xl': 'google-pixel-4-xl',
+    'google pixel 4a': 'google-pixel-4a',
+    'google pixel 5': 'google-pixel-5',
+    'google pixel 5a': 'google-pixel-5a',
+    'google pixel 6': 'google-pixel-6',
+    'google pixel 6 pro': 'google-pixel-6-pro',
+    'google pixel 6a': 'google-pixel-6a',
+    'google pixel 7': 'google-pixel-7',
+    'google pixel 7 pro': 'google-pixel-7-pro',
+    'google pixel 7a': 'google-pixel-7a',
+    'google pixel 8': 'google-pixel-8',
+    'google pixel 8 pro': 'google-pixel-8-pro',
+    'google pixel 8a': 'google-pixel-8a',
+    'google pixel 9': 'google-pixel-9',
+    'google pixel 9 pro': 'google-pixel-9-pro',
+    'google pixel 9 pro xl': 'google-pixel-9-pro-xl',
+    'google pixel 9 pro fold': 'google-pixel-9-pro-fold',
+    'google pixel 10': 'google-pixel-10',
+    'google pixel 10 pro': 'google-pixel-10-pro',
+    'google pixel 10 pro xl': 'google-pixel-10-pro-xl',
+    'oppo find x8 pro': 'oppo-find-x8-pro',
+    'oppo reno 12 pro': 'oppo-reno12-pro',
+    'oppo a3 pro': 'oppo-a3-pro',
+    'redmi note 14 pro plus': 'xiaomi-redmi-note-14-pro-plus',
+    'redmi 14c 5g': 'xiaomi-redmi-14c',
+    'tecno phantom v fold2': 'tecno-phantom-v-fold2',
+    'infinix note 40 pro plus': 'infinix-note-40-pro-plus',
+    'samsung galaxy buds3 pro': 'samsung-galaxy-buds3-pro',
+    'samsung galaxy a05': 'samsung-galaxy-a05',
+    'samsung galaxy a05s': 'samsung-galaxy-a05s',
+    'samsung galaxy a06': 'samsung-galaxy-a06',
+    'samsung galaxy a07': 'samsung-galaxy-a07',
+    'samsung galaxy a13': 'samsung-galaxy-a13',
+    'samsung galaxy a13 5g': 'samsung-galaxy-a13-5g',
+    'samsung galaxy a14': 'samsung-galaxy-a14',
+    'samsung galaxy a14 5g': 'samsung-galaxy-a14-5g',
+    'samsung galaxy a15': 'samsung-galaxy-a15',
+    'samsung galaxy a15 5g': 'samsung-galaxy-a15-5g',
+    'samsung galaxy a17': 'samsung-galaxy-a17',
+    'samsung galaxy a21': 'samsung-galaxy-a21',
+    'samsung galaxy a21s': 'samsung-galaxy-a21s',
+    'samsung galaxy a22': 'samsung-galaxy-a22',
+    'samsung galaxy a22 5g': 'samsung-galaxy-a22-5g',
+    'samsung galaxy a23': 'samsung-galaxy-a23',
+    'samsung galaxy a23 5g': 'samsung-galaxy-a23-5g',
+    'samsung galaxy a24': 'samsung-galaxy-a24',
+    'samsung galaxy a25 5g': 'samsung-galaxy-a25-5g',
+    'samsung galaxy a30': 'samsung-galaxy-a30',
+    'samsung galaxy a30s': 'samsung-galaxy-a30s',
+    'samsung galaxy a31': 'samsung-galaxy-a31',
+    'samsung galaxy a32': 'samsung-galaxy-a32',
+    'samsung galaxy a32 5g': 'samsung-galaxy-a32-5g',
+    'apple iphone 6s': 'apple-iphone-6s',
+    'apple iphone 7': 'apple-iphone-7',
+    'apple iphone 7 plus': 'apple-iphone-7-plus',
+    'apple iphone 8': 'apple-iphone-8',
+    'apple iphone 8 plus': 'apple-iphone-8-plus',
+    'apple iphone se 2020': 'apple-iphone-se-2020',
+    'apple iphone se 2022': 'apple-iphone-se-2022',
+    'oppo a17': 'oppo-a17',
+    'oppo a17k': 'oppo-a17k',
+    'oppo a18': 'oppo-a18',
+    'oppo a38': 'oppo-a38',
+    'oppo a58': 'oppo-a58',
+    'oppo a78': 'oppo-a78',
+    'oppo a98 5g': 'oppo-a98',
+    'oppo reno 8': 'oppo-reno8',
+    'oppo reno 8 pro': 'oppo-reno8-pro',
+    'oppo reno 10': 'oppo-reno10',
+    'oppo reno 10 pro': 'oppo-reno10-pro',
+    'oppo reno 11': 'oppo-reno11',
+    'oppo reno 11 pro': 'oppo-reno11-pro',
+    'oppo find x7': 'oppo-find-x7',
+    'tecno pop 7': 'tecno-pop-7',
+    'tecno pop 8': 'tecno-pop-8',
+    'tecno pop 9': 'tecno-pop-9',
+    'tecno spark 10': 'tecno-spark-10',
+    'tecno spark 10 pro': 'tecno-spark-10-pro',
+    'tecno spark 20': 'tecno-spark-20',
+    'tecno spark 20 pro': 'tecno-spark-20-pro',
+    'tecno spark 20 pro plus': 'tecno-spark-20-pro-plus',
+    'tecno camon 20': 'tecno-camon-20',
+    'tecno camon 20 pro': 'tecno-camon-20-pro',
+    'tecno camon 20 premier': 'tecno-camon-20-premier',
+    'tecno pova 5': 'tecno-pova-5',
+    'tecno pova 6 pro': 'tecno-pova-6-pro',
+    'tecno phantom x2': 'tecno-phantom-x2',
+    'tecno phantom x2 pro': 'tecno-phantom-x2-pro',
+    'infinix smart 8': 'infinix-smart-8',
+    'infinix smart 8 plus': 'infinix-smart-8-plus',
+    'infinix hot 30': 'infinix-hot-30',
+    'infinix hot 30 play': 'infinix-hot-30-play',
+    'infinix hot 40': 'infinix-hot-40',
+    'infinix hot 40 pro': 'infinix-hot-40-pro',
+    'infinix zero 30': 'infinix-zero-30',
+    'infinix zero 30 5g': 'infinix-zero-30-5g',
+    'infinix zero 40 5g': 'infinix-zero-40-5g',
+    'infinix note 30': 'infinix-note-30',
+    'infinix note 30 pro': 'infinix-note-30-pro',
+    'infinix note 30 5g': 'infinix-note-30-5g',
+    'infinix note 40': 'infinix-note-40'
+  };
+
+  // Brand → group key and existing listing page. Samsung and Apple lead.
+  const BRANDS = {
+    'Samsung':      { key: 'samsung', page: '/samsung.html', rank: 0 },
+    'Apple':        { key: 'apple',   page: '/iphone.html',  rank: 1 },
+    'Google Pixel': { key: 'pixel',   page: '/pixel.html',   rank: 2 },
+    'Oppo':         { key: 'oppo',    page: '/oppo.html',    rank: 3 },
+    'Redmi':        { key: 'redmi',   page: '/redmi.html',   rank: 4 },
+    'Xiaomi':       { key: 'redmi',   page: '/redmi.html',   rank: 5 },
+    'Poco':         { key: 'redmi',   page: '/redmi.html',   rank: 6 },
+    'Tecno':        { key: 'tecno',   page: '/tecno.html',   rank: 7 },
+    'Infinix':      { key: 'infinix', page: '/infinix.html', rank: 8 },
+    'itel':         { key: 'itel',    page: '/itel.html',    rank: 9 },
+    'Nokia':        { key: 'nokia',   page: '/nokia.html',   rank: 10 }
+  };
+
+  const CATEGORIES = {
+    'Phone':      { label: 'Phones',        page: '/',                  icon: '📱' },
+    'Tablet':     { label: 'Tablets',       page: '/tablets.html',      icon: '📱' },
+    'Laptop':     { label: 'Laptops',       page: '/laptops.html',      icon: '💻' },
+    'TV':         { label: 'TVs',           page: '/tvs.html',          icon: '📺' },
+    'Smartwatch': { label: 'Smartwatches',  page: '/smartwatches.html', icon: '⌚' },
+    'Audio':      { label: 'Audio & Earbuds', page: '/audio.html',      icon: '🎧' },
+    'Accessory':  { label: 'Accessories',   page: '/accessories.html',  icon: '🔌' }
+  };
+
+  const BRAND_ICONS = {
+    'Samsung': '📱', 'Apple': '🍎', 'Google Pixel': '🔵', 'Oppo': '🟢', 'Redmi': '🟠',
+    'Xiaomi': '🟠', 'Poco': '🟠', 'Tecno': '🟡', 'Infinix': '🟣', 'itel': '🔶', 'Nokia': '📞'
+  };
+
+  // ---------- text helpers ----------
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function normalise(value) {
+    return String(value == null ? '' : value).toLowerCase()
+      .replace(/(\d),(?=\d{3})/g, '$1') // 20,000mAh → 20000mah
+      .replace(/\+/g, ' plus ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function slugify(value) {
+    return normalise(value).replace(/\s+/g, '-');
+  }
+
+  // "Samsung" + "Galaxy S23"  → "Samsung Galaxy S23"
+  // "Dell"    + "Dell XPS 15" → "Dell XPS 15" (brand not repeated)
+  function fullName(brand, model) {
+    const b = String(brand || '').trim();
+    const m = String(model || '').trim();
+    if (b === 'Google Pixel' && /^pixel\b/i.test(m)) return 'Google ' + m;
+    if (m.toLowerCase().indexOf(b.toLowerCase() + ' ') === 0) return m;
+    return (b + ' ' + m).trim();
+  }
+
+  function formatUGX(amount) {
+    return 'UGX ' + Number(amount).toLocaleString('en-US');
+  }
+
+  function priceText(p) {
+    return p.priceMax ? formatUGX(p.price) + ' – ' + Number(p.priceMax).toLocaleString('en-US') : formatUGX(p.price);
+  }
+
+  function legacyPhoto(title) {
+    const exact = LEGACY_PHOTOS[normalise(title)];
+    if (exact) return LEGACY_PHOTO_BASE + exact + '.jpg';
+    const loose = normalise(title).replace(/\s+[45]g\b/g, '');
+    const key = Object.keys(LEGACY_PHOTOS).find(k => k.replace(/\s+[45]g\b/g, '') === loose);
+    return key ? LEGACY_PHOTO_BASE + LEGACY_PHOTOS[key] + '.jpg' : null;
+  }
+
+  // ---------- database rows → products ----------
+
+  // Returns null for rows that must not be shown (no confirmed price).
+  function toProduct(row) {
+    if (!row || !row.brand || !row.model || !(Number(row.price) > 0)) return null;
+    const title = fullName(row.brand, row.model);
+    const category = row.category || 'Phone';
+    const brand = BRANDS[row.brand];
+    const price = Number(row.price);
+    const priceMax = Number(row.price_max) > price ? Number(row.price_max) : null;
+    // A discount is only shown when the shop recorded a real earlier price.
+    const oldPrice = Number(row.original_price) > price ? Number(row.original_price) : null;
+    return {
+      id: row.id,
+      brand: row.brand,
+      model: row.model,
+      title: title,
+      slug: slugify(title),
+      category: category,
+      group: category === 'Phone' ? (brand ? brand.key : 'other') : (category === 'Accessory' ? 'accessories' : category.toLowerCase()),
+      cond: row.condition || '',
+      storage: row.storage || '',
+      ram: row.ram || '',
+      colour: row.colour || '',
+      series: row.series || '',
+      specsNote: row.specs || '',
+      description: row.description || '',
+      price: price,
+      priceMax: priceMax,
+      oldPrice: oldPrice,
+      soldOut: row.stock === 0,
+      featured: !!row.featured,
+      hotDeal: !!row.is_hot_deal,
+      image: row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null),
+      ownPhoto: !!row.image_url,
+      icon: (category === 'Phone' ? BRAND_ICONS[row.brand] : (CATEGORIES[category] || {}).icon) || '📱',
+      updatedAt: row.updated_at || null
+    };
+  }
+
+  function specsList(p) {
+    const list = [];
+    if (p.storage) list.push(['Storage', p.storage]);
+    if (p.ram) list.push(['RAM', p.ram]);
+    if (p.colour) list.push(['Colour', p.colour]);
+    if (p.series) list.push(['Series', p.series]);
+    if (p.specsNote && p.specsNote !== p.series) list.push(['Details', p.specsNote]);
+    return list;
+  }
+
+  function specsLine(p) {
+    return [p.storage, p.ram && p.ram + ' RAM', p.colour, p.specsNote]
+      .filter(Boolean).join(' · ');
+  }
+
+  // Label used in the cart and in WhatsApp messages.
+  function orderName(p) {
+    return [p.title, p.storage].filter(Boolean).join(' ') + (p.cond ? ' (' + p.cond + ')' : '');
+  }
+
+  function whatsappLink(message) {
+    return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message);
+  }
+
+  function orderLink(p) {
+    return whatsappLink('Hello Essimu Uganda, I want to order: ' + orderName(p) + ' - ' + priceText(p));
+  }
+
+  function listingPage(p) {
+    if (p.category === 'Phone') return BRANDS[p.brand] ? BRANDS[p.brand].page : '/';
+    return CATEGORIES[p.category] ? CATEGORIES[p.category].page : '/';
+  }
+
+  // Default shop order: items the owner marked "featured" first, then
+  // Samsung and Apple alternating, then other brands. Newest/highest
+  // priced models lead within each brand.
+  function defaultOrder(products) {
+    const byPrice = (a, b) => b.price - a.price || a.id - b.id;
+    const interleave = lists => {
+      const out = [];
+      const longest = lists.reduce((n, l) => Math.max(n, l.length), 0);
+      for (let i = 0; i < longest; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
+      return out;
+    };
+    const brandList = (list, name) => list.filter(p => p.brand === name).sort(byPrice);
+    const arrange = list => {
+      const leaders = interleave([brandList(list, 'Samsung'), brandList(list, 'Apple')]);
+      const others = Object.keys(BRANDS).filter(n => n !== 'Samsung' && n !== 'Apple').map(n => brandList(list, n));
+      const unknown = list.filter(p => !BRANDS[p.brand]).sort(byPrice);
+      return leaders.concat(interleave(others), unknown);
+    };
+    return arrange(products.filter(p => p.featured)).concat(arrange(products.filter(p => !p.featured)));
+  }
+
+  // ---------- search ----------
+
+  // Common spellings and everyday words customers type.
+  const ALIASES = {
+    samsang: 'samsung', samsumg: 'samsung', samung: 'samsung', sumsung: 'samsung', sam: 'samsung',
+    iphon: 'iphone', iphones: 'iphone', ipone: 'iphone', ifone: 'iphone', aiphone: 'iphone',
+    tekno: 'tecno', techno: 'tecno', tecknno: 'tecno',
+    infinex: 'infinix', infinics: 'infinix', infnix: 'infinix',
+    redme: 'redmi', readmi: 'redmi', xiomi: 'xiaomi', pixle: 'pixel', pixcel: 'pixel',
+    opo: 'oppo', nokya: 'nokia',
+    labtop: 'laptop', laptops: 'laptop', lapto: 'laptop', computer: 'laptop', computers: 'laptop',
+    tvs: 'tv', television: 'tv', televisions: 'tv',
+    watches: 'watch', smartwatches: 'smartwatch',
+    earphone: 'audio', earphones: 'audio', headphone: 'audio', headphones: 'audio',
+    earbud: 'audio', earbuds: 'audio', speakers: 'speaker',
+    chargers: 'charger', cables: 'cable', covers: 'case', cover: 'case', cases: 'case',
+    protector: 'glass', protectors: 'glass', powerbanks: 'powerbank',
+    secondhand: 'used', refurbished: 'used', phones: 'phone', smartphone: 'phone', smartphones: 'phone'
+  };
+  const IGNORED = { for: 1, in: 1, the: 1, a: 1, price: 1, prices: 1, uganda: 1, kampala: 1, buy: 1, gb: 1 };
+
+  const searchIndex = new WeakMap();
+  function indexFor(p) {
+    let entry = searchIndex.get(p);
+    if (!entry) {
+      const categoryWords = p.category === 'Phone' ? 'phone smartphone' :
+        p.category === 'Smartwatch' ? 'smartwatch watch' :
+        p.category + ' ' + ((CATEGORIES[p.category] || {}).label || '');
+      const text = normalise([p.title, p.brand, p.model, p.storage, p.ram && p.ram + ' ram', p.colour,
+        p.cond, categoryWords, p.series, p.specsNote, /\dmah\b/i.test(p.model) && 'powerbank'].filter(Boolean).join(' '));
+      entry = {
+        words: text.split(' '),
+        squashed: normalise(p.title + ' ' + p.storage).replace(/ /g, ''),
+        title: normalise(p.title),
+        model: normalise(p.model)
+      };
+      searchIndex.set(p, entry);
+    }
+    return entry;
+  }
+
+  function queryTokens(query) {
+    const cleaned = normalise(String(query).toLowerCase()
+      .replace(/power\s*bank/g, 'powerbank')
+      .replace(/second[\s-]*hand/g, 'secondhand')
+      .replace(/(\d+)\s*(gb|tb)\b/g, '$1$2'));
+    return cleaned.split(' ').filter(Boolean)
+      .map(t => ALIASES[t] || t)
+      .filter(t => !IGNORED[t]);
+  }
+
+  // True when the two words differ by at most one typing mistake.
+  function oneEditApart(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (a.length === b.length && a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; continue; }
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return edits + (a.length - i) + (b.length - j) <= 1;
+  }
+
+  function matchScore(p, tokens, squashedQuery, fuzzy) {
+    const e = indexFor(p);
+    let score = 0;
+    for (const token of tokens) {
+      if (e.words.indexOf(token) !== -1) score += 3;
+      else if (e.words.some(w => w.indexOf(token) === 0)) score += 2;
+      else if (fuzzy && token.length >= 4 && /^[a-z]+$/.test(token) && e.words.some(w => oneEditApart(token, w))) score += 1;
+      else {
+        // "s23ultra" or "iphone15pro" typed without spaces
+        return squashedQuery.length >= 3 && e.squashed.indexOf(squashedQuery) !== -1 ? 1 : 0;
+      }
+    }
+    const joined = tokens.join(' ');
+    if (e.title === joined || e.model === joined) score += 20;
+    else if ((' ' + e.title + ' ').indexOf(' ' + joined + ' ') !== -1) score += 6;
+    return score;
+  }
+
+  // Returns matching products, best first; `products` order breaks ties.
+  function search(products, query) {
+    const tokens = queryTokens(query);
+    if (!tokens.length) return [];
+    const squashed = normalise(query).replace(/ /g, '');
+    for (const fuzzy of [false, true]) {
+      const hits = [];
+      products.forEach((p, i) => {
+        const score = matchScore(p, tokens, squashed, fuzzy);
+        // Shorter titles win ties so "iPhone 15" ranks above "iPhone 15 Pro Max".
+        if (score) hits.push({ p, score, i, len: indexFor(p).title.length });
+      });
+      if (hits.length) {
+        return hits.sort((a, b) => b.score - a.score || a.len - b.len || a.i - b.i).map(h => h.p);
+      }
+    }
+    return [];
+  }
+
+  function isRepairQuery(query) {
+    return /\b(repair|repairs|fix|fixing|broken|crack|cracked|replace|replacement)\b/i.test(query);
+  }
+
+  // ---------- loading ----------
+
+  const CACHE_KEY = 'essimu_catalogue_v1';
+  const CACHE_TTL_MS = 3 * 60 * 1000; // short, so admin price edits show quickly
+
+  function readCache() {
+    try {
+      const entry = JSON.parse(root.sessionStorage.getItem(CACHE_KEY));
+      return entry && Array.isArray(entry.rows) ? entry : null;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(rows) {
+    try { root.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ rows, ts: Date.now() })); } catch (e) { /* optional */ }
+  }
+
+  // All active rows, in pages of 1000 (the API's default row limit).
+  async function fetchRows(options) {
+    const rows = [];
+    const size = 1000;
+    for (let from = 0; ; from += size) {
+      const url = SUPABASE_URL + '/rest/v1/products?select=' + COLUMNS +
+        '&active=eq.true&order=id.asc&limit=' + size + '&offset=' + from;
+      const response = await fetch(url, Object.assign({
+        headers: { apikey: PUBLISHABLE_KEY, Authorization: 'Bearer ' + PUBLISHABLE_KEY }
+      }, options));
+      if (!response.ok) throw new Error('Product request failed: ' + response.status);
+      const page = await response.json();
+      rows.push.apply(rows, page);
+      if (page.length < size) return rows;
+    }
+  }
+
+  // Browser: cached for a few minutes; falls back to the last copy if
+  // the network fails, and throws only when there is nothing to show.
+  async function load() {
+    const cached = readCache();
+    if (cached && Date.now() - cached.ts < CACHE_TTL_MS) return cached.rows.map(toProduct).filter(Boolean);
+    try {
+      const signal = root.AbortSignal && root.AbortSignal.timeout ? root.AbortSignal.timeout(15000) : undefined;
+      const rows = await fetchRows({ signal });
+      writeCache(rows);
+      return rows.map(toProduct).filter(Boolean);
+    } catch (error) {
+      if (cached) return cached.rows.map(toProduct).filter(Boolean);
+      throw error;
+    }
+  }
+
+  root.EssimuCatalogue = {
+    SITE_URL, BRANDS, CATEGORIES,
+    escapeHtml, normalise, slugify, fullName, formatUGX, priceText,
+    toProduct, specsList, specsLine, orderName, orderLink, whatsappLink, listingPage,
+    defaultOrder, search, isRepairQuery, fetchRows, load
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
