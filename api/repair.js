@@ -60,7 +60,7 @@ const brands = new Map();   // brand → models[]
   const bySlug = new Map();
   models.forEach(m => {
     if (m.parts.length < MIN_REPAIRS || SUMMARY_TYPES.indexOf(m.brand) !== -1 || GUIDE_ONLY.indexOf(m.brand) !== -1) return;
-    m.slug = Catalogue.slugify(m.brand + ' ' + m.name) + '-repair';
+    m.slug = Catalogue.slugify(m.name) + '-repair'; // name already carries the brand
     if (bySlug.has(m.slug)) m.slug += '-' + Catalogue.slugify(m.model); // never let two models share an address
     bySlug.set(m.slug, m);
     if (!brands.has(m.brand)) brands.set(m.brand, []);
