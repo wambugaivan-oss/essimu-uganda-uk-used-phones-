@@ -22,7 +22,7 @@ const LIVE_SCRIPT = `
   var C = window.EssimuCatalogue, box = document.getElementById('tabletList');
   if (!C || !box) return;
   C.load().then(function (all) {
-    var items = all.filter(function (p) { return p.category === 'Tablet' && p.price > 0; })
+    var items = all.filter(function (p) { return p.category === 'Tablet' && p.price > 0 && (/^kids/i.test(p.series) === __KIDS__); })
       .sort(function (a, b) { return (a.brand === 'Apple') - (b.brand === 'Apple') || a.price - b.price; });
     if (!items.length) { box.innerHTML = '<p>Message us on WhatsApp for today’s tablet stock and prices.</p>'; return; }
     box.innerHTML = items.map(function (p) {
@@ -49,10 +49,10 @@ function build(def) {
     '<div class="pp-actions"><a class="pp-btn wa" href="' + esc(wa(def.waText)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Ask for today’s price on WhatsApp</a><a class="pp-btn" href="tel:+256756922058">Call 0756 922 058</a></div></div>\n' +
     def.sections.map(s => '<section class="pp-sec"><h2>' + esc(s.h) + '</h2>' + s.html + '</section>').join('\n') + '\n' +
     '<section class="pp-sec gd-faq"><h2>Questions we are often asked</h2>' + def.faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</section>\n' +
-    (def.live ? '<section class="pp-sec"><h2>Tablets and prices</h2><div id="tabletList" class="gd-list" aria-live="polite"><p>Loading tablets…</p></div><p class="pp-note">Prices are in UGX and can change with the market. Message us on WhatsApp to confirm today’s price and stock.</p></section>\n' : '') +
+    (def.live ? '<section class="pp-sec"><h2>' + (def.live === 'kids' ? 'Kids tablets and prices' : 'Tablets and prices') + '</h2><div id="tabletList" class="gd-list" aria-live="polite"><p>Loading tablets…</p></div><p class="pp-note">Prices are in UGX and can change with the market. Message us on WhatsApp to confirm today’s price and stock.</p></section>\n' : '') +
     '<section class="pp-sec"><h2>Visit Essimu Uganda</h2><p>' + esc(page.SHOP_ADDRESS) + '. Open every day, 8:00 AM – 8:00 PM.</p></section>\n' +
     '<section class="pp-sec"><div class="pp-links">' + def.links.map(l => '<a href="' + l[0] + '">' + esc(l[1]) + '</a>').join('') + '</div></section>\n</main>';
-  const html = layout({ title: def.title, description: def.description, canonical: url, robots: 'index, follow', ogType: 'website', body: body + (def.live ? LIVE_SCRIPT : ''), schema, extraStyle: EXTRA });
+  const html = layout({ title: def.title, description: def.description, canonical: url, robots: 'index, follow', ogType: 'website', body: body + (def.live ? LIVE_SCRIPT.replace('__KIDS__', def.live === 'kids' ? 'true' : 'false') : ''), schema, extraStyle: EXTRA });
   fs.writeFileSync(path.join(__dirname, '..', def.file), html);
 }
 
@@ -61,7 +61,7 @@ const list = items => '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '
 const common = [['/repair/tablets/', 'Tablet repair prices'], ['/laptops.html', 'Laptops'], ['/uk-used.html', 'UK used phones'], ['/samsung.html', 'Samsung'], ['/iphone.html', 'iPhone'], ['/terms.html#warranty', 'Warranty'], ['/terms.html#delivery', 'Delivery']];
 
 build({
-  file: 'tablets.html', live: true, name: 'Tablets', eyebrow: 'Tablets & iPads',
+  file: 'tablets.html', live: 'tablets', name: 'Tablets', eyebrow: 'Tablets & iPads',
   title: 'Tablets in Uganda – Samsung Galaxy Tab, iPad, Lenovo & More | Essimu Uganda',
   description: 'Tablets and iPads in Kampala from Essimu Uganda: Samsung Galaxy Tab, iPad, Lenovo, Redmi Pad and more. Brand new and UK used, warranty and delivery. Ask for today’s price on WhatsApp.',
   h1: 'Tablets & iPads in Kampala', waText: 'Hello Essimu Uganda, I want to buy a tablet. Which ones do you have and at what price?',
@@ -100,7 +100,7 @@ build({
 });
 
 build({
-  file: 'kids-tablets.html', name: 'Kids Tablets', eyebrow: 'Kids Tablets',
+  file: 'kids-tablets.html', live: 'kids', name: 'Kids Tablets', eyebrow: 'Kids Tablets',
   title: 'Kids Tablets in Uganda – Learning & Study Tablets, Buying Guide | Essimu Uganda',
   description: 'Choosing a kids tablet in Kampala: what to look for by age, parental controls and durable cases. Ask Essimu Uganda about itel KidPad, BeBe, Smartberry, Amazon Fire Kids and Samsung or Lenovo tablets.',
   h1: 'Kids Tablets in Kampala — Buying Guide', waText: 'Hello Essimu Uganda, I want a tablet for my child. What do you have and at what price?',
@@ -112,7 +112,7 @@ build({
       box('Smartberry', 'Kids learning tablets popular with young children.') +
       box('Amazon Fire Kids', 'Fire 7 and Fire HD 8 Kids editions with a protective case and parental controls.') +
       box('Samsung Galaxy Tab A and Lenovo Tab', 'Regular tablets that grow with your child — add a rugged case and parental controls.') +
-      '</div><p>Stock changes often, so please message us before you come. We do not publish tablet prices on the website.</p>' },
+      '</div><p>Stock changes often, so please message us before you come. Current kids tablet prices are listed on this page.</p>' },
     { h: 'Which tablet for which age?', html: list([
       '<strong>Ages 3–6:</strong> an 8-inch screen is easy for small hands. Look for 32–64GB storage, a thick bumper case and built-in parental controls.',
       '<strong>Ages 7–12:</strong> a 10-inch screen, around 4GB RAM and 64–128GB storage suit schoolwork, reading and videos. A big battery helps for long days.',
@@ -125,7 +125,7 @@ build({
   ],
   faq: [
     ['What is the best tablet for a young child?', 'For ages 3–6, choose a small, tough tablet with parental controls and a protective case. Tell us your child’s age and budget on WhatsApp and we will suggest what we have.'],
-    ['How much is a kids tablet?', 'It depends on the model and stock, so we do not list prices here. Message us on WhatsApp 0756 922 058 for today’s price.'],
+    ['How much is a kids tablet?', 'Current prices are listed on this page. They change with stock and the market, so message us on WhatsApp 0756 922 058 to confirm today’s price.'],
     ['Can I add parental controls?', 'Yes. Android tablets use Google Family Link and iPads use Screen Time. We can help you set them up.'],
     ['Do you repair kids tablets?', 'Yes. We repair tablet screens, batteries and charging ports. See our tablet repair prices.'],
     ['Do you deliver?', 'Yes. Delivery in Kampala and nearby areas is free; other towns cost extra and are paid before dispatch.']

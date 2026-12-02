@@ -130,7 +130,7 @@ section.pp-sec{margin-top:36px}h2{font-family:var(--font-display);font-size:1.25
   var C = window.EssimuCatalogue, box = document.getElementById('tabletList');
   if (!C || !box) return;
   C.load().then(function (all) {
-    var items = all.filter(function (p) { return p.category === 'Tablet' && p.price > 0; })
+    var items = all.filter(function (p) { return p.category === 'Tablet' && p.price > 0 && (/^kids/i.test(p.series) === false); })
       .sort(function (a, b) { return (a.brand === 'Apple') - (b.brand === 'Apple') || a.price - b.price; });
     if (!items.length) { box.innerHTML = '<p>Message us on WhatsApp for today’s tablet stock and prices.</p>'; return; }
     box.innerHTML = items.map(function (p) {
