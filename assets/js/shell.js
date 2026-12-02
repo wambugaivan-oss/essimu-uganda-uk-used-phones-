@@ -144,3 +144,26 @@
     if (event.persisted) apply(current());
   });
 })();
+
+// ------------------------------------------------------------
+// Metricool website tracking (analytics). Loaded after the page
+// has finished loading so it never slows the first view.
+// Runs on every public page because they all load this file;
+// the private admin page does not, so it is not tracked.
+// ------------------------------------------------------------
+(function () {
+  var HASH = '7ab8067be6879425e3f5fa3b953a5a7b';
+  function start() {
+    if (window.__metricoolLoaded) return;
+    window.__metricoolLoaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://tracker.metricool.com/resources/be.js';
+    script.onload = function () {
+      try { window.beTracker.t({ hash: HASH }); } catch (e) { /* tracking must never break the page */ }
+    };
+    (document.head || document.documentElement).appendChild(script);
+  }
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', function () { window.setTimeout(start, 300); });
+})();
