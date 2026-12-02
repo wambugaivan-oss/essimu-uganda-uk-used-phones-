@@ -18,6 +18,14 @@
     {
       "source": "/product-sitemap.xml",
       "destination": "/api/product-sitemap"
+    },
+    {
+      "source": "/repair/:slug",
+      "destination": "/api/repair?slug=:slug"
+    },
+    {
+      "source": "/repair-sitemap.xml",
+      "destination": "/api/repair-sitemap"
     }
   ]
 }
