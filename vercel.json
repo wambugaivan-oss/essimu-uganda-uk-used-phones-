@@ -1,8 +1,23 @@
 {
   "redirects": [
-    { "source": "/lg", "destination": "/lg/", "permanent": true }
+    {
+      "source": "/lg",
+      "destination": "/lg/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/lg/", "destination": "/lg.html" }
+    {
+      "source": "/lg/",
+      "destination": "/lg.html"
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/api/product?slug=:slug"
+    },
+    {
+      "source": "/product-sitemap.xml",
+      "destination": "/api/product-sitemap"
+    }
   ]
 }

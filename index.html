@@ -911,7 +911,8 @@ function imgFallback(img) {
 function productCard(p) {
   const [badgeClass, badgeText] = conditionBadge(p);
   const page = Catalogue.listingPage(p);
-  const name = page === '/' ? esc(p.model) : `<a href="${page}" onclick="event.stopPropagation()">${esc(p.model)}</a>`;
+  const target = Catalogue.hasOwnPage(p) ? Catalogue.productPath(p) : page;
+  const name = target === '/' ? esc(p.model) : `<a href="${target}" onclick="event.stopPropagation()">${esc(p.model)}</a>`;
   return `
     <div class="prod-card" onclick="openModal(${p.id})">
       <div class="prod-card-badge badge-${badgeClass}">${badgeText}</div>
@@ -1005,6 +1006,7 @@ function openModal(id) {
         <a href="${esc(Catalogue.orderLink(p))}" class="modal-btn-wa" target="_blank" rel="noopener">${waIcon(16)} ${p.soldOut ? 'Ask on WhatsApp' : 'Order on WhatsApp'}</a>
         ${p.soldOut ? '' : `<button type="button" class="modal-btn-cart" onclick="addToCart(${p.id});closeModal()">🛒 Add to Cart</button>`}
       </div>
+      ${Catalogue.hasOwnPage(p) ? `<a class="modal-more" href="${Catalogue.productPath(p)}">Full details and photos →</a><br>` : ''}
       ${page === '/' ? '' : `<a class="modal-more" href="${page}">See all ${esc(p.category === 'Phone' ? p.brand + ' phones' : Catalogue.CATEGORIES[p.category].label)} →</a>`}
     </div>
   `;

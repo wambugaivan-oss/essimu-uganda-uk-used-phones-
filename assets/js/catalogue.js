@@ -356,6 +356,31 @@
     return CATEGORIES[p.category] ? CATEGORIES[p.category].page : '/';
   }
 
+  // ---------- product pages ----------
+
+  const PAGE_CATEGORIES = ['Phone', 'Tablet', 'Laptop', 'Smartwatch', 'Audio', 'TV'];
+
+  // A product gets its own page only when there is real information to
+  // put on it (a price plus at least one confirmed detail). Everything
+  // else stays on the listing pages, so there are no thin or empty pages.
+  function hasOwnPage(p) {
+    return PAGE_CATEGORIES.indexOf(p.category) !== -1 && p.price > 0 &&
+      !!(p.storage || p.ram || p.colour || p.description || (p.specsNote && p.specsNote !== p.series));
+  }
+
+  // e.g. /product/samsung-galaxy-s23-ultra-256gb-uk-used-4/
+  // The trailing number is the database id, so the address stays unique
+  // and keeps working if the wording of the name is tidied later.
+  function productPath(p) {
+    const named = slugify([p.title, p.storage, p.cond].filter(Boolean).join(' '));
+    return '/product/' + named + '-' + p.id + '/';
+  }
+
+  function idFromSlug(slug) {
+    const match = /-(\d+)$/.exec(String(slug || '').replace(/\/+$/, ''));
+    return match ? Number(match[1]) : null;
+  }
+
   // Default shop order: items the owner marked "featured" first, then
   // Samsung and Apple alternating, then other brands. Newest/highest
   // priced models lead within each brand.
@@ -534,6 +559,7 @@
   root.EssimuCatalogue = {
     SITE_URL, BRANDS, CATEGORIES,
     escapeHtml, normalise, slugify, fullName, formatUGX, priceText,
+    hasOwnPage, productPath, idFromSlug, PAGE_CATEGORIES, COLUMNS,
     toProduct, specsList, specsLine, orderName, orderLink, whatsappLink, listingPage,
     defaultOrder, search, isRepairQuery, fetchRows, load
   };

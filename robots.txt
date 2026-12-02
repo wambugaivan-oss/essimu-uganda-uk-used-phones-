@@ -5,3 +5,4 @@ Disallow: /api/
 Disallow: /admin.html
 
 Sitemap: https://essimuuganda.site/sitemap.xml
+Sitemap: https://essimuuganda.site/product-sitemap.xml
