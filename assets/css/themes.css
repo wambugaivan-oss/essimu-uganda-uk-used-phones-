@@ -1,0 +1,65 @@
+/* ============================================================
+   ESSIMU UGANDA — THREE-THEME APPEARANCE SYSTEM
+   assets/css/themes.css   (injected by assets/js/shell.js)
+
+   Themes:  data-theme="light" | "dark" | "midnight" on <html>.
+   Every page already styles itself with the variables --bg, --surface,
+   --text, --border … so a theme is just a set of values for them.
+   Pages inherit the active theme automatically; to add a theme, add
+   one block below. Loaded after each page's own <style>, so it wins.
+   ============================================================ */
+
+/* ---- Accessible secondary text (was too faint on bg in light & dark) ---- */
+html[data-theme="light"]{--text3:#686878;color-scheme:light;}
+html[data-theme="dark"]{--text3:#8c8c9c;color-scheme:dark;}
+
+/* ---- Midnight: deep navy, blue-grey surfaces, soft blue borders ---- */
+html[data-theme="midnight"]{
+  color-scheme:dark;
+  --bg:#0a1226;--bg2:#0e1a33;--bg3:#13223f;--surface:#15233f;--surface2:#1d2e50;
+  --border:rgba(148,178,235,.14);--border2:rgba(148,178,235,.24);
+  --text:#eef3ff;--text2:#b4c1dc;--text3:#8d9cbb;
+  --blue:#4f8ff7;--blue2:#3b7cf0;--blue-glow:rgba(79,143,247,.3);
+  --gold:#fbbf24;
+  --shadow:0 4px 24px rgba(2,8,23,.5);--shadow-lg:0 12px 48px rgba(2,8,23,.7);
+}
+
+/* ---- Header (translucent bar) ---- */
+html[data-theme="midnight"] nav,
+html[data-theme="midnight"] nav.site-nav{background:rgba(10,18,38,.88);}
+
+/* ---- Logos: midnight uses the white-on-dark logo ---- */
+html[data-theme="midnight"] .nav-logo img.logo-on-dark,
+html[data-theme="midnight"] .footer-brand img.logo-on-dark,
+html[data-theme="midnight"] .site-nav .nav-logo img.logo-on-dark,
+html[data-theme="midnight"] .site-footer .footer-brand img.logo-on-dark{display:block;}
+html[data-theme="midnight"] .nav-logo img.logo-on-light,
+html[data-theme="midnight"] .footer-brand img.logo-on-light{display:none;}
+
+/* ---- Dark-assuming gradients and widgets ---- */
+html[data-theme="midnight"] .cta-section,
+html[data-theme="midnight"] .cta-strip{background:linear-gradient(135deg,#16284d,#0a1226);}
+html[data-theme="dark"] .map-wrap iframe,
+html[data-theme="midnight"] .map-wrap iframe{filter:invert(1) hue-rotate(180deg);}
+html[data-theme="midnight"] ::-webkit-scrollbar-track{background:var(--bg2);}
+
+/* ---- Smooth switch: applied only while the theme is changing ---- */
+html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,fill .25s ease !important;
+}
+@media (prefers-reduced-motion:reduce){
+  html.theme-fade,html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:none !important;}
+}
+
+/* ---- The selector (header pill + mobile menu row) ---- */
+.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--border2);border-radius:999px;flex-shrink:0;}
+.theme-switch button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:32px;height:32px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--text2);font:600 .78rem var(--font-body,inherit);cursor:pointer;transition:background .2s,color .2s;}
+.theme-switch button:hover{color:var(--text);background:var(--surface2);}
+.theme-switch button[aria-checked="true"]{background:var(--blue);color:#fff;}
+.theme-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.theme-switch svg{width:16px;height:16px;flex-shrink:0;}
+.theme-switch .ts-label{display:none;}
+.theme-switch--menu{display:flex;width:100%;margin-top:16px;flex-shrink:0;}
+.theme-switch--menu button{flex:1;height:42px;}
+.theme-switch--menu .ts-label{display:inline;}
+@media(max-width:768px){.nav-right .theme-switch{display:none;}}

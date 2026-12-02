@@ -422,7 +422,7 @@ button.search-result-item:hover,button.search-result-item:focus-visible,a.search
       <div class="search-results" id="searchResults"></div>
     </div>
     <div class="nav-right">
-      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <button class="theme-toggle" type="button" aria-label="Choose colour theme">🌙</button>
       <button class="nav-icon-btn" onclick="openCart()" title="Cart">
         🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span>
       </button>
@@ -468,7 +468,7 @@ button.search-result-item:hover,button.search-result-item:focus-visible,a.search
     <a href="/terms.html">Terms</a>
   </div>
   <a href="https://wa.me/256756922058?text=Hello%2C%20I%20want%20to%20buy%20a%20phone%20from%20Essimu%20Uganda" target="_blank" rel="noopener" class="menu-wa">📲 WhatsApp</a>
-  <button class="menu-theme" type="button" data-theme-toggle>Switch light / dark mode</button>
+  <button class="menu-theme" type="button">Choose theme</button>
 </div>
 
 <div class="cart-overlay" id="cartOverlay">
@@ -779,20 +779,6 @@ let activeCond = 'all';
 let activeSort = 'default';
 let activeQuery = '';
 let visibleCount = PAGE_SIZE;
-
-function loadTheme() {
-  let saved = 'dark';
-  try { saved = localStorage.getItem('essimu-theme') || 'dark'; } catch (e) { /* storage blocked */ }
-  document.documentElement.setAttribute('data-theme', saved);
-  document.getElementById('themeToggle').textContent = saved === 'dark' ? '☀️' : '🌙';
-}
-document.getElementById('themeToggle').addEventListener('click', () => {
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('essimu-theme', next); } catch (e) { /* storage blocked */ }
-  document.getElementById('themeToggle').textContent = next === 'dark' ? '☀️' : '🌙';
-});
 
 window.addEventListener('scroll', () => {
   const el = document.getElementById('scrollProg');
@@ -1186,7 +1172,6 @@ document.addEventListener('keydown', e => {
 
 // ---------- start ----------
 
-loadTheme();
 initReveal();
 initSearch();
 document.getElementById('loader').classList.add('gone');

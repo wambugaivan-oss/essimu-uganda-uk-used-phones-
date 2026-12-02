@@ -6,25 +6,92 @@
 // is applied before the page paints. Uses the same localStorage key
 // the homepage has always used: "essimu-theme".
 //
-//   data-theme-toggle  -> button that switches light / dark
+//   .theme-toggle / .menu-theme buttons are replaced by a Light / Dark / Midnight selector
 //   data-menu-open     -> button that opens #mobileNav
 //   data-menu-close    -> button that closes #mobileNav
 // ============================================================
 (function () {
   var KEY = 'essimu-theme';
+  var THEMES = ['light', 'dark', 'midnight'];
+  var META = { light: '#f8f8fc', dark: '#0d0d0f', midnight: '#0a1226' };
+  var LABEL = { light: 'Light', dark: 'Dark', midnight: 'Midnight' };
+  var ICON = {
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    midnight: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/><path d="M17 3l.8 1.9L20 5.7l-2.2.8L17 8.4l-.8-1.9-2.2-.8 2.2-.8zM21 9l.5 1.2 1.2.5-1.2.5L21 12.4l-.5-1.2-1.2-.5 1.2-.5z"/></svg>'
+  };
   var root = document.documentElement;
 
+  // Load the theme colours once, before the first paint.
+  if (!document.getElementById('essimu-themes-css')) {
+    var link = document.createElement('link');
+    link.id = 'essimu-themes-css';
+    link.rel = 'stylesheet';
+    link.href = '/assets/css/themes.css';
+    (document.head || root).appendChild(link);
+  }
+
   function saved() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try {
+      var value = localStorage.getItem(KEY);
+      return THEMES.indexOf(value) > -1 ? value : null;
+    } catch (e) { return null; }
+  }
+
+  // First visit: follow the device appearance; light is the fallback.
+  function preferred() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    } catch (e) { /* no matchMedia */ }
+    return 'light';
+  }
+
+  function current() { return saved() || preferred(); }
+
+  function syncSwitches(theme) {
+    var buttons = document.querySelectorAll('.theme-switch [data-theme-set]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-checked', buttons[i].getAttribute('data-theme-set') === theme ? 'true' : 'false');
+      buttons[i].tabIndex = buttons[i].getAttribute('data-theme-set') === theme ? 0 : -1;
+    }
   }
 
   function apply(theme) {
-    var next = theme === 'light' ? 'light' : 'dark';
+    var next = THEMES.indexOf(theme) > -1 ? theme : 'light';
     root.setAttribute('data-theme', next);
-    var icons = document.querySelectorAll('#themeToggle, .theme-toggle[data-theme-toggle]');
-    for (var i = 0; i < icons.length; i++) icons[i].textContent = next === 'dark' ? '☀️' : '🌙';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0d0d0f' : '#f8f8fc');
+    if (meta) meta.setAttribute('content', META[next]);
+    syncSwitches(next);
+  }
+
+  // Smooth cross-fade, only for the moment of switching.
+  function choose(theme) {
+    root.classList.add('theme-fade');
+    try { localStorage.setItem(KEY, theme); } catch (e) { /* private mode: applies to this page only */ }
+    apply(theme);
+    window.setTimeout(function () { root.classList.remove('theme-fade'); }, 350);
+  }
+
+  function buildSwitch(menu) {
+    var box = document.createElement('div');
+    box.className = 'theme-switch' + (menu ? ' theme-switch--menu' : '');
+    box.setAttribute('role', 'radiogroup');
+    box.setAttribute('aria-label', 'Colour theme');
+    box.innerHTML = THEMES.map(function (name) {
+      return '<button type="button" role="radio" aria-checked="false" data-theme-set="' + name + '" title="' + LABEL[name] + ' mode" aria-label="' + LABEL[name] + ' mode">' +
+        ICON[name] + '<span class="ts-label">' + LABEL[name] + '</span></button>';
+    }).join('');
+    return box;
+  }
+
+  // Replace the old single toggle buttons with the three-way selector.
+  function mountSwitches() {
+    var old = document.querySelectorAll('button.theme-toggle, button.menu-theme');
+    for (var i = 0; i < old.length; i++) {
+      var menu = old[i].classList.contains('menu-theme');
+      old[i].parentNode.replaceChild(buildSwitch(menu), old[i]);
+    }
+    syncSwitches(root.getAttribute('data-theme'));
   }
 
   function closeMenu() {
@@ -32,20 +99,20 @@
     if (menu) menu.classList.remove('open');
   }
 
-  apply(saved());
+  apply(current());
 
   document.addEventListener('DOMContentLoaded', function () {
-    apply(saved() || root.getAttribute('data-theme'));
+    mountSwitches();
+    apply(current());
   });
 
   document.addEventListener('click', function (event) {
     var target = event.target.closest ? event.target : event.target.parentElement;
     if (!target) return;
 
-    if (target.closest('[data-theme-toggle]')) {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      try { localStorage.setItem(KEY, next); } catch (e) { /* private mode: applies to this page only */ }
-      apply(next);
+    var picked = target.closest('[data-theme-set]');
+    if (picked) {
+      choose(picked.getAttribute('data-theme-set'));
     } else if (target.closest('[data-menu-open]')) {
       var menu = document.getElementById('mobileNav');
       if (menu) menu.classList.add('open');
@@ -55,14 +122,25 @@
   });
 
   document.addEventListener('keydown', function (event) {
+    // Arrow keys move between the three theme options.
+    var group = event.target.closest && event.target.closest('.theme-switch');
+    if (group && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+      var at = THEMES.indexOf(event.target.getAttribute('data-theme-set'));
+      var to = THEMES[(at + (event.key === 'ArrowRight' ? 1 : THEMES.length - 1)) % THEMES.length];
+      choose(to);
+      var focus = group.querySelector('[data-theme-set="' + to + '"]');
+      if (focus) focus.focus();
+      event.preventDefault();
+      return;
+    }
     if (event.key === 'Escape') closeMenu();
   });
 
   // Keep other open tabs, and pages restored with the Back button, in step.
   window.addEventListener('storage', function (event) {
-    if (event.key === KEY) apply(event.newValue);
+    if (event.key === KEY) apply(event.newValue || preferred());
   });
   window.addEventListener('pageshow', function (event) {
-    if (event.persisted) apply(saved());
+    if (event.persisted) apply(current());
   });
 })();
