@@ -1,7 +1,7 @@
 // Builds the two static buying-guide pages: tablets.html and kids-tablets.html.
 // Run:  node scripts/build-guide-pages.js
-// They show NO prices on purpose: no tablet prices are confirmed in the shop
-// database yet. Market research is for analysis only and is never published here.
+// tablets.html shows a live price list read from the shop database (category
+// 'Tablet'); the kids guide still shows no prices.
 const fs = require('fs');
 const path = require('path');
 const { page } = require('../api/product.js');
@@ -14,6 +14,25 @@ const wa = text => 'https://wa.me/256756922058?text=' + encodeURIComponent(text)
 const EXTRA = `.gd-hero p{max-width:760px}.gd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .gd-box{padding:16px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius)}.gd-box h3{font-size:1rem;margin-bottom:6px}.gd-box p{font-size:.88rem;color:var(--text2)}
 .gd-faq details{border-bottom:1px solid var(--border);padding:12px 0}.gd-faq summary{font-weight:700;cursor:pointer}.gd-faq p{margin-top:8px}`;
+
+const LIVE_SCRIPT = `
+<script src="/assets/js/catalogue.js"></script>
+<script>
+(function () {
+  var C = window.EssimuCatalogue, box = document.getElementById('tabletList');
+  if (!C || !box) return;
+  C.load().then(function (all) {
+    var items = all.filter(function (p) { return p.category === 'Tablet' && p.price > 0; })
+      .sort(function (a, b) { return (a.brand === 'Apple') - (b.brand === 'Apple') || a.price - b.price; });
+    if (!items.length) { box.innerHTML = '<p>Message us on WhatsApp for today’s tablet stock and prices.</p>'; return; }
+    box.innerHTML = items.map(function (p) {
+      var href = C.hasOwnPage(p) ? C.productPath(p) : C.whatsappLink(p);
+      return '<a class="gd-box" href="' + C.escapeHtml(href) + '"><h3>' + C.escapeHtml(p.title) + '</h3><p>' +
+        C.escapeHtml([p.storage, p.cond].filter(Boolean).join(' · ')) + '</p><p><strong>' + C.escapeHtml(C.priceText(p)) + '</strong></p></a>';
+    }).join('');
+  }).catch(function () { box.innerHTML = '<p>Message us on WhatsApp for today’s tablet stock and prices.</p>'; });
+})();
+</script>`;
 
 function build(def) {
   const url = SITE + '/' + def.file;
@@ -30,9 +49,10 @@ function build(def) {
     '<div class="pp-actions"><a class="pp-btn wa" href="' + esc(wa(def.waText)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Ask for today’s price on WhatsApp</a><a class="pp-btn" href="tel:+256756922058">Call 0756 922 058</a></div></div>\n' +
     def.sections.map(s => '<section class="pp-sec"><h2>' + esc(s.h) + '</h2>' + s.html + '</section>').join('\n') + '\n' +
     '<section class="pp-sec gd-faq"><h2>Questions we are often asked</h2>' + def.faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</section>\n' +
+    (def.live ? '<section class="pp-sec"><h2>Tablets and prices</h2><div id="tabletList" class="gd-list" aria-live="polite"><p>Loading tablets…</p></div><p class="pp-note">Prices are in UGX and can change with the market. Message us on WhatsApp to confirm today’s price and stock.</p></section>\n' : '') +
     '<section class="pp-sec"><h2>Visit Essimu Uganda</h2><p>' + esc(page.SHOP_ADDRESS) + '. Open every day, 8:00 AM – 8:00 PM.</p></section>\n' +
     '<section class="pp-sec"><div class="pp-links">' + def.links.map(l => '<a href="' + l[0] + '">' + esc(l[1]) + '</a>').join('') + '</div></section>\n</main>';
-  const html = layout({ title: def.title, description: def.description, canonical: url, robots: 'index, follow', ogType: 'website', body, schema, extraStyle: EXTRA });
+  const html = layout({ title: def.title, description: def.description, canonical: url, robots: 'index, follow', ogType: 'website', body: body + (def.live ? LIVE_SCRIPT : ''), schema, extraStyle: EXTRA });
   fs.writeFileSync(path.join(__dirname, '..', def.file), html);
 }
 
@@ -41,7 +61,7 @@ const list = items => '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '
 const common = [['/repair/tablets/', 'Tablet repair prices'], ['/laptops.html', 'Laptops'], ['/uk-used.html', 'UK used phones'], ['/samsung.html', 'Samsung'], ['/iphone.html', 'iPhone'], ['/terms.html#warranty', 'Warranty'], ['/terms.html#delivery', 'Delivery']];
 
 build({
-  file: 'tablets.html', name: 'Tablets', eyebrow: 'Tablets & iPads',
+  file: 'tablets.html', live: true, name: 'Tablets', eyebrow: 'Tablets & iPads',
   title: 'Tablets in Uganda – Samsung Galaxy Tab, iPad, Lenovo & More | Essimu Uganda',
   description: 'Tablets and iPads in Kampala from Essimu Uganda: Samsung Galaxy Tab, iPad, Lenovo, Redmi Pad and more. Brand new and UK used, warranty and delivery. Ask for today’s price on WhatsApp.',
   h1: 'Tablets & iPads in Kampala', waText: 'Hello Essimu Uganda, I want to buy a tablet. Which ones do you have and at what price?',
@@ -71,7 +91,7 @@ build({
   ],
   faq: [
     ['Do you sell UK used tablets?', 'Yes. We sell brand new and UK used electronics, and tell you the exact condition of the tablet before you pay.'],
-    ['What are your tablet prices?', 'Tablet prices change with stock and the market, so we do not list them here. Message us the model you want on WhatsApp 0756 922 058 for today’s price.'],
+    ['What are your tablet prices?', 'Our current tablet prices are listed on this page. They change with stock and the market, so message us the model you want on WhatsApp 0756 922 058 to confirm today’s price.'],
     ['Can I swap my old phone for a tablet?', 'Yes. We accept swaps and top-ups: we value your device and you pay the difference.'],
     ['Do you repair tablets?', 'Yes. We repair tablet screens, batteries, charging ports and more. See the tablet repair price list on our repair pages.'],
     ['Do you deliver outside Kampala?', 'Yes. Delivery in Kampala and nearby areas is free; for other towns the delivery fee depends on the location and is paid before dispatch.']

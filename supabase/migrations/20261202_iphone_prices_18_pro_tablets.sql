@@ -1,0 +1,5 @@
+-- Applied 2026-12-02 (record only). Old prices are saved in table products_price_backup_20261202.
+-- Rollback: update products p set price=b.price, price_max=b.price_max from products_price_backup_20261202 b where p.id=b.id;
+--           delete from products where id between 1158 and 1171;
+-- Corrected: iPhone 16/16 Plus/16 Pro/16 Pro Max, 17/17 Air/17 Pro/17 Pro Max (ids 283-298).
+-- Added: iPhone 18 Pro / Pro Max (ids 1158-1165), 6 tablets (ids 1166-1171).
