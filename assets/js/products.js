@@ -273,8 +273,9 @@ function samsungModelKey(model) {
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/^(samsung )?(galaxy )?/, '')
     .replace(/\b(5g|4g|lte)\b/g, ' ')
-    .replace(/\b(64|128|256|512|1024)\s?gb\b.*$/g, '')
-    .replace(/\b(4|6|8|12|16)\s?gb\s?ram\b.*$/g, '')
+    .replace(/\b(64|128|256|512|1024)\s?gb\b/g, ' ')
+    .replace(/\b(4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
+    .replace(/\b(4|6|8|12|16)\s?gb\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
