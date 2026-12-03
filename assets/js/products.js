@@ -312,6 +312,15 @@ const SAMSUNG_PRODUCT_IMAGES = {
 // a misleading image. Applies to Brand New and UK Used stock.
 const OTHER_PHONE_IMAGES = {
   'Google Pixel': {
+    '10':'https://img-resizer.cyberport.de/cp/images/684x684/PI_698296833',
+    '11':'https://cdn.beebom.com/mobile/google-pixel-11-front-back-3.png',
+    '10a':'https://shop.urbanrepublic.com.my/cdn/shop/files/GooglePixel10a.002.jpg?v=1772608442&width=1445',
+    '10 pro':'https://www.techspecs.info/uploads/GOOGLE_PIXEL_10_PRO_5_G_61b6c2759b.png',
+    '10 pro xl':'https://static01.galaxus.com/productimages/4/0/7/5/3/0/7/2/7/9/5/9/6/6/6/1/9/0/01985fc3-d8ec-7f09-8609-f347dc5b6ae6_sea.jpeg',
+    '10 pro fold':'https://egyptoutlet.com/public/uploads/all/LqflRjWAApky1EQ3vWToaWdn3v5Z1zy857bX9RaW.webp',
+    '11 pro':'https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc',
+    '11 pro xl':'https://cdn.beebom.com/mobile/google-pixel-11-pro-xl-back-front-3.png',
+    '11 pro fold':'https://ss7.vzw.com/is/image/VerizonWireless/google-pixel-11-pro-fold-256-gb-obsidian?fmt=webp-alpha&hei=3840&wid=3840',
     '10 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro-xl.jpg',
     '5a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-5a-5g.jpg',
     '5':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-5.jpg',
