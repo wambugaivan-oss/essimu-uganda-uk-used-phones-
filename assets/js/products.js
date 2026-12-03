@@ -651,7 +651,8 @@ const ACCESSORY_PRODUCT_IMAGES = {
     'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
   },
   Anker: {
-    'powercore 10000mah': 'https://rokbucket.rokomari.io/ProductNew20190903/1104X1581/Anker_PowerCore_10000_PD_Redux_Power_Ban-Anker-7cb01-355007.jpg'
+    'powercore 10000mah': 'https://rokbucket.rokomari.io/ProductNew20190903/1104X1581/Anker_PowerCore_10000_PD_Redux_Power_Ban-Anker-7cb01-355007.jpg',
+    'maggo 10000mah': 'https://down-id.img.susercontent.com/file/sg-11134201-7repr-m8khgn5rwutx2a'
   },
   Baseus: {
     '10000mah 20w': 'https://cellphones.com.vn/media/catalog/product/p/i/pin-sac-du-phong-baseus-bipow-10000mah-20w-man-hinh-lcd_1_.png'
@@ -659,8 +660,14 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Oraimo: {
     'powernova l11': 'https://www.techdenbd.com/backend/img/product/oraimo-powernova-l11-10000mah-22-5w-power-bank-opb-7103c-20260226-699ff073bc502.jpg',
     'traveler 15': 'https://ug.jumia.is/cms/external/pet/OR212EA3HK4AVNAFAMZ/e671969499ec09c1e4449fc89e82c2bb.jpg',
+    'type c 3a fast charging cable': 'https://cdn.youcan.shop/stores/b327a01623c22917cd8de22d24301f03/products/rzSoWl8Nw00rCMhB8UikNqFreRHmepi4Xr0378Ft.webp',
     'lightning 2a cable': 'https://almiria.co.ke/media/products/2023/11/OCD-L53.jpg',
     'powercube 10w': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/20/OCW-1111U-M53.png'
+  },
+  Oppo: {
+    '33w supervooc charger': 'https://www.bscom.cz/images/0/082d1fcae77407c9/2/oppo-nabijecka-vcb3haeh-3a-33w-usb3-0-white-eu.jpg?hash=488245943',
+    '65w supervooc charger': 'https://down-my.img.susercontent.com/file/my-11134207-7rase-ma12mub11ecl8c',
+    '80w supervooc charger': 'https://cdn.grupoelcorteingles.es/SGFM/dctm/MEDIA03/202408/28/00189050605206____3__1200x1200.jpg?height=1200&impolicy=Resize&width=1200'
   },
   Romoss: {
     '20000mah': 'https://cdn.comfy.ua/media/catalog/product/cache/5/image/600x/9df78eab33525d08d6e5fb8d27136e95/4/0/4032138112.webp.jpg'
@@ -669,7 +676,7 @@ const ACCESSORY_PRODUCT_IMAGES = {
     '10000mah 25w': 'https://www.megatone.net/images/Articulos/zoom2x/99/MKT1943MTP-2.jpg',
     'portable ssd t7': 'https://media.ldlc.com/r1600/ld/products/00/05/65/57/LD0005655730_2_0005655840.jpg',
     'original usb c cable 1m': 'https://img.pchome.com.tw/cs/items/DYBA67A900GCERU/l000001_1727420397.jpg',
-    'galaxy watch charger': 'https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/184/18479/18479028.jpg',
+    'watch charger': 'https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/184/18479/18479028.jpg',
     '15w wireless charger pad': 'https://cdn.talaco.net/talaco/assets/images/2022/08/31104446/levant-ep-p2400-ep-p2400tbegww-531924216.jpg',
     'wireless charger duo': 'https://springkart.in/cdn/shop/files/samsung-wireless-charger-dual-usb-port-view.webp?v=1744622460&width=1445',
     '15w adaptive fast charger': 'https://cdn.manomano.com/pim-media/images/medium/9ef9279c0b7d4b1b5755e47d911cdb1bd6385972.jpg'
@@ -677,17 +684,20 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Tecno: {
     '18w fast charger': 'https://ph-live-01.slatic.net/p/b673f3e5ba09fd93fd0c743b1f986eb3.jpg',
     '45w fast charger': 'https://down-ph.img.susercontent.com/file/cn-11134207-7ras8-maxu7ra3h9649d',
-    '70w ultra fast charger': 'https://img.drz.lazcdn.com/static/pk/p/9ca5c8535916b50d1039d30367816517.jpg_960x960q80.jpg_.webp'
+    '70w ultra fast charger': 'https://img.drz.lazcdn.com/static/pk/p/9ca5c8535916b50d1039d30367816517.jpg_960x960q80.jpg_.webp',
+    '33w fast charger': 'https://site.glotelho.cm/media/catalog/product/cache/3d5322e2293df1ca8e64a115bdb04917/c/h/chargeur_rapide_-_tecno_u330teb_c11.jpg'
   },
   Infinix: {
     '18w fast charger': 'https://infinixmobiles.in/cdn/shop/files/6_320189b6-397d-43c7-930c-ef0d391cd3ff.webp?v=1767591723&width=2000',
     '45w fast charger': 'https://pk.xpark.com/media/catalog/product/cache/cc4974be1c303eaafb326ed210fe8c88/w/h/whatsapp_image_2025-04-28_at_16.26.07_1.jpeg'
   },
   itel: {
-    '18w fast charger': 'https://site.glotelho.cm/media/catalog/product/cache/a58e2aabece67ef1697e83a3a038bdf7/c/h/chargeur_-_itel_icw_182ec_-_18_watts_-_avec_cordon_usb_vers_type-c_9__1.jpg'
+    '18w fast charger': 'https://site.glotelho.cm/media/catalog/product/cache/a58e2aabece67ef1697e83a3a038bdf7/c/h/chargeur_-_itel_icw_182ec_-_18_watts_-_avec_cordon_usb_vers_type-c_9__1.jpg',
+    '10w charger': 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/93/MTA-155622126/itel_itel_10w_kepala_charger_kabel_type-c_fast_charging_icw-102ec_adapter_full03_tc5ggcrf.jpg'
   },
   Xiaomi: {
-    '10000mah 22 5w': 'https://laptopmarket.az/image/cache/catalog/Xiaomi-Power-Bank-3-10000mAh-22-5W-PB100DZM-QC3-0-PD-Type-C-Two-way-Fast01-1000x1000.jpg'
+    '10000mah 22 5w': 'https://laptopmarket.az/image/cache/catalog/Xiaomi-Power-Bank-3-10000mAh-22-5W-PB100DZM-QC3-0-PD-Type-C-Two-way-Fast01-1000x1000.jpg',
+    '33w fast charger': 'https://xiaomistoreph.com/cdn/shop/files/Xiaomi_33WChargingComboType-AEU_WBG_2_1198x1198.jpg?v=1749552534'
   }
 };
 
