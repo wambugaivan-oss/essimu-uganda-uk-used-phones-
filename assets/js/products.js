@@ -593,6 +593,10 @@ const OTHER_DEVICE_IMAGES = {
 // catalogue model resolves to that specific product; uploaded admin photos win.
 const TV_PRODUCT_IMAGES = {
   Samsung: { 'du8000': 'https://images.samsung.com/is/image/samsung/p6pim/africa_en/ua65du8000uxke/gallery/africa-en-uhd-4k-tv-ua65du8000uxke-front-gray-542480040?%241164_776_PNG%24=' },
+  LG: {
+    'qned80': 'https://www.lg.com/content/dam/channel/wcms/de/d2c-content/qned/127-qned80-65-65qned80t6a/gallery/2010x1334/2024_65_QNED80_EU_02.jpg/jcr%3Acontent/renditions/thum-1600x1062.jpeg',
+    'nanocell nano75': 'https://www.lg.com/content/dam/channel/wcms/se/images/tv/65nano756pr_aeu_eesw_se_c/gallery/large01.jpg'
+  },
   TCL: {
     'c645': 'https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/europe/products/tv/c-series/c645/id-image/65-55-50c645/50-55-65-c64-front.png?t=1679637491642&w=800',
     'c845': 'https://www.appliancesonline.com.au/ak/4/2/f/e/42feb7a01fff275488b5ab04f201eabc0afb8df4_C845_55_65_75_85_front_inscreen-high.jpeg?width=814',
