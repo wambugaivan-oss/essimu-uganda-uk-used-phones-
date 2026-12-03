@@ -660,6 +660,7 @@ function audioFallbackImage(product) {
 function samsungModelKey(model) {
   return String(model || '')
     .toLowerCase()
+    .replace(/\+/g, ' plus ')
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/^(samsung )?(galaxy )?/, '')
     .replace(/\b(5g|4g|lte)\b/g, ' ')
