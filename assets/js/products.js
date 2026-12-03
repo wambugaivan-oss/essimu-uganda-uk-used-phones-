@@ -101,8 +101,8 @@ const SEO_PRODUCT_IMAGES = {
   'iphone 17': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg',
   'iphone 17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
   'iphone 17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
-  'iphone 18 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro.jpg',
-  'iphone 18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro-max.jpg',
+  'iphone 18 pro': 'https://fonesmart.com.vn/images/products/2026/09/10/original/iphone-18-pro-do-chery_1789017063.png',
+  'iphone 18 pro max': 'https://www.gsmarena.com.bd/images/products/Apple-iPhone-18Pro-Max.jpg',
 };
 
 // Model-specific Samsung Galaxy phone photos. Keys are normalized model names;
