@@ -523,7 +523,7 @@
 
   // ---------- product pages ----------
 
-  const PAGE_CATEGORIES = ['Phone', 'Tablet', 'Laptop', 'Smartwatch', 'Audio', 'TV'];
+  const PAGE_CATEGORIES = ['Phone', 'Tablet', 'Laptop', 'Smartwatch', 'Audio', 'TV', 'Accessory'];
 
   // A product gets its own page only when there is real information to
   // put on it (a price plus at least one confirmed detail). Everything
