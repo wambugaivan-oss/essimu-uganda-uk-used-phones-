@@ -48,7 +48,10 @@ const fallbackCases = [
   { brand: 'Apple', model: 'Apple Series 10 (42/46mm)', category: 'Smartwatch', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung Watch 8 Classic', category: 'Smartwatch', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung Crystal UHD DU8000 55 inch', category: 'TV', condition: 'Brand New' },
-  { brand: 'Hisense', model: 'Hisense U7 ULED 65 inch', category: 'TV', condition: 'Brand New' }
+  { brand: 'Hisense', model: 'Hisense U7 ULED 65 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Anker', model: 'Anker 20,000mAh', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '512GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Seagate', model: 'Portable External Hard Drive', storage: '2TB', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
