@@ -671,11 +671,14 @@ const LAPTOP_PRODUCT_IMAGES = {
     'macbook pro m1 pro': 'https://buytec.it/cdn/shop/products/apple-apple-macbook-pro-16-m1-max-10-cpu-32-gpu-64gb-1tb-2021-b-7155403-b2-39534899986672_2048x2048.jpg?v=1676307721'
   },
   Asus: {
-    'zenbook 14 oled': 'https://press.asus.com/assets/w_1024%2Ch_1024/81924e9b-0644-4e0f-85eb-c5e748f84180/ASUS%20Zenbook%2014%20OLED_UX3405MA_Product%20photo_3S_Foggy%20Silver_03.PNG'
+    'zenbook 14 oled': 'https://press.asus.com/assets/w_1024%2Ch_1024/81924e9b-0644-4e0f-85eb-c5e748f84180/ASUS%20Zenbook%2014%20OLED_UX3405MA_Product%20photo_3S_Foggy%20Silver_03.PNG',
+    'vivobook 15 oled': 'https://www.cdrmarket.cz/imgcache/6/8/pi54-185-m1505-oled249w-Vivobook-15-OLED-X1505V-M1505Y-noftp-1_-1_-1_236320.jpg'
   },
   Dell: {
     'latitude 5400': 'https://pro-jex.de/media/image/product/14521/lg/dell-latitude-5400.png',
     'latitude 5420': 'https://cdn.idealo.com/folder/Product/201733/3/201733394/s2_produktbild_max/dell-latitude-5420-767n6.jpg',
+    'latitude 7420': 'https://www.cto-technology.com/cdn/shop/files/7420bk-1.jpg?v=1757362979',
+    'latitude 7430': 'https://www.laptopsdirect.co.uk/Images/MR02Y_1_12430730_Supersize.jpg?v=5',
     'latitude 5440': 'https://i.dell.com/is/image/DellContent/content/dam/images/products/laptops-and-2-in-1s/latitude/14-5440-non-touch/la5440nt-rgb-cnb-00000ff090-gy.psd?fmt=jpg&hei=2629&wid=4210',
     // Latitude 7430 intentionally omitted until a verified laptop photo is sourced
   },
@@ -687,10 +690,14 @@ const LAPTOP_PRODUCT_IMAGES = {
   },
   Lenovo: {
     'thinkpad t480': 'https://images-cdn.ubuy.co.in/63513a37f69e5e1e8f6a69b4-used-lenovo-thinkpad-t480-14-hd.jpg',
-    'thinkpad t14 gen 3': 'https://mac24h.vn/images/detailed/90/T14_GEN_3_Mac24h_yn2j-b7_vhp8-j4.jpg'
+    'thinkpad t14 gen 3': 'https://mac24h.vn/images/detailed/90/T14_GEN_3_Mac24h_yn2j-b7_vhp8-j4.jpg',
+    'thinkpad x1 carbon gen 9': 'https://i.ebayimg.com/images/g/mZIAAOSwbIZjJiAm/s-l1200.jpg'
   },
   Samsung: {
     'galaxy book4 pro': 'https://img.pccomponentes.com/articles/1081/10815456/1942-samsung-galaxy-book4-pro-14-np940xgk-kg1es-intel-evo-core-ultra-5-125h-16gb-512gb-ssd-14-tactil.jpg'
+  },
+  Microsoft: {
+    'surface laptop 5': 'https://media.ldlc.com/r1600/ld/products/00/05/99/42/LD0005994261_0005994299_0005994321.jpg'
   }
 };
 
