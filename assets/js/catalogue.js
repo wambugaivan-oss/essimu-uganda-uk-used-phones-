@@ -150,8 +150,6 @@
     'google pixel 11 pro': 'https://www.videotron.com/sites/default/files/styles/cropped_small/public/image/google-pixel-11-pro-obsidian-front-and-back.png?itok=EGhv6fmc',
     'google pixel 11 pro xl': 'https://cdn.beebom.com/mobile/google-pixel-11-pro-xl-back-front-3.png',
     'google pixel 11 pro fold': 'https://ss7.vzw.com/is/image/VerizonWireless/google-pixel-11-pro-fold-256-gb-obsidian?fmt=webp-alpha&hei=3840&wid=3840',
-    'google pixel 10 pro': 'google-pixel-10-pro',
-    'google pixel 10 pro xl': 'google-pixel-10-pro-xl',
     'oppo find x8 pro': 'oppo-find-x8-pro',
     'oppo reno 12 pro': 'oppo-reno12-pro',
     'oppo a3 pro': 'oppo-a3-pro',
