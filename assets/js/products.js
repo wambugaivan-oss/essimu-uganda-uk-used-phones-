@@ -591,6 +591,16 @@ const OTHER_DEVICE_IMAGES = {
 
 // Exact-model photo fallbacks for audio products. Only use a photo when the
 // catalogue model resolves to that specific product; uploaded admin photos win.
+const TV_PRODUCT_IMAGES = {
+  Samsung: { 'du8000': 'https://images.samsung.com/is/image/samsung/p6pim/africa_en/ua65du8000uxke/gallery/africa-en-uhd-4k-tv-ua65du8000uxke-front-gray-542480040?%241164_776_PNG%24=' },
+  TCL: {
+    'c645': 'https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/europe/products/tv/c-series/c645/id-image/65-55-50c645/50-55-65-c64-front.png?t=1679637491642&w=800',
+    'c845': 'https://www.appliancesonline.com.au/ak/4/2/f/e/42feb7a01fff275488b5ab04f201eabc0afb8df4_C845_55_65_75_85_front_inscreen-high.jpeg?width=814',
+    'p635': 'https://assets.asaxiy.uz/product/items/desktop/b53b3a3d6ab90ce0268229151c9bde112022112617175322867PPhHXhcXyG.jpg.webp',
+    'p735': 'https://cdn1.smartprix.com/rx-iZ9MD3ER8-w1200-h1200/Z9MD3ER8.webp'
+  }
+};
+
 const ACCESSORY_PRODUCT_IMAGES = {
   Oraimo: {
     'powercube 10': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/20/OCW-1111U-M53.png'
@@ -720,6 +730,17 @@ function otherDeviceFallbackImage(product) {
   return map ? mappedImage(map, product.model, product.brand) : null;
 }
 
+function tvFallbackImage(product) {
+  const condition = String(product && product.condition || '').trim().toLowerCase();
+  if (!product || normalizedCategory(product) !== 'tv' ||
+      !['brand new', 'uk used'].includes(condition)) return null;
+  const map = brandMapFor(TV_PRODUCT_IMAGES, product.brand);
+  if (!map) return null;
+  const model = normalizedOtherModel(product.model, product.brand);
+  const key = Object.keys(map).sort((a,b) => b.length-a.length).find(k => model.includes(k));
+  return key ? optimizedProductImageUrl(map[key]) : null;
+}
+
 function accessoryFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || normalizedCategory(product) !== 'accessory' ||
@@ -776,6 +797,8 @@ function productImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new', 'uk used'].includes(condition)) return null;
   const brand = String(product.brand || '').trim().toLowerCase();
+  const tvImage = tvFallbackImage(product);
+  if (tvImage) return tvImage;
   const accessoryImage = accessoryFallbackImage(product);
   if (accessoryImage) return accessoryImage;
   const audioImage = audioFallbackImage(product);
