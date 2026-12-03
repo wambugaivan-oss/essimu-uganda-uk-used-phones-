@@ -706,7 +706,10 @@ const ACCESSORY_PRODUCT_IMAGES = {
     '30w usb c charger': 'https://static01.galaxus.com/productimages/3/8/5/4/5/7/2/3/8/5/7/6/6/0/5/7/0/0/8/019c2223-e232-7e9a-9713-09d54477ae2b_720.jpeg'
   },
   Kingston: {
-    'datatraveler exodia usb flash drive': 'https://tuanphong.vn/pictures/full/2021/10/1634005371-662-usb-256gb-datatraveler-exodia-dtx-2.jpg'
+    'datatraveler exodia usb flash drive': 'https://tuanphong.vn/pictures/full/2021/10/1634005371-662-usb-256gb-datatraveler-exodia-dtx-2.jpg',
+    'canvas select microsd card 32gb': 'https://vmart.pk/cdn/shop/files/products-SDCS32GBSP__1.jpg?v=1737390247',
+    'canvas select microsd card 64gb': 'https://www.electromisiones.com.ar/39845-large_default/memoria_micro_sd_kingston_canvas_select_64gb.jpg',
+    'canvas select microsd card 128gb': 'https://www.scan.co.uk/images/products/xlarge/2951689-xl-c.jpg'
   },
   Oraimo: {
     'drivegan 69w dual super car charger': 'https://cdn-img.oraimo.com/UG/2025/11/25/OCC-7691D-6.png',
@@ -739,6 +742,9 @@ const ACCESSORY_PRODUCT_IMAGES = {
   },
   Samsung: {
     '25w car charger': 'https://i.ebayimg.com/images/g/XyYAAOSw8pZkRi1C/s-l400.jpg',
+    'evo plus microsd card 64gb': 'https://media.binglee.com.au/cdn-cgi/image/fit%3Dscale-down%2Cf%3Dauto%2Cw%3D1079/8/9/5/7/8957d909675d76bb3448e5a73bba2b2ef30abb09_Samsung_MB_MC64SA_APC_Memory_Cards___Readers_Hero_1.jpg',
+    'evo plus microsd card 128gb': 'https://images.samsung.com/kdp/goods/2026/03/30/b024e0ad-9bec-4e8e-a508-f354fc20b0b8.png',
+    'evo plus microsd card 256gb': 'https://cdn.mwave.com.au/images/400/samsung_256gb_evo_plus_microsdxc_v30_a2_u3_memory_card_160mbs_ac91628_6550.jpg',
     '10000mah 25w': 'https://www.megatone.net/images/Articulos/zoom2x/99/MKT1943MTP-2.jpg',
     'portable ssd t7': 'https://media.ldlc.com/r1600/ld/products/00/05/65/57/LD0005655730_2_0005655840.jpg',
     'original usb c cable 1m': 'https://img.pchome.com.tw/cs/items/DYBA67A900GCERU/l000001_1727420397.jpg',
@@ -894,8 +900,10 @@ function normalizedCategory(product) {
   return String(product && product.category || '').trim().toLowerCase()
     .replace(/s$/, '').replace(/\s+/g, ' ');
 }
-function mappedImage(map, model, brand) {
-  const normalized = normalizedOtherModel(model, brand);
+function mappedImage(map, model, brand, storage) {
+  let normalized = normalizedOtherModel(model, brand);
+  const capacity = String(storage || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (capacity && !normalized.includes(capacity)) normalized = (normalized + ' ' + capacity).trim();
   const keys = Object.keys(map || {}).sort((a,b) => b.length-a.length);
   const match = keys.find(key => normalized === key || normalized.startsWith(key + ' '));
   return match ? optimizedProductImageUrl(map[match]) : null;
@@ -935,7 +943,7 @@ function accessoryFallbackImage(product) {
   if (!product || normalizedCategory(product) !== 'accessory' ||
       !['brand new', 'uk used'].includes(condition)) return null;
   const map = brandMapFor(ACCESSORY_PRODUCT_IMAGES, product.brand);
-  return map ? mappedImage(map, product.model, product.brand) : null;
+  return map ? mappedImage(map, product.model, product.brand, product.storage) : null;
 }
 
 function audioFallbackImage(product) {
