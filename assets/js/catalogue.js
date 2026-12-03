@@ -413,11 +413,9 @@
   }
 
   function legacyPhoto(title) {
-    const exact = LEGACY_PHOTOS[normalise(title)];
-    const loose = normalise(title).replace(/\s+[45]g\b/g, '');
-    const key = exact ? normalise(title) : Object.keys(LEGACY_PHOTOS).find(k => k.replace(/\s+[45]g\b/g, '') === loose);
-    if (!key) return null;
-    const source = LEGACY_PHOTO_BASE + LEGACY_PHOTOS[key] + '.jpg';
+    const slug = LEGACY_PHOTOS[normalise(title)];
+    if (!slug) return null;
+    const source = LEGACY_PHOTO_BASE + slug + '.jpg';
     // Use the same responsive WebP optimization as the brand catalogue pages.
     return 'https://images.weserv.nl/?url=' + encodeURIComponent(source) +
       '&w=640&h=640&fit=contain&output=webp&q=82';
