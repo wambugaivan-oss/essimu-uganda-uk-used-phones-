@@ -1,3 +1,5 @@
+import productImageFallback from '../lib/product-image-fallbacks.js';
+
 // ============================================================
 // ESSIMU UGANDA — LIVE GOOGLE MERCHANT CENTER PRODUCT FEED
 // /api/product-feed.xml
@@ -84,10 +86,20 @@ function specsLine(product) {
 // part end-to-end — the transformation logic itself is fully verifiable
 // without it.
 function buildFeedXml(products) {
-  const eligible = (products || []).filter(p => {
-    if (!p || !p.image_url || p.price == null || p.stock === 0) return false;
-    return Object.prototype.hasOwnProperty.call(BRAND_PAGE, p.brand);
-  });
+  const eligible = (products || []).map(p => {
+    if (!p || !Object.prototype.hasOwnProperty.call(BRAND_PAGE, p.brand)) return null;
+    const category = String(p.category || '').trim().toLowerCase().replace(/s$/, '');
+    const condition = String(p.condition || '').trim().toLowerCase();
+    if (category !== 'phone' || !['brand new', 'uk used'].includes(condition)) return null;
+    if (p.id == null || p.price == null || !Number.isFinite(Number(p.price)) || Number(p.price) <= 0) return null;
+    if (p.stock != null && Number(p.stock) === 0) return null;
+
+    // Reuse the exact-model fallback map already used by product pages and
+    // the product sitemap. Never substitute a generic brand image: unmatched
+    // models remain excluded until a real product photo is supplied.
+    const image = p.image_url || productImageFallback({ ...p, category: 'phone' });
+    return image ? { ...p, feedImage: image } : null;
+  }).filter(Boolean);
 
   const items = eligible.map(p => {
     const page = BRAND_PAGE[p.brand];
@@ -100,7 +112,7 @@ function buildFeedXml(products) {
     <title>${escapeXml(title)}</title>
     <description>${escapeXml(description)}</description>
     <link>${escapeXml(link)}</link>
-    <g:image_link>${escapeXml(p.image_url)}</g:image_link>
+    <g:image_link>${escapeXml(p.feedImage)}</g:image_link>
     <g:availability>in stock</g:availability>
     <g:price>${p.price} UGX</g:price>
     <g:brand>${escapeXml(p.brand)}</g:brand>
