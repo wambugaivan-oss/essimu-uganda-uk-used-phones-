@@ -458,6 +458,42 @@ const OTHER_DEVICE_IMAGES = {
   }
 };
 
+// Exact-model photo fallbacks for audio products. Only use a photo when the
+// catalogue model resolves to that specific product; uploaded admin photos win.
+const AUDIO_PRODUCT_IMAGES = {
+  Apple: {
+    'airpods 2nd gen': 'https://content.macstore.mx/img/sku/accapp701_FZ.jpg',
+    'airpods 3rd gen': 'https://cdn.shopify.com/s/files/1/0525/9290/2303/products/MME73_1600x.jpg?v=1635329076',
+    'airpods 4 with anc': 'https://www.pcrichard.com/dw/image/v2/BFXM_PRD/on/demandware.static/-/Sites-pcrichard-master-product-catalog/default/dw6c9d64eb/images/hires/AZ8_MXP93LL-A.jpg?sh=800&sm=fit&sw=800',
+    'airpods pro 2nd gen': 'https://vipoutlet.com/cdn/shop/files/3a82d3b177c44fab90b87528c43dffd1_dccfb4b8-67ea-4aa3-833d-5f85463f9d0d.jpg?v=1773853909',
+    'airpods max': 'https://i.ebayimg.com/images/g/bNcAAeSwS~5pjivm/s-l1200.png'
+  },
+  Samsung: {
+    'buds fe': 'https://resized-images.tiendamia.com/TMWIDTHxTMHEIGHT/marketplace_manager_service/production/product_362d2da2_mirakl_image_1_large.jpg',
+    'buds2': 'https://hotline.ua/img/tx/292/2923508675.jpg',
+    'buds2 pro': 'https://www.samsungmobilepress.com/file/AEDBF08B2F103371FF39C0D1557AAE6B4B4CB5A9B2CA74FDB2447E4EF2D00118A6E176AA339FEA569E09AA84AEA44CFB0761A165546B14BF7787A63BE261CA41BFFE7AADD4AD49E0110BE9E3EF3C3FEF8612C2944EAE7A4CE70CB81F2114189559110CD890D397D17B78EB2595A647BC1932583667B5DDA8738359D41DB1E68E',
+    'buds3 pro': 'https://pimcdn.sharafdg.com/cdn-cgi/image/width%3D1000%2Cheight%3D1000%2Cfit%3Dpad%2Cformat%3Dwebp%2Cquality%3D70/images/S400892679_1?1756981493%3Fg=0'
+  },
+  JBL: {
+    'tune buds': 'https://www.jbl.com.au/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw14ea1478/01.JBL_Tune%20Buds_Product%20Image_Hero_Black.png',
+    'charge 5': 'https://media.guitarcenter.com/is/image/MMGS7/L86965000001000-00-2000x2000.jpg',
+    'flip 6': 'https://msldigital.com.my/storage/2023/05/a6e94a0da9f8abe4984673b88aba3885.jpeg',
+    'xtreme 3': 'https://www.kjell.com/globalassets/productimages/917218_24814_01.jpg?format=jpg&h=960&mode=pad&w=960',
+    'partybox 310': 'https://kr.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw50976b6f/JBL_PartyBox_310_Hero_0176_x3.png',
+    'partybox 710': 'https://www.germanos.gr/images/type6/20408693/20408693_BluetoothJBLPartyBox710_medium_1.png',
+    'tour one': 'https://www.jbl.se/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7a69268f/JBL_TOUR_ONE_BLK_Hero.png?sh=680&sw=680'
+  },
+  Sony: {
+    'wf 1000xm5': 'https://www.istudio.store/cdn/shop/files/SonyWF-1000XM5-Black._001.jpg?v=1733912717&width=823',
+    'wh 1000xm4': 'https://www.sony.dk/image/5d02da5df552836db894cead8a68f5f3?fmt=png-alpha',
+    'wh 1000xm5': 'https://www.sony.ro/image/6145c1d32e6ac8e63a46c912dc33c5bb?fmt=png-alpha'
+  },
+  Anker: {
+    'soundcore motion': 'https://i5.walmartimages.com/asr/3b545d73-4892-44bc-910c-e89360643bce.646eab804f27aa3cf48fad6dfd5aa554.jpeg',
+    'soundcore boom 2': 'https://cdn.vatanbilgisayar.com/Upload/PRODUCT/anker/thumb/146463-3-3_large.jpg'
+  }
+};
+
 function normalizedOtherModel(model, brand) {
   let value = String(model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
   const brandPrefix = String(brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -500,6 +536,15 @@ function otherDeviceFallbackImage(product) {
   return map ? mappedImage(map, product.model, product.brand) : null;
 }
 
+function audioFallbackImage(product) {
+  const condition = String(product && product.condition || '').trim().toLowerCase();
+  if (!product || normalizedCategory(product) !== 'audio' ||
+      !['brand new', 'uk used'].includes(condition)) return null;
+  const map = brandMapFor(AUDIO_PRODUCT_IMAGES, product.brand);
+  if (!map) return null;
+  return mappedImage(map, product.model, product.brand);
+}
+
 function samsungModelKey(model) {
   return String(model || '')
     .toLowerCase()
@@ -538,6 +583,8 @@ function productImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new', 'uk used'].includes(condition)) return null;
   const brand = String(product.brand || '').trim().toLowerCase();
+  const audioImage = audioFallbackImage(product);
+  if (audioImage) return audioImage;
   if (brand === 'samsung') {
     const samsungPhone = samsungFallbackImage(product);
     if (samsungPhone) return samsungPhone;
@@ -570,7 +617,8 @@ function productImage(product) {
 
 function productImageAlt(product) {
   const model = String(product.model || '').trim();
-  return `${product.brand || 'Smartphone'} ${model} product photo at Essimu Uganda, Kampala`;
+  const category = String(product.category || 'product').trim().toLowerCase();
+  return `${product.brand || 'Product'} ${model} ${category} product photo at Essimu Uganda, Kampala`;
 }
 
 function specsLine(product) {
