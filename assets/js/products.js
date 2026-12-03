@@ -638,7 +638,7 @@ const LAPTOP_PRODUCT_IMAGES = {
   Dell: {
     'latitude 5400': 'https://pro-jex.de/media/image/product/14521/lg/dell-latitude-5400.png',
     'latitude 5420': 'https://cdn.idealo.com/folder/Product/201733/3/201733394/s2_produktbild_max/dell-latitude-5420-767n6.jpg',
-    'latitude 7430': 'https://www.dellonline.co.za/cdn/shop/products/shopify-favicon_bd3d26c4-4cd4-419d-8150-f7e6b05e0596_1080x.png?v=1663589737'
+    // Latitude 7430 intentionally omitted until a verified laptop photo is sourced
   },
   HP: {
     'elitebook 840 g7': 'https://img.pccomponentes.com/articles/1086/10861483/1979-hp-elitebook-840-g7-intel-core-i7-i7-10610u-16gb-512gb-ssd-14-9e897208-814b-46f9-8ff1-2e377756c956.jpg',
