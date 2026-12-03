@@ -451,6 +451,14 @@
   // ---------- database rows → products ----------
 
   // Returns null for rows that must not be shown (no confirmed price).
+  function optimizedPhoto(source) {
+    const remote = String(source || '');
+    if (!remote.startsWith('http://') && !remote.startsWith('https://')) return source;
+    if (remote.includes('images.weserv.nl')) return source;
+    return 'https://images.weserv.nl/?url=' + encodeURIComponent(remote) +
+      '&w=800&h=800&fit=contain&output=webp&q=82';
+  }
+
   function toProduct(row) {
     if (!row || !row.brand || !row.model || !(Number(row.price) > 0)) return null;
     const title = fullName(row.brand, row.model);
@@ -458,6 +466,7 @@
     const brand = BRANDS[row.brand];
     const price = Number(row.price);
     const priceMax = Number(row.price_max) > price ? Number(row.price_max) : null;
+    const sourceImage = row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null);
     // A discount is only shown when the shop recorded a real earlier price.
     const oldPrice = Number(row.original_price) > price ? Number(row.original_price) : null;
     return {
@@ -481,7 +490,7 @@
       soldOut: row.stock === 0,
       featured: !!row.featured,
       hotDeal: !!row.is_hot_deal,
-      image: row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null),
+      image: optimizedPhoto(sourceImage),
       ownPhoto: !!row.image_url,
       icon: (category === 'Phone' ? BRAND_ICONS[row.brand] : (CATEGORIES[category] || {}).icon) || '📱',
       updatedAt: row.updated_at || null
