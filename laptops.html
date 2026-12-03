@@ -217,8 +217,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
   <div class="footer-grid">
     <div>
       <div class="footer-brand">
-        <img class="logo-on-dark" src="/essimu-uganda-logo-white-gold.png" alt="Essimu Uganda – Technology, Made Accessible" width="164" height="52" loading="lazy">
-        <img class="logo-on-light" src="/essimu-uganda-logo-navy-gold.png" alt="Essimu Uganda – Technology, Made Accessible" width="164" height="52" loading="lazy">
+        <img class="logo-on-dark" src="/essimu-uganda-logo-white-gold.png" alt="Essimu Uganda – Technology, Made Accessible" width="164" height="52" loading="lazy">        <img class="logo-on-light" src="/essimu-uganda-logo-navy-gold.png" alt="Essimu Uganda – Technology, Made Accessible" width="164" height="52" loading="lazy">
       </div>
       <p class="footer-tagline">Uganda's trusted source for brand new and UK used smartphones at affordable prices. Samsung, iPhone, Google Pixel and more. Kisa Kya Maria Building, Shop B118, Basement, William Street, Kampala.</p>
       <div class="footer-cta">
@@ -287,7 +286,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 
 <script type="module">
 import { fetchProducts } from './assets/js/supabase.js';
-import { renderProductGrid } from './assets/js/products.js';
+import { renderProductGrid, injectProductSchema } from './assets/js/products.js';
 
 const grid = document.getElementById('productsGrid');
 const countEl = document.getElementById('resultsCount');
@@ -312,6 +311,7 @@ function applyFiltersAndRender(){
 async function init(){
   grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);">Loading Laptops…</div>';
   ALL_PRODUCTS = await fetchProducts({ category: 'Laptop' });
+  injectProductSchema(ALL_PRODUCTS, 'https://essimuuganda.site/laptops.html');
   cntAll.textContent = ALL_PRODUCTS.length;
   applyFiltersAndRender();
 }
