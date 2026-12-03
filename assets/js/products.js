@@ -60,9 +60,10 @@ function discountPercent(product) {
   return Math.round((1 - product.price / product.original_price) * 100);
 }
 
-// Product-photo fallbacks for brand-new Apple iPhones.
-// Existing admin-uploaded images remain the source of truth. These fallbacks
-// deliberately apply only to Brand New stock; UK Used listings are untouched.
+// Product-photo fallbacks for Apple iPhones across Brand New and UK Used stock.
+// Existing admin-uploaded images remain the source of truth. The same exact
+// model-to-photo mapping is used for both conditions; other conditions and
+// non-Apple products are left untouched.
 const SEO_PRODUCT_IMAGES = {
   'iphone 8': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8.jpg',
   'iphone 8 plus': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-8-plus.jpg',
@@ -112,9 +113,10 @@ function optimizedProductImageUrl(source) {
 function productImage(product) {
   // Images explicitly uploaded in the admin remain the source of truth.
   if (product && product.image_url) return product.image_url;
+  const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product ||
       String(product.brand || '').trim().toLowerCase() !== 'apple' ||
-      String(product.condition || '').trim().toLowerCase() !== 'brand new') return null;
+      !['brand new', 'uk used'].includes(condition)) return null;
 
   const model = String(product.model || '')
     .toLowerCase()
