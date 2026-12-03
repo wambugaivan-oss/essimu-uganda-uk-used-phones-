@@ -830,7 +830,8 @@ const LAPTOP_PRODUCT_IMAGES = {
     'zenbook 14 oled': 'https://press.asus.com/assets/w_1024%2Ch_1024/81924e9b-0644-4e0f-85eb-c5e748f84180/ASUS%20Zenbook%2014%20OLED_UX3405MA_Product%20photo_3S_Foggy%20Silver_03.PNG',
     'rog strix g16': 'https://in.store.asus.com/media/catalog/product/g/6/g614ji-bg711ws_1_.jpg',
     'vivobook 15 oled': 'https://www.cdrmarket.cz/imgcache/6/8/pi54-185-m1505-oled249w-Vivobook-15-OLED-X1505V-M1505Y-noftp-1_-1_-1_236320.jpg',
-    'tuf gaming f17': 'https://i5.walmartimages.com/seo/TUF-Gaming-F17-17-3-Full-HD-Gaming-Laptop-Intel-Core-i7-i7-13620H-NVIDIA-GeForce-RTX-4060-8-GB-1TB-SSD-Windows-11-Home-FX707VV-RB74_0766ce11-bc10-4e50-b5a1-393339b235c7.438f61f598bbbf730c3185f11a83e80c.jpeg'
+    'tuf gaming f17': 'https://i5.walmartimages.com/seo/TUF-Gaming-F17-17-3-Full-HD-Gaming-Laptop-Intel-Core-i7-i7-13620H-NVIDIA-GeForce-RTX-4060-8-GB-1TB-SSD-Windows-11-Home-FX707VV-RB74_0766ce11-bc10-4e50-b5a1-393339b235c7.438f61f598bbbf730c3185f11a83e80c.jpeg',
+    'rog zephyrus duo': 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6568/6568607_rd.jpg'
   },
   Dell: {
     'latitude 5400': 'https://pro-jex.de/media/image/product/14521/lg/dell-latitude-5400.png',
@@ -841,7 +842,8 @@ const LAPTOP_PRODUCT_IMAGES = {
     'xps 13 plus': 'https://benson.ph/cdn/shop/products/xs9320t-cnb-00005ff090-sl.jpg?v=1674269600',
     'alienware m15 r4': 'https://www.notebookcheck.net/fileadmin/Notebooks/Alienware/m15_R4/Alienware_m15_R4_4.jpg',
     'latitude 5440': 'https://i.dell.com/is/image/DellContent/content/dam/images/products/laptops-and-2-in-1s/latitude/14-5440-non-touch/la5440nt-rgb-cnb-00000ff090-gy.psd?fmt=jpg&hei=2629&wid=4210',
-    // Latitude 7430 intentionally omitted until a verified laptop photo is sourced
+    // Latitude 7430 intentionally omitted until a verified laptop photo is sourced,
+    'precision 5570': 'https://metrocs.co.uk/cdn/shop/files/99549580_1397707190_1024x1024%402x.jpg?v=1719488311'
   },
   HP: {
     'elitebook 840 g5': 'https://www.laptopsdirect.co.uk/Images/3JX27EA_1_supersize.jpg?v=2',
@@ -857,7 +859,8 @@ const LAPTOP_PRODUCT_IMAGES = {
     'thinkpad t14 gen 3': 'https://mac24h.vn/images/detailed/90/T14_GEN_3_Mac24h_yn2j-b7_vhp8-j4.jpg',
     'thinkpad x1 carbon gen 9': 'https://i.ebayimg.com/images/g/mZIAAOSwbIZjJiAm/s-l1200.jpg',
     'legion 5': 'https://defis.ua/image/cache/catalog/2/21/21383-500x500.jpg',
-    'legion pro 7': 'https://notebookspec.com/storage/notebook/13392-1.png'
+    'legion pro 7': 'https://notebookspec.com/storage/notebook/13392-1.png',
+    'yoga 9i': 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6502/6502224cv3d.jpg'
   },
   Samsung: {
     'galaxy book4 pro': 'https://img.pccomponentes.com/articles/1081/10815456/1942-samsung-galaxy-book4-pro-14-np940xgk-kg1es-intel-evo-core-ultra-5-125h-16gb-512gb-ssd-14-tactil.jpg'
@@ -868,7 +871,15 @@ const LAPTOP_PRODUCT_IMAGES = {
     'surface pro 9': 'https://media-cdn.bnn.in.th/251020/Microsoft-Surface-Pro9-i5-8-256-Thai-Sapphire-QEZ-00051-2-square_medium.jpg',
     'surface pro 11': 'https://www.pc-canada.com/dd2/img/item/A-1500x1500/8747295-2.jpg'
   }
-};
+
+  MSI: {
+    'raider ge78': 'https://storage-asset.msi.com/jp/picture/image/2023_MSI_NB_JP/202303/MSI_NB_Raider_GE78_photo01.png',
+    'surface laptop studio 2': 'https://s3-ap-southeast-1.amazonaws.com/hnsgsfp/9/images/MICROSOFT_Surface_Laptop_Studio_2/1.png',
+    'surface book 3': 'https://www.custommacbd.com/cdn/shop/products/surfacebook3custommacbd_aec191cf-97cd-4c7c-9048-f73fd851103f.jpg?v=1613634966'
+  },
+  Razer: {
+    'blade 18': 'https://cdn.mos.cms.futurecdn.net/wFyxVXaKnUzpp6wF5GSWdE.jpg'
+  },};
 
 function laptopFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
