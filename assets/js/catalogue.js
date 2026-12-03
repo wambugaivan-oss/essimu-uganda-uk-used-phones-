@@ -491,7 +491,7 @@
     let model = String(row.model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const prefix = brand.replace(/[^a-z0-9]+/g, ' ').trim();
     if (prefix) model = model.replace(new RegExp('^' + prefix + ' '), '');
-    model = model.replace(/\\b\\d+\\s?gb\\b/g, ' ').replace(/\\s+/g, ' ').trim();
+    model = model.replace(/\b\d+\s?gb\b/g, ' ').replace(/\s+/g, ' ').trim();
     const key = Object.keys(map).sort((a, b) => b.length - a.length)
       .find(candidate => model === candidate || model.startsWith(candidate + ' '));
     return key ? map[key] : null;
