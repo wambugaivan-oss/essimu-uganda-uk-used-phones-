@@ -71,13 +71,13 @@ const SEO_PRODUCT_IMAGES = {
 function productImage(product) {
   if (product && product.image_url) return product.image_url;
   if (!product || product.brand !== 'Apple') return null;
-  const model = String(product.model || '').toLowerCase().replace(/\\s+/g, ' ').trim();
+  const model = String(product.model || '').toLowerCase().replace(/\s+/g, ' ').trim();
   return SEO_PRODUCT_IMAGES[model] || null;
 }
 
 function productImageAlt(product) {
   const model = String(product.model || '').trim();
-  return `Apple ${model} smartphone product photo at Essimu Uganda, Kampala`;
+  return `${product.brand || 'Smartphone'} ${model} product photo at Essimu Uganda, Kampala`;
 }
 
 function specsLine(product) {
