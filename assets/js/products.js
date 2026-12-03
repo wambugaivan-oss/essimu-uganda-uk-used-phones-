@@ -616,9 +616,13 @@ function productImage(product) {
 }
 
 function productImageAlt(product) {
+  const brand = String(product.brand || '').trim();
   const model = String(product.model || '').trim();
+  const productName = brand && model.toLowerCase().startsWith(brand.toLowerCase())
+    ? model
+    : [brand, model].filter(Boolean).join(' ');
   const category = String(product.category || 'product').trim().toLowerCase();
-  return `${product.brand || 'Product'} ${model} ${category} product photo at Essimu Uganda, Kampala`;
+  return `${productName || 'Product'} ${category} product photo at Essimu Uganda, Kampala`;
 }
 
 function specsLine(product) {
