@@ -689,6 +689,7 @@ const ACCESSORY_PRODUCT_IMAGES = {
   },
   Infinix: {
     '18w fast charger': 'https://infinixmobiles.in/cdn/shop/files/6_320189b6-397d-43c7-930c-ef0d391cd3ff.webp?v=1767591723&width=2000',
+    '33w fast charger': 'https://pk.xpark.com/media/catalog/product/cache/cc4974be1c303eaafb326ed210fe8c88/w/h/whatsapp_image_2025-04-28_at_16.26.07_3__1.jpeg',
     '45w fast charger': 'https://pk.xpark.com/media/catalog/product/cache/cc4974be1c303eaafb326ed210fe8c88/w/h/whatsapp_image_2025-04-28_at_16.26.07_1.jpeg'
   },
   itel: {
