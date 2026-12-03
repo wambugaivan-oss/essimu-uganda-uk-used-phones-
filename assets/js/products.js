@@ -672,6 +672,10 @@ const ACCESSORY_PRODUCT_IMAGES = {
     'original lightning cable': 'https://media.4rgos.it/i/Argos/1168790_R_Z004A',
     'watch magnetic fast charging cable': 'https://cf.shopee.tw/file/tw-11134207-7r98t-lx6efgxer4ti73',
     'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg',
+    '30w usb c charger': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MY1W2_GEO_BR?.v=1595349845000&fmt=jpeg&hei=2000&qlt=95&wid=2000',
+    '61w macbook charger': 'https://i.ebayimg.com/images/g/8TMAAOSwFNdjGm8j/s-l1200.jpg',
+    'magsafe charger 15w': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MHXH3_AV1?.v=M1VzY2ljeFlzTWQ3Nk00MURQVnpSMVZya2lKWlJmUEwrYndWOTJiVWJWQUYwVmtIbGRkS25RMVpBRlo0bk5DUUJrc0hiZWVveXB2VlZCZXFveE1jSUE&fmt=jpeg&hei=1144&qlt=90&wid=1144',
+    'usb c charge cable 1m': 'https://admin.js.qa/cdn-cgi/image/format%3Dwebp%2Cquality%3D80/media/catalog/product/cache/ad992bc691f4810f5e4a3ed19a3544f2/6/0/601001000006946_1.jpg',
     '35w dual usb c port compact power adapter': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MNWP3_GEO_CN?.v=cFgzRmJQU0dkUlZ3TWE0YmJhUlljVnFwc3MzeTdYYk93SEk5TXdaOTI1eStpNFY0WVMxUVlnblJXSGt4T2pKc05YajRySzdhTG5JS2RCRzRBYTNjWlE&fmt=jpeg&hei=1144&qlt=90&wid=1144'
   },
   Anker: {
@@ -694,6 +698,10 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Oraimo: {
     'drivegan 69w dual super car charger': 'https://cdn-img.oraimo.com/UG/2025/11/25/OCC-7691D-6.png',
     'hydra 8 strong magnetic car mount': 'https://neotechaccessories.com/cdn/shop/files/oraimo-hydra-8-magnetic-air-vent-car-phone-mountneo-tech-accessories-8066670.webp?v=1780881618',
+    'powerjet 130 27600mah 130w power bank': 'https://static-01.daraz.com.bd/p/9bdbcdd1914484d0a7d7e8a0463616d2.jpg',
+    'powergan 25w gan fast charger': 'https://cdn-img.oraimo.com/CI/2025/12/26/oraimo-charger-powergan-251-OCW-5251-01-25W-GaN-Ultra-Fast.jpg',
+    'powergan 35w gan charger kit': 'https://cdn-img.oraimo.com/BD/2025/11/25/oraimo-OCE-5351U-1.jpg',
+    'powergan 45w gan fast wall charger': 'https://ke.jumia.is/cms/external/pet/OR019EA6HXVXWNAFAMZ/e0f54b417ff9e00ab01f687191e791b9.jpg',
     'magpower 15 10000mah wireless power bank': 'https://be.oraimo.com/cdn/shop/files/magpower-15-opb-7102w-1.webp?v=1748253486&width=600',
     'hypergan 65w gan charger kit with 100w cable': 'https://cdn-img.oraimo.com/fit-in/600x600/NG/product/2024/08/14/OCW-7652U.png',
     'powernova l11': 'https://www.techdenbd.com/backend/img/product/oraimo-powernova-l11-10000mah-22-5w-power-bank-opb-7103c-20260226-699ff073bc502.jpg',
