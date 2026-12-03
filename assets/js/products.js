@@ -690,6 +690,7 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Anker: {
     '20000mah': 'https://down-sg.img.susercontent.com/file/sg-11134207-824gn-mfnfqx6t1y4p23',
     '20 000mah': 'https://down-sg.img.susercontent.com/file/sg-11134207-824gn-mfnfqx6t1y4p23',
+    '737 24000mah 140w power bank': 'https://cdn.shopify.com/s/files/1/0493/9834/9974/products/A1289011-Anker_737_Power_Bank_PowerCore_24K_1.png?v=1775967275&width=3840',
     '3 in 1 wireless charging station': 'https://www.notebookcheck.net/fileadmin/_processed_/f/0/csm_Anker-3-in-1-Prime-Wireless-charging-station-1_f15e2c3da0.png',
     'powercore 10000mah': 'https://rokbucket.rokomari.io/ProductNew20190903/1104X1581/Anker_PowerCore_10000_PD_Redux_Power_Ban-Anker-7cb01-355007.jpg',
     'maggo 10000mah': 'https://down-id.img.susercontent.com/file/sg-11134201-7repr-m8khgn5rwutx2a'
@@ -707,6 +708,10 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Oraimo: {
     'drivegan 69w dual super car charger': 'https://cdn-img.oraimo.com/UG/2025/11/25/OCC-7691D-6.png',
     'hydra 8 strong magnetic car mount': 'https://neotechaccessories.com/cdn/shop/files/oraimo-hydra-8-magnetic-air-vent-car-phone-mountneo-tech-accessories-8066670.webp?v=1780881618',
+    'highway 15 15 5w car charger': 'https://cdn-img.oraimo.com/tinymce/images/3cabac3890bf463f65ce7778ef73ee11668e27f0042d3.jpg',
+    'powerflow b11 10000mah 15w power bank': 'https://cdn-img.oraimo.com/EG/2026/01/29/oraimo-PowerFlow-B11-10000mAh-TYPE-C-Power-Bank-OPB-1102-1.jpg',
+    'powernova q21 20000mah 22 5w power bank': 'https://cdn-img.oraimo.com/GH/2025/07/03/oraimo-power-bank-powernova-q21-opb-7200q-1.jpg',
+    'powergan 35w gan fast charger kit': 'https://cdn-img.oraimo.com/BD/2025/11/25/oraimo-OCE-5351U-1.jpg',
     'powerjet 130 27600mah 130w power bank': 'https://static-01.daraz.com.bd/p/9bdbcdd1914484d0a7d7e8a0463616d2.jpg',
     'powergan 25w gan fast charger': 'https://cdn-img.oraimo.com/CI/2025/12/26/oraimo-charger-powergan-251-OCW-5251-01-25W-GaN-Ultra-Fast.jpg',
     'powergan 35w gan charger kit': 'https://cdn-img.oraimo.com/BD/2025/11/25/oraimo-OCE-5351U-1.jpg',
