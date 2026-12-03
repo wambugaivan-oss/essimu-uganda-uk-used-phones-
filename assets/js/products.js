@@ -297,8 +297,7 @@ const OTHER_PHONE_IMAGES = {
     'find x8':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8.jpg',
     'find x7 ultra':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg',
     'reno14 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14-pro.jpg',
-    'reno14':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',    'reno13 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',
-    'reno13':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13.jpg',
+    'reno14':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',    'reno13 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',    'reno13':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13.jpg',
     'reno12 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12-pro.jpg',
     'reno12':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12.jpg',
     'reno11 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno11-pro.jpg',
@@ -503,15 +502,11 @@ const LAPTOP_PRODUCT_IMAGES = {
   },
   Apple: {
     'macbook air m1': 'https://basselectronics.ca/cdn/shop/products/MGN63LL_1200x.jpg?v=1637980344',
-    'macbook air m2': 'https://media.education.studio7thailand.com/86098/Apple-MacBook-Air-13-M2-chip-Midnight-1-square_medium.jpg',
     'macbook air m4': 'https://sidewalk-pro.s3-us-west-2.amazonaws.com/images/0448267b-711d-40e9-b002-09717666838f'
   },
   HP: {
     'elitebook 840 g9': 'https://www.mediaexpert.pl/media/cache/resolve/gallery/images/38/3836986/Laptop-HP-EliteBook-840-G9-1.jpg'
   },
-  Lenovo: {
-    'thinkpad x1 carbon gen 9': 'https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/X1CarbonYoga2021_teaser.jpg'
-  }
 };
 
 function laptopFallbackImage(product) {
@@ -597,7 +592,6 @@ function samsungFallbackImage(product) {
     .find(name => model === name || model.startsWith(name + ' '));
   return match ? optimizedProductImageUrl(SAMSUNG_PRODUCT_IMAGES[match]) : null;
 }
-
 function optimizedProductImageUrl(source) {
   // Serve fallback catalogue photos as responsive-sized WebP via the image
   // optimization CDN instead of downloading the original large JPEGs.
