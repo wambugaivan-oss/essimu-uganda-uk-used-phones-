@@ -35,7 +35,9 @@ function jsonLd(data) {
 }
 
 function conditionUrl(p) {
-  return p.cond === 'Brand New' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition';
+  if (p.cond === 'Brand New') return 'https://schema.org/NewCondition';
+  if (p.cond === 'UK Used') return 'https://schema.org/UsedCondition';
+  return null;
 }
 
 function pageTitle(p) {
@@ -62,11 +64,13 @@ function categoryCrumb(p) {
 function structuredData(p, url, crumb) {
   const availability = p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
   const seller = { '@type': 'Organization', name: 'Essimu Uganda', url: SITE_URL + '/' };
+  const condition = conditionUrl(p);
   const offer = p.priceMax
     ? { '@type': 'AggregateOffer', priceCurrency: 'UGX', lowPrice: String(p.price), highPrice: String(p.priceMax),
-        itemCondition: conditionUrl(p), availability, url, seller }
+        availability, url, seller }
     : { '@type': 'Offer', priceCurrency: 'UGX', price: String(p.price),
-        itemCondition: conditionUrl(p), availability, url, seller };
+        availability, url, seller };
+  if (condition) offer.itemCondition = condition;
   const product = {
     '@type': 'Product',
     '@id': url + '#product',
@@ -74,13 +78,14 @@ function structuredData(p, url, crumb) {
     sku: String(p.id),
     brand: { '@type': 'Brand', name: p.brand },
     category: p.category,
-    description: metaDescription(p),
-    itemCondition: conditionUrl(p),
+    description: p.description || metaDescription(p),
     url,
     offers: offer
   };
-  // Only a photo the shop uploaded is described in structured data.
-  if (p.ownPhoto) product.image = p.image;
+  if (condition) product.itemCondition = condition;
+  // Include any real product image available to the page, including the
+  // model-specific catalogue fallback. Never invent a product image URL.
+  if (p.image) product.image = p.image;
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: crumb.name, path: crumb.path },
@@ -172,14 +177,18 @@ function renderProductPage(p, siblings, related) {
   const url = SITE_URL + Catalogue.productPath(p);
   const crumb = categoryCrumb(p);
   const isUsed = p.cond === 'UK Used';
-  const rows = [['Brand', p.brand], ['Model', p.model], ['Condition', p.cond]].concat(Catalogue.specsList(p).filter(r => r[0] !== 'Series' || r[1]))
+  const rows = [['Brand', p.brand], ['Model', p.model]]
+    .concat(p.cond ? [['Condition', p.cond]] : [])
+    .concat(Catalogue.specsList(p).filter(r => r[0] !== 'Series' || r[1]))
     .concat([['Availability', p.soldOut ? 'Sold out — ask us when it is back' : 'In stock']]);
   const badgeClass = p.soldOut ? 'out' : (isUsed ? 'used' : 'new');
   const display = [p.title, p.storage].filter(Boolean).join(' ');
 
   const conditionText = isUsed
     ? 'This is a UK used device. Every used device we sell is tested (display, touch, cameras, speakers, charging, network, battery and more) and graded honestly. Minor signs of previous use are normal, and we explain the exact condition of your unit before you pay. See the <a href="/terms.html#used-condition">condition grades</a>.'
-    : 'This is a brand new device. Please inspect it in the shop or on delivery and ask us anything before you pay.';
+    : (p.cond === 'Brand New'
+      ? 'This is a brand new product. Please inspect it in the shop or on delivery and ask us anything before you pay.'
+      : 'Please contact Essimu Uganda to confirm the exact condition and included items before ordering.');
 
   const body =
     '<main class="pp">\n' +
@@ -198,7 +207,7 @@ function renderProductPage(p, siblings, related) {
     '<table class="pp-specs"><tbody>' + rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>\n' +
     '</div>\n</div>\n' +
     (p.description ? '<section class="pp-sec"><h2>About this ' + esc(p.category === 'Phone' ? 'phone' : 'product') + '</h2><p>' + esc(p.description) + '</p></section>\n' : '') +
-    '<section class="pp-sec"><h2>Condition</h2><p>' + conditionText + '</p></section>\n' +
+    (p.cond ? '<section class="pp-sec"><h2>Condition</h2><p>' + conditionText + '</p></section>\n' : '') +
     (siblings.length ? '<section class="pp-sec"><h2>Other versions of the ' + esc(p.model) + '</h2><div class="pp-grid">' + siblings.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Warranty, delivery and payment</h2><ul>' +
     '<li>3-month warranty on products, plus a 2-week guarantee, as set out on your receipt. <a href="/terms.html#warranty">Read the warranty</a>.</li>' +
