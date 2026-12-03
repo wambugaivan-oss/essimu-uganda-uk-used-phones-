@@ -710,6 +710,7 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Oraimo: {
     'drivegan 69w dual super car charger': 'https://cdn-img.oraimo.com/UG/2025/11/25/OCC-7691D-6.png',
     'hydra 8 strong magnetic car mount': 'https://neotechaccessories.com/cdn/shop/files/oraimo-hydra-8-magnetic-air-vent-car-phone-mountneo-tech-accessories-8066670.webp?v=1780881618',
+    'hypergan 65w gan charger kit with 100w cable': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/27/OCW-7652U-1080.png',
     'powerjet 130 27600mah 130w power bank': 'https://static-01.daraz.com.bd/p/9bdbcdd1914484d0a7d7e8a0463616d2.jpg',
     'powergan 25w gan fast charger': 'https://cdn-img.oraimo.com/CI/2025/12/26/oraimo-charger-powergan-251-OCW-5251-01-25W-GaN-Ultra-Fast.jpg',
     'powergan 35w gan charger kit': 'https://cdn-img.oraimo.com/BD/2025/11/25/oraimo-OCE-5351U-1.jpg',
