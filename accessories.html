@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/assets/js/shell.js"></script>
-<title>Phone Accessories Uganda | Essimu</title>
-<meta name="description" content="Shop phone chargers, cables, power banks, cases and screen protectors in Kampala at Essimu Uganda.">
+<title>Phone Accessories Uganda – Chargers, Cables, Power Banks, Cases, Memory Cards | Essimu Uganda</title>
+<meta name="description" content="Buy phone chargers (18W to 120W), cables, power banks, cases, tempered glass, memory cards, flash drives, wireless chargers and more in Kampala, Uganda. iPhone, Samsung, Tecno and Infinix accessories. Order on WhatsApp.">
 <meta name="keywords" content="phone accessories Uganda, chargers Uganda, power bank price Uganda, phone case Kampala">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://essimuuganda.site/accessories.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Phone Accessories Uganda – Chargers, Cables, Power Banks, Cases | Essimu Uganda">
-<meta property="og:description" content="Buy chargers, cables, power banks, cases and screen protectors in Kampala Uganda at the best prices.">
+<meta property="og:title" content="Phone Accessories Uganda – Chargers, Cables, Power Banks, Cases, Memory Cards | Essimu Uganda">
+<meta property="og:description" content="Buy phone chargers (18W to 120W), cables, power banks, cases, tempered glass, memory cards, flash drives, wireless chargers and more in Kampala, Uganda. iPhone, Samsung, Tecno and Infinix accessories. Order on WhatsApp.">
 <meta property="og:url" content="https://essimuuganda.site/accessories.html">
 <meta property="og:site_name" content="Essimu Uganda">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,13 +183,9 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 <button class="filter-btn active" data-cond="all">All (<span id="cnt-all">0</span>)</button>
 <button class="filter-btn" data-cond="UK Used">UK Used</button>
 <button class="filter-btn" data-cond="Brand New">Brand New</button>
-<select class="filter-select" id="brandSelect">
+<input type="search" class="filter-select" id="accSearch" placeholder="Search e.g. 45W charger, iPhone 15 case…" aria-label="Search accessories" autocomplete="off" style="min-width:210px">
+<select class="filter-select" id="brandSelect" aria-label="Category">
 <option value="all">All Categories</option>
-<option value="Chargers">Chargers</option>
-<option value="Cables">Cables</option>
-<option value="Power Banks">Power Banks</option>
-<option value="Cases">Cases</option>
-<option value="Screen Protectors">Screen Protectors</option>
 </select>
 <select class="filter-select" id="sortSelect">
 <option value="default">Sort: Default</option>
@@ -285,40 +281,69 @@ import { renderProductGrid } from './assets/js/products.js';
 const grid = document.getElementById('productsGrid');
 const countEl = document.getElementById('resultsCount');
 const cntAll = document.getElementById('cnt-all');
+const searchEl = document.getElementById('accSearch');
+const catSelect = document.getElementById('brandSelect');
+const PAGE_SIZE = 60;
 
 let ALL_PRODUCTS = [];
 let condFilter = 'all';
-let brandFilter = 'all';
+let seriesFilter = 'all';
+let query = '';
 let sortMode = 'default';
+let shown = PAGE_SIZE;
+
+function matches(p){
+  if (condFilter !== 'all' && p.condition !== condFilter) return false;
+  if (seriesFilter !== 'all' && p.series !== seriesFilter) return false;
+  if (!query) return true;
+  const hay = (p.brand + ' ' + p.model + ' ' + (p.storage || '') + ' ' + (p.series || '') + ' ' + (p.description || '')).toLowerCase();
+  return query.split(/\s+/).every(w => hay.includes(w));
+}
 
 function applyFiltersAndRender(){
-  let list = ALL_PRODUCTS.filter(p =>
-    (condFilter === 'all' || p.condition === condFilter) &&
-    (brandFilter === 'all' || p.brand === brandFilter)
-  );
+  let list = ALL_PRODUCTS.filter(matches);
   if (sortMode === 'low')  list = list.slice().sort((a, b) => a.price - b.price);
   if (sortMode === 'high') list = list.slice().sort((a, b) => b.price - a.price);
   countEl.textContent = list.length + ' items found';
-  renderProductGrid(grid, list);
+  renderProductGrid(grid, list.slice(0, shown));
+  const old = document.getElementById('showMoreAcc'); if (old) old.remove();
+  if (list.length > shown) {
+    grid.insertAdjacentHTML('afterend', '<div id="showMoreAcc" style="text-align:center;margin:24px 0;"><button class="filter-btn" id="showMoreAccBtn" type="button">Show more (' + (list.length - shown) + ' left)</button></div>');
+    document.getElementById('showMoreAccBtn').addEventListener('click', () => { shown += PAGE_SIZE; applyFiltersAndRender(); });
+  }
+}
+
+function buildCategories(){
+  const counts = {};
+  ALL_PRODUCTS.forEach(p => { if (p.series) counts[p.series] = (counts[p.series] || 0) + 1; });
+  Object.keys(counts).sort().forEach(k => {
+    const o = document.createElement('option'); o.value = k; o.textContent = k + ' (' + counts[k] + ')'; catSelect.appendChild(o);
+  });
 }
 
 async function init(){
   grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);">Loading Accessories…</div>';
   ALL_PRODUCTS = await fetchProducts({ category: 'Accessory' });
   cntAll.textContent = ALL_PRODUCTS.length;
+  buildCategories();
+  const want = new URLSearchParams(location.search).get('cat');
+  if (want && [...catSelect.options].some(o => o.value === want)) { catSelect.value = want; seriesFilter = want; }
   applyFiltersAndRender();
 }
 
+function reset(){ shown = PAGE_SIZE; applyFiltersAndRender(); }
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (!btn.dataset.cond) return;
+    document.querySelectorAll('.filter-btn[data-cond]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     condFilter = btn.dataset.cond;
-    applyFiltersAndRender();
+    reset();
   });
 });
-document.getElementById('brandSelect').addEventListener('change', e => { brandFilter = e.target.value; applyFiltersAndRender(); });
-document.getElementById('sortSelect').addEventListener('change', e => { sortMode = e.target.value; applyFiltersAndRender(); });
+catSelect.addEventListener('change', e => { seriesFilter = e.target.value; reset(); });
+searchEl.addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); reset(); });
+document.getElementById('sortSelect').addEventListener('change', e => { sortMode = e.target.value; reset(); });
 
 init();
 </script>

@@ -42,7 +42,8 @@ function conditionUrl(p) {
 }
 
 function pageTitle(p) {
-  const detail = [p.title, p.storage, p.cond].filter(Boolean).join(' ');
+  // Accessories are all sold new, so "Brand New" would only add noise to their titles.
+  const detail = [p.title, p.storage, p.category === 'Accessory' ? '' : p.cond].filter(Boolean).join(' ');
   return detail + ' Price in Uganda | Essimu Uganda';
 }
 
