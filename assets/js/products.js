@@ -785,7 +785,8 @@ const LAPTOP_PRODUCT_IMAGES = {
   Asus: {
     'zenbook 14 oled': 'https://press.asus.com/assets/w_1024%2Ch_1024/81924e9b-0644-4e0f-85eb-c5e748f84180/ASUS%20Zenbook%2014%20OLED_UX3405MA_Product%20photo_3S_Foggy%20Silver_03.PNG',
     'rog strix g16': 'https://in.store.asus.com/media/catalog/product/g/6/g614ji-bg711ws_1_.jpg',
-    'vivobook 15 oled': 'https://www.cdrmarket.cz/imgcache/6/8/pi54-185-m1505-oled249w-Vivobook-15-OLED-X1505V-M1505Y-noftp-1_-1_-1_236320.jpg'
+    'vivobook 15 oled': 'https://www.cdrmarket.cz/imgcache/6/8/pi54-185-m1505-oled249w-Vivobook-15-OLED-X1505V-M1505Y-noftp-1_-1_-1_236320.jpg',
+    'tuf gaming f17': 'https://i5.walmartimages.com/seo/TUF-Gaming-F17-17-3-Full-HD-Gaming-Laptop-Intel-Core-i7-i7-13620H-NVIDIA-GeForce-RTX-4060-8-GB-1TB-SSD-Windows-11-Home-FX707VV-RB74_0766ce11-bc10-4e50-b5a1-393339b235c7.438f61f598bbbf730c3185f11a83e80c.jpeg'
   },
   Dell: {
     'latitude 5400': 'https://pro-jex.de/media/image/product/14521/lg/dell-latitude-5400.png',
@@ -794,6 +795,7 @@ const LAPTOP_PRODUCT_IMAGES = {
     'latitude 7430': 'https://www.laptopsdirect.co.uk/Images/MR02Y_1_12430730_Supersize.jpg?v=5',
     'alienware x16': 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6560/6560994cv1d.jpg',
     'xps 13 plus': 'https://benson.ph/cdn/shop/products/xs9320t-cnb-00005ff090-sl.jpg?v=1674269600',
+    'alienware m15 r4': 'https://www.notebookcheck.net/fileadmin/Notebooks/Alienware/m15_R4/Alienware_m15_R4_4.jpg',
     'latitude 5440': 'https://i.dell.com/is/image/DellContent/content/dam/images/products/laptops-and-2-in-1s/latitude/14-5440-non-touch/la5440nt-rgb-cnb-00000ff090-gy.psd?fmt=jpg&hei=2629&wid=4210',
     // Latitude 7430 intentionally omitted until a verified laptop photo is sourced
   },
@@ -802,20 +804,25 @@ const LAPTOP_PRODUCT_IMAGES = {
     'elitebook 840 g7': 'https://img.pccomponentes.com/articles/1086/10861483/1979-hp-elitebook-840-g7-intel-core-i7-i7-10610u-16gb-512gb-ssd-14-9e897208-814b-46f9-8ff1-2e377756c956.jpg',
     'elitebook 840 g9': 'https://www.mediaexpert.pl/media/cache/resolve/gallery/images/38/3836986/Laptop-HP-EliteBook-840-G9-1.jpg',
     'elitebook 840 g10': 'https://coremarketcomputers.ae/cdn/shop/files/819F9EA.png?v=1760610377',
-    'omen 16': 'https://cdn.leroymerlin.com.br/products/hp_omen_16_%C2%B7_intel_12a_geracao_i7_12700h_rtx_3070_tela_16_fh_1570835109_9e8c_600x600.jpg'
+    'omen 16': 'https://cdn.leroymerlin.com.br/products/hp_omen_16_%C2%B7_intel_12a_geracao_i7_12700h_rtx_3070_tela_16_fh_1570835109_9e8c_600x600.jpg',
+    'probook 450 g9': 'https://cdn.ratake.com/md5_28728277bc76860048d5f28789cc48b2.jpg',
+    'victus 15': 'https://www.compuzone.com.ec/images/thumbs/0045428_laptop-hp-victus-15-fb3012la-156-full-hd-amd-ryzen-5-8645hs-8gbram-rtx-3060-6gb-512gb-ssd-gris-oscur.png'
   },
   Lenovo: {
     'thinkpad t480': 'https://images-cdn.ubuy.co.in/63513a37f69e5e1e8f6a69b4-used-lenovo-thinkpad-t480-14-hd.jpg',
     'thinkpad t14 gen 3': 'https://mac24h.vn/images/detailed/90/T14_GEN_3_Mac24h_yn2j-b7_vhp8-j4.jpg',
     'thinkpad x1 carbon gen 9': 'https://i.ebayimg.com/images/g/mZIAAOSwbIZjJiAm/s-l1200.jpg',
-    'legion 5': 'https://defis.ua/image/cache/catalog/2/21/21383-500x500.jpg'
+    'legion 5': 'https://defis.ua/image/cache/catalog/2/21/21383-500x500.jpg',
+    'legion pro 7': 'https://notebookspec.com/storage/notebook/13392-1.png'
   },
   Samsung: {
     'galaxy book4 pro': 'https://img.pccomponentes.com/articles/1081/10815456/1942-samsung-galaxy-book4-pro-14-np940xgk-kg1es-intel-evo-core-ultra-5-125h-16gb-512gb-ssd-14-tactil.jpg'
   },
   Microsoft: {
     'surface laptop 5': 'https://media.ldlc.com/r1600/ld/products/00/05/99/42/LD0005994261_0005994299_0005994321.jpg',
-    'surface laptop 7': 'https://content.etilize.com/1300/1083839868.jpg'
+    'surface laptop 7': 'https://content.etilize.com/1300/1083839868.jpg',
+    'surface pro 9': 'https://media-cdn.bnn.in.th/251020/Microsoft-Surface-Pro9-i5-8-256-Thai-Sapphire-QEZ-00051-2-square_medium.jpg',
+    'surface pro 11': 'https://www.pc-canada.com/dd2/img/item/A-1500x1500/8747295-2.jpg'
   }
 };
 
