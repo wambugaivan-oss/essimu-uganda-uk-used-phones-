@@ -100,7 +100,6 @@
     'apple iphone 17 air': 'apple-iphone-air',
     'apple iphone 17 pro': 'apple-iphone-17-pro',
     'apple iphone 17 pro max': 'apple-iphone-17-pro-max',
-    'apple iphone 17 air': 'apple-iphone-air',
     'apple iphone 18 pro': 'apple-iphone-18-pro',
     'apple iphone 18 pro max': 'apple-iphone-18-pro-max',
     'google pixel 3': 'google-pixel-3',
