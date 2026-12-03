@@ -384,11 +384,11 @@ const OTHER_PHONE_IMAGES = {
     'a3':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-a3.jpg',
     '15c':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15c.jpg',
     '15 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15-pro.jpg',
-    'note 17 pro max 5g':'https://mobileplanet.ua/uploads/product/2026-09-03/xiaomi-redmi-note-17-pro-max-5g-8-512gb-1788507814-396566.webp',
-    'note 17 pro 5g':'https://www.xiaomistore.pt/cdn/shop/files/redmi-note-pro-17-5g.png?v=1787843861&width=1200',
-    'note 17 5g':'https://www.xiaomistore.pt/cdn/shop/files/redmi-note-17-5g_9d2a9e3d-46bb-49cf-9112-25d13e0b8e2f.png?v=1787818931&width=600',
-    'note 15 pro plus 5g':'https://media.materiel.net/r550/products/MN0006310908_0006310921.jpg',
-    'note 15 pro 5g':'https://media.materiel.net/r900/products/MN0006310834.jpg',
+    'note 17 pro max':'https://mobileplanet.ua/uploads/product/2026-09-03/xiaomi-redmi-note-17-pro-max-5g-8-512gb-1788507814-396566.webp',
+    'note 17 pro':'https://www.xiaomistore.pt/cdn/shop/files/redmi-note-pro-17-5g.png?v=1787843861&width=1200',
+    'note 17':'https://www.xiaomistore.pt/cdn/shop/files/redmi-note-17-5g_9d2a9e3d-46bb-49cf-9112-25d13e0b8e2f.png?v=1787818931&width=600',
+    'note 15 pro plus':'https://media.materiel.net/r550/products/MN0006310908_0006310921.jpg',
+    'note 15 pro':'https://media.materiel.net/r900/products/MN0006310834.jpg',
     '15':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15.jpg'
   },
   'Xiaomi': {
