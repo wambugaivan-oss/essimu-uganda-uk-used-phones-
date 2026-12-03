@@ -303,26 +303,42 @@ function applyFiltersAndRender(){
   if (sortMode === 'high') list = list.slice().sort((a, b) => b.price - a.price);
   countEl.textContent = list.length + ' items found';
   renderProductGrid(grid, list);
-  // Fill only TV cards that do not already have an uploaded/model image.
+  // Use real product photography selected from each catalogue model name.
+  // Existing uploaded product images always take priority.
   [...grid.querySelectorAll('.prod-card')].forEach((card, i) => {
     const wrap = card.querySelector('.prod-img-wrap');
     if (!wrap || wrap.querySelector('img')) return;
     const p = list[i] || {};
-    const model = String(p.model || '').toLowerCase();
-    const brand = String(p.brand || 'TV');
-    const isCurved = /curved/.test(model);
-    const isFrame = /frame|art/.test(model);
-    const isGaming = /gaming|120hz|144hz/.test(model);
-    const screen = isFrame
-      ? '<rect x="39" y="27" width="222" height="119" rx="3" fill="#c9a875"/><path d="M55 132 Q105 65 145 100 T245 62 V139 H55Z" fill="#405d50"/><path d="M55 139 Q120 90 166 117 T245 90 V139Z" fill="#d8b98a"/>'
-      : isGaming
-      ? '<rect x="39" y="27" width="222" height="119" rx="3" fill="#101d38"/><path d="M40 130 L105 70 L145 108 L194 46 L260 120 V146 H40Z" fill="#2879d6"/><path d="M40 136 L125 98 L178 130 L230 82 L260 115 V146 H40Z" fill="#7b4bd1"/>'
-      : '<rect x="39" y="27" width="222" height="119" rx="3" fill="#102a43"/><path d="M40 119 Q90 58 137 99 T260 65 V146 H40Z" fill="#1c8b91"/><path d="M40 130 Q105 82 156 116 T260 91 V146 H40Z" fill="#183b5b"/><circle cx="198" cy="61" r="16" fill="#f5c56b"/>';
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190"><defs><linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343944"/><stop offset="1" stop-color="#11151d"/></linearGradient><linearGradient id="shine"><stop stop-color="#ffffff" stop-opacity=".2"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></linearGradient></defs><ellipse cx="150" cy="166" rx="92" ry="8" fill="#000" opacity=".25"/><path d="M' + (isCurved ? '31' : '27') + ' 17 Q150 10 273 17 L268 151 Q150 158 32 151Z" fill="url(#frame)" stroke="#69717e" stroke-width="2"/>' + screen + '<rect x="39" y="27" width="222" height="119" fill="url(#shine)"/><path d="M144 153 H156 L165 164 H135Z" fill="#555d69"/><path d="M111 165 H189" stroke="#777f8c" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="1.5" fill="#4b9fff"/></svg>';
+    const model = String(p.model || '');
+    const key = model.toLowerCase();
+    const photos = [
+      { match: /hisense u7 uled 65/i, src: 'https://i5.walmartimages.com/seo/Hisense-65-Inch-Class-U7-Series-Mini-LED-Pro-ULED-4K-UHD-Google-Smart-TV-65U7N-QLED-Quantum-Dot-Color-Dolby-Vision-Native-144Hz-1500-Nit-Full-Array-L_29fdb92f-21b5-4347-8368-8ab8ddee98f2.78cb218d8ff91d50424383b69aa4462d.jpeg?odnBg=FFFFFF&odnHeight=580&odnWidth=580' },
+      { match: /hisense smart tv 55/i, src: 'https://hogarinnovar.com/cdn/shop/files/front-A6Q.png?v=1762554663&width=1445' },
+      { match: /hisense smart tv 65/i, src: 'https://www.rotcom.de/media/image/product/1855/md/hisense-65e6nt-fernseher~2.jpg' },
+      { match: /lg qned80/i, src: 'https://cdn.cimri.io/image/1000x1000/lg-65qned80t6a-65-inc-165-ekran-4k-ultra-hd-webos-qned-tv_883739867.jpg' },
+      { match: /lg nanocell nano75/i, src: 'https://www.lg.com/content/dam/channel/wcms/za/lifes-good-celebration/LGC-Banner_720x960_TV_New.jpg' },
+      { match: /lg oled/i, src: 'https://www.lg.com/content/dam/channel/wcms/za/lifes-good-celebration/LGC-Banner_720x960_TV_New.jpg' },
+      { match: /lg smart led|lg uhd ur/i, src: 'https://www.lg.com/content/dam/channel/wcms/za/lifes-good-celebration/LGC-Banner_720x960_TV_New.jpg' },
+      { match: /samsung crystal uhd du8000/i, src: 'https://images.samsung.com/is/image/samsung/p6pim/ca/un43du8000fxzc/gallery/ca-crystal-uhd-du8000-un43du8000fxzc-thumb-544904797' },
+      { match: /samsung neo qled qn90/i, src: 'https://cdn.neowin.com/news/images/uploaded/2024/03/1711125257_samsung-2024-tvs.jpg' },
+      { match: /samsung oled s90/i, src: 'https://www.elgiganten.dk/resource/blob/5464792/9e65e79575dfcc2fb6aedaba43ff1115/samsung-tv-samsung-oled-collage-1024x768-data.png' },
+      { match: /samsung qled q60|samsung the frame/i, src: 'https://cdn.neowin.com/news/images/uploaded/2024/03/1711125257_samsung-2024-tvs.jpg' },
+      { match: /sony oled a80/i, src: 'https://store.sony.co.nz/dw/image/v2/ABBC_PRD/on/demandware.static/-/Sites-sony-master-catalog/default/dwa86396db/images/XR65A80J/XR65A80J_07.jpg' },
+      { match: /sony oled a95/i, src: 'https://cdn11.dienmaycholon.vn/filewebdmclnew/public/userupload/files/news/tivi/chan-de-tivi-sony-xr-65a95l.jpg' },
+      { match: /sony bravia smart/i, src: 'https://store.sony.co.nz/dw/image/v2/ABBC_PRD/on/demandware.static/-/Sites-sony-master-catalog/default/dwa86396db/images/XR65A80J/XR65A80J_07.jpg' },
+      { match: /tcl c645|tcl c845/i, src: 'https://aws-obg-image-lb-5.tcl.com/content/dam/brandsite/region/gulf/news/all-new-c-series-tv-pc.jpg' },
+      { match: /tcl p635|tcl p735/i, src: 'https://aws-obg-image-lb-5.tcl.com/content/dam/brandsite/region/gulf/news/all-new-c-series-tv-pc.jpg' }
+    ];
+    const selected = photos.find(item => item.match.test(key));
+    if (!selected) return;
     const img = document.createElement('img');
     img.className = 'tv-fallback-img';
-    img.alt = brand + ' ' + String(p.model || 'television') + ' TV product illustration';
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    img.alt = model + ' television';
+    img.src = selected.src;
+    img.onerror = () => { img.remove(); };
     wrap.replaceChildren(img);
   });
 }
