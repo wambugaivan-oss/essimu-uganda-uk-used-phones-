@@ -49,8 +49,8 @@ function pageTitle(p) {
 function metaDescription(p) {
   const what = [p.title, p.storage].filter(Boolean).join(' ') + (p.cond ? ' (' + p.cond + ')' : '');
   const price = p.priceMax ? 'from ' + formatUGX(p.price) : formatUGX(p.price);
-  return 'Buy ' + what + ' in Kampala, Uganda — ' + price + '. 3-month warranty, delivery across Uganda, ' +
-    'phone swaps and top-ups. Order on WhatsApp 0756 922 058.';
+  return 'Buy ' + what + ' in Kampala, Uganda — ' + price + '. Contact Essimu Uganda to confirm current stock, ' +
+    'the exact unit details, included items and applicable warranty before ordering. WhatsApp 0756 922 058.';
 }
 
 function productSummary(p) {
