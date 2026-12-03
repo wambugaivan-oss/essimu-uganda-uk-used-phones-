@@ -102,23 +102,34 @@ const SEO_PRODUCT_IMAGES = {
   'iphone 17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
 };
 
+function optimizedProductImageUrl(source) {
+  // Serve fallback catalogue photos as responsive-sized WebP via the image
+  // optimization CDN instead of downloading the original large JPEGs.
+  return 'https://images.weserv.nl/?url=' + encodeURIComponent(source) +
+    '&w=640&h=640&fit=contain&output=webp&q=82';
+}
+
 function productImage(product) {
+  // Images explicitly uploaded in the admin remain the source of truth.
   if (product && product.image_url) return product.image_url;
-  if (!product || product.brand !== 'Apple' || product.condition !== 'Brand New') return null;
+  if (!product ||
+      String(product.brand || '').trim().toLowerCase() !== 'apple' ||
+      String(product.condition || '').trim().toLowerCase() !== 'brand new') return null;
 
   const model = String(product.model || '')
     .toLowerCase()
-    .replace(/\s+/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
     .trim()
-    .replace(/\s+(64|128|256|512)\\s?gb.*$/i, '');
+    .replace(/\s+(64|128|256|512)\s?gb.*$/i, '')
+    .trim();
 
-  // Match the longest model name first so Pro/Pro Max and Plus variants
-  // never inherit the image for a shorter base model.
+  // Match the longest model name first so Pro Max/Pro, Plus and mini
+  // variants can never inherit the image for a shorter base model.
   const match = Object.keys(SEO_PRODUCT_IMAGES)
     .sort((a, b) => b.length - a.length)
     .find(name => model === name || model.startsWith(name + ' '));
 
-  return match ? SEO_PRODUCT_IMAGES[match] : null;
+  return match ? optimizedProductImageUrl(SEO_PRODUCT_IMAGES[match]) : null;
 }
 
 function productImageAlt(product) {
