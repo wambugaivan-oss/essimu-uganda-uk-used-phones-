@@ -115,8 +115,6 @@ function buildFeedXml(products) {
       titleModel = modelName.slice(brandName.length + 1);
     }
     const title = `${brandName} ${titleModel}`.trim();
-    const description = specsLine(p) || `${p.brand} ${p.model} (${p.condition}) — available at Essimu Uganda, William Street, Kampala.`;') + '\\s+', 'i'), '');
-    const title = `${brandName} ${titleModel}`.trim();
     const description = specsLine(p) || `${title} (${p.condition}) — available at Essimu Uganda, William Street, Kampala.`;
 
     return `  <item>
