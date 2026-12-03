@@ -7,7 +7,7 @@ const SUPABASE_URL = 'https://ptlciktuhfmmbrgmowid.supabase.co';
 const PUBLISHABLE_KEY = 'sb_publishable_lBRCkzGE-erx7XgD3NhPag_3znsuUju';
 
 function buildSitemap(posts) {
-  const urls = posts.map(p => '<url><loc>' + Catalogue.escapeHtml(Catalogue.SITE_URL + '/blog/' + p.slug + '/') + '</loc>' +
+  const urls = posts.map(p => '<url><loc>' + Catalogue.escapeHtml(Catalogue.SITE_URL + '/blog/' + p.slug) + '</loc>' +
     '<lastmod>' + String(p.updated_at || p.created_at).slice(0, 10) + '</lastmod></url>');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n';
 }
