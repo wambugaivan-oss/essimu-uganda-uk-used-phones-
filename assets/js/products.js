@@ -8,7 +8,7 @@
 //
 // Usage on a page like samsung.html:
 //
-//   import { fetchProducts } from './assets/js/supabase.js';
+//   import { fetchProducts } from './assets/js/catalogue-api.js';
 //   import { renderProductGrid } from './assets/js/products.js';
 //
 //   const products = await fetchProducts({ brand: 'Samsung' });
