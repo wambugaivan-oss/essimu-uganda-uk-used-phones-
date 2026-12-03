@@ -469,6 +469,17 @@ function normalizedOtherModel(model, brand) {
     .replace(/\b(2|3|4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
+function brandMapFor(collection, brand) {
+  const wanted = String(brand || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const key = Object.keys(collection || {}).find(name =>
+    name.toLowerCase().replace(/[^a-z0-9]+/g, '') === wanted
+  );
+  return key ? collection[key] : null;
+}
+function normalizedCategory(product) {
+  return String(product && product.category || '').trim().toLowerCase()
+    .replace(/s$/, '').replace(/\s+/g, ' ');
+}
 function mappedImage(map, model, brand) {
   const normalized = normalizedOtherModel(model, brand);
   const keys = Object.keys(map || {}).sort((a,b) => b.length-a.length);
@@ -479,13 +490,13 @@ function otherBrandFallbackImage(product) {
   const brand = String(product && product.brand || '').trim();
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new','uk used'].includes(condition)) return null;
-  const map = OTHER_PHONE_IMAGES[brand];
+  const map = brandMapFor(OTHER_PHONE_IMAGES, brand);
   return map ? mappedImage(map, product.model, brand) : null;
 }
 function otherDeviceFallbackImage(product) {
-  const category = String(product && product.category || '').trim().toLowerCase();
+  const category = normalizedCategory(product);
   if (!product || !['tablet','smartwatch'].includes(category)) return null;
-  const map = OTHER_DEVICE_IMAGES[String(product.brand || '').trim()];
+  const map = brandMapFor(OTHER_DEVICE_IMAGES, product.brand);
   return map ? mappedImage(map, product.model, product.brand) : null;
 }
 
@@ -506,7 +517,7 @@ function samsungFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || String(product.brand || '').trim().toLowerCase() !== 'samsung' ||
       !['brand new', 'uk used'].includes(condition)) return null;
-  if (product.category && String(product.category).trim().toLowerCase() !== 'phone') return null;
+  if (product.category && !['phone','smartphone','mobile'].includes(normalizedCategory(product))) return null;
   const model = samsungModelKey(product.model);
   const match = Object.keys(SAMSUNG_PRODUCT_IMAGES)
     .sort((a, b) => b.length - a.length)
@@ -533,7 +544,7 @@ function productImage(product) {
   }
   if (brand === 'apple') {
     const appleDevice = mappedImage(OTHER_DEVICE_IMAGES.Apple, product.model, brand);
-    if (appleDevice && ['tablet','smartwatch'].includes(String(product.category || '').toLowerCase())) return appleDevice;
+    if (appleDevice && ['tablet','smartwatch'].includes(normalizedCategory(product))) return appleDevice;
   }
   const otherPhone = otherBrandFallbackImage(product);
   if (otherPhone) return otherPhone;
