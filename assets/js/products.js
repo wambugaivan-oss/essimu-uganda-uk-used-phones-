@@ -656,6 +656,12 @@ function normalizedCategory(product) {
 }
 function mappedImage(map, model, brand) {
   const normalized = normalizedOtherModel(model, brand);
+  const keys = Object.keys(map || {}).sort((a,b) => b.length-a.length);
+  const match = keys.find(key => normalized === key || normalized.startsWith(key + ' '));
+  return match ? optimizedProductImageUrl(map[match]) : null;
+}
+function mappedPhoneImageExact(map, model, brand) {
+  const normalized = normalizedOtherModel(model, brand);
   const source = map && map[normalized];
   return source ? optimizedProductImageUrl(source) : null;
 }
@@ -664,7 +670,7 @@ function otherBrandFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new','uk used'].includes(condition)) return null;
   const map = brandMapFor(OTHER_PHONE_IMAGES, brand);
-  return map ? mappedImage(map, product.model, brand) : null;
+  return map ? mappedPhoneImageExact(map, product.model, brand) : null;
 }
 function otherDeviceFallbackImage(product) {
   const category = normalizedCategory(product);
