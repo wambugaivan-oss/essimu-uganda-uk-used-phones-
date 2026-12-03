@@ -497,6 +497,114 @@
     return key ? map[key] : null;
   }
 
+  // Exact-model audio and tablet/watch fallbacks shared with server pages and sitemap.
+  const AUDIO_IMAGE_FALLBACKS = {
+    apple: {
+      'airpods 2nd gen': 'https://content.macstore.mx/img/sku/accapp701_FZ.jpg',
+      'airpods 3rd gen': 'https://cdn.shopify.com/s/files/1/0525/9290/2303/products/MME73_1600x.jpg?v=1635329076',
+      'airpods 4 with anc': 'https://app-area.riointernational.com.bd/productImages/ZCynf1734524717.png',
+      'airpods pro 2nd gen': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MTJV3?wid=1000&hei=1000&fmt=jpeg&qlt=90&.v=1694014871985',
+      'airpods max': 'https://i.ebayimg.com/images/g/bNcAAeSwS~5pjivm/s-l1200.png'
+    },
+    samsung: {
+      'buds fe': 'https://resized-images.tiendamia.com/TMWIDTHxTMHEIGHT/marketplace_manager_service/production/product_362d2da2_mirakl_image_1_large.jpg',
+      'buds2': 'https://hotline.ua/img/tx/292/2923508675.jpg',
+      'buds2 pro': 'https://connecteddevices.co.za/cdn/shop/products/LD0005969904_700x700.jpg?v=1669115141',
+      'buds3 pro': 'https://service.pcconnection.com/images/inhouse/9839014E-0543-4CF6-9189-F32E52FE57EE.jpg?downsize=800%3A%2A&interpolation=lanczos-none'
+    },
+    jbl: {
+      'tune buds': 'https://www.jbl.com.au/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw14ea1478/01.JBL_Tune%20Buds_Product%20Image_Hero_Black.png',
+      'charge 5': 'https://media.guitarcenter.com/is/image/MMGS7/L86965000001000-00-2000x2000.jpg',
+      'flip 6': 'https://in.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw08652a69/3_JBL_FLIP6_FRONT_BLACK_29509_x2.png?sh=1605&sw=1605',
+      'xtreme 3': 'https://www.kjell.com/globalassets/productimages/917218_24814_01.jpg?format=jpg&h=960&mode=pad&w=960',
+      'partybox 310': 'https://kr.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw50976b6f/JBL_PartyBox_310_Hero_0176_x3.png',
+      'partybox 710': 'https://www.germanos.gr/images/type6/20408693/20408693_BluetoothJBLPartyBox710_medium_1.png',
+      'tour one': 'https://www.jbl.se/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7a69268f/JBL_TOUR_ONE_BLK_Hero.png?sh=680&sw=680'
+    },
+    sony: {
+      'wf 1000xm5': 'https://www.istudio.store/cdn/shop/files/SonyWF-1000XM5-Black._001.jpg?v=1733912717&width=823',
+      'wh 1000xm4': 'https://www.buyitdirect.ie/Images/WH1000XM4B.CE7_1_12455218_Supersize.jpg?v=15',
+      'wh 1000xm5': 'https://pcdiga-prod.eu.saleor.cloud/media/thumbnails/products/P044643_4402f3bd_thumbnail_1024.jpg'
+    },
+    anker: {
+      'soundcore motion': 'https://i5.walmartimages.com/asr/3b545d73-4892-44bc-910c-e89360643bce.646eab804f27aa3cf48fad6dfd5aa554.jpeg',
+      'soundcore boom 2': 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/811ff2bd-b522-46c7-9574-7cdabb9aadf0.png%3BmaxHeight%3D1920%3BmaxWidth%3D900?format=webp'
+    }
+  };
+
+  const DEVICE_IMAGE_FALLBACKS = {
+    apple: {
+      'ipad pro 13': 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-pro-13-2024.jpg',
+      'ipad pro 11': 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-pro-11-2024.jpg',
+      'ipad air 13': 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-air-13-2024.jpg',
+      'ipad air 11': 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-air-11-2024.jpg',
+      'ipad 10': 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-10-2022.jpg',
+      'ipad mini': 'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-mini-2021.jpg',
+      'watch ultra 2': 'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-ultra-2.jpg',
+      'watch series 10': 'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-10.jpg',
+      'watch series 9': 'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-9.jpg',
+      'watch se': 'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-se-2022.jpg'
+    },
+    samsung: {
+      'tab s10 ultra': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10-ultra.jpg',
+      'tab s10 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10-plus.jpg',
+      'tab s10': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10.jpg',
+      'tab s9 ultra': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-ultra.jpg',
+      'tab s9 fe': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-fe.jpg',
+      'tab s9': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9.jpg',
+      'tab a9 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9-plus.jpg',
+      'tab a9': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9.jpg',
+      'watch ultra': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch-ultra.jpg',
+      'watch7': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg',
+      'watch 7': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg',
+      'watch6 classic': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6-classic.jpg',
+      'watch6': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6.jpg',
+      'watch 6': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6.jpg'
+    },
+    xiaomi: {
+      'pad 7 pro': 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-7-pro.jpg',
+      'pad 7': 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-7.jpg',
+      'pad 6': 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-6.jpg',
+      'smart band 9': 'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-smart-band-9.jpg'
+    }
+  };
+
+  function normalizedFallbackModel(row) {
+    let model = String(row.model || '').toLowerCase().replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ');
+    const brand = String(row.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (brand) model = model.replace(new RegExp('^' + brand + ' '), '');
+    model = model.replace(/^(google pixel|pixel|galaxy |apple watch )/, '');
+    model = model.replace(/\b(32|64|128|256|512|1024)\s?gb\b/g, ' ')
+      .replace(/\b(2|3|4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (String(row.category || '').toLowerCase() === 'smartwatch' && brand === 'apple') {
+      if (/^se 1st gen\b/.test(model)) return '';
+      if (/^(series |ultra|se\b)/.test(model)) model = 'watch ' + model;
+    }
+    return model;
+  }
+
+  function mappedFallback(map, model) {
+    if (!map || !model) return null;
+    const key = Object.keys(map).sort((a, b) => b.length - a.length)
+      .find(candidate => model === candidate || model.startsWith(candidate + ' '));
+    return key ? map[key] : null;
+  }
+
+  function audioFallbackPhoto(row) {
+    if (!row || String(row.category || '').toLowerCase() !== 'audio' ||
+        !['brand new', 'uk used'].includes(String(row.condition || '').trim().toLowerCase())) return null;
+    const map = AUDIO_IMAGE_FALLBACKS[String(row.brand || '').trim().toLowerCase()];
+    return mappedFallback(map, normalizedFallbackModel(row));
+  }
+
+  function deviceFallbackPhoto(row) {
+    if (!row || !['tablet', 'smartwatch'].includes(String(row.category || '').toLowerCase()) ||
+        !['brand new', 'uk used'].includes(String(row.condition || '').trim().toLowerCase())) return null;
+    const map = DEVICE_IMAGE_FALLBACKS[String(row.brand || '').trim().toLowerCase()];
+    return mappedFallback(map, normalizedFallbackModel(row));
+  }
+
   // ---------- database rows → products ----------
 
   // Returns null for rows that must not be shown (no confirmed price).
@@ -515,7 +623,7 @@
     const brand = BRANDS[row.brand];
     const price = Number(row.price);
     const priceMax = Number(row.price_max) > price ? Number(row.price_max) : null;
-    const sourceImage = row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null) || laptopFallbackPhoto(row);
+    const sourceImage = row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null) || laptopFallbackPhoto(row) || audioFallbackPhoto(row) || deviceFallbackPhoto(row);
     // A discount is only shown when the shop recorded a real earlier price.
     const oldPrice = Number(row.original_price) > price ? Number(row.original_price) : null;
     return {
