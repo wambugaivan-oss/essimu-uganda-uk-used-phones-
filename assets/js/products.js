@@ -101,8 +101,8 @@ const SEO_PRODUCT_IMAGES = {
   'iphone 17': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg',
   'iphone 17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
   'iphone 17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
-  'iphone 18 pro': 'https://fonesmart.com.vn/images/products/2026/09/10/original/iphone-18-pro-do-chery_1789017063.png',
-  'iphone 18 pro max': 'https://www.gsmarena.com.bd/images/products/Apple-iPhone-18Pro-Max.jpg',
+  'iphone 18 pro': 'https://ak-asset.jarir.com/akeneo-prod/asset/6/a/4/e/6a4e0323aad6a3e3091eca43c25c3e3e286880ca_689700.jpg',
+  'iphone 18 pro max': 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro-max.png',
 };
 
 // Model-specific Samsung Galaxy phone photos. Keys are normalized model names;
@@ -663,7 +663,7 @@ function mappedImage(map, model, brand) {
 function mappedPhoneImageExact(map, model, brand) {
   const normalized = normalizedOtherModel(model, brand);
   const source = map && map[normalized];
-  return source ? optimizedProductImageUrl(source) : null;
+  return source ? ((model === 'iphone 18 pro' || model === 'iphone 18 pro max') ? source : optimizedProductImageUrl(source)) : null;
 }
 function otherBrandFallbackImage(product) {
   const brand = String(product && product.brand || '').trim();
