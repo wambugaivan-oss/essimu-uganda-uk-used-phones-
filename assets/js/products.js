@@ -738,15 +738,16 @@ function samsungFallbackImage(product) {
 }
 
 function optimizedProductImageUrl(source) {
-  // Serve fallback catalogue photos as responsive-sized WebP via the image
-  // optimization CDN instead of downloading the original large JPEGs.
+  // Keep local assets and already-optimized URLs untouched. Remote catalogue
+  // images are resized and converted to WebP to reduce mobile image weight.
+  if (!source || !/^https?:\\/\\//i.test(String(source)) || /images\\.weserv\\.nl/i.test(String(source))) return source;
   return 'https://images.weserv.nl/?url=' + encodeURIComponent(source) +
-    '&w=640&h=640&fit=contain&output=webp&q=82';
+    '&w=640&h=640&fit=contain&output=webp&q=80';
 }
 
 function productImage(product) {
-  // Images explicitly uploaded in the admin remain the source of truth.
-  if (product && product.image_url) return product.image_url;
+  // Keep admin-uploaded images as the source of truth; optimize delivery only.
+  if (product && product.image_url) return optimizedProductImageUrl(product.image_url);
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new', 'uk used'].includes(condition)) return null;
   const brand = String(product.brand || '').trim().toLowerCase();
@@ -812,12 +813,15 @@ function productLink(row) {
 
 // Renders one product's card HTML. image_url falls back to an
 // emoji placeholder until real product photos are sourced.
-function renderProductCard(product) {
+function renderProductCard(product, index = 99) {
   const badgeClass = product.condition === 'Brand New' ? 'badge-new' : 'badge-used';
+  const priorityImage = index < 2;
+  const imageLoading = priorityImage ? 'eager' : 'lazy';
+  const imagePriority = priorityImage ? 'high' : 'auto';
   const emoji = CATEGORY_EMOJI[product.category] || BRAND_EMOJI[product.brand] || '📦';
   const imageSrc = productImage(product);
   const imageHtml = imageSrc
-    ? `<img src="${imageSrc}" alt="${productImageAlt(product)}" title="${product.brand} ${product.model} at Essimu Uganda" loading="lazy" decoding="async" width="640" height="640" style="width:100%;height:100%;object-fit:contain;">`
+    ? `<img src="${imageSrc}" alt="${productImageAlt(product)}" title="${product.brand} ${product.model} at Essimu Uganda" loading="${imageLoading}" fetchpriority="${imagePriority}" decoding="async" width="640" height="640" sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 25vw" style="width:100%;height:100%;object-fit:contain;">`
     : `<span class="prod-img-placeholder">${emoji}</span>`;
   const outOfStock = product.stock === 0;
   // Stable per-product anchor id, e.g. id="product-10088". This is what makes
@@ -872,7 +876,7 @@ export function renderProductGrid(containerEl, products) {
     containerEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text3,#888);">No products found. Check back soon or ask us on WhatsApp.</div>`;
     return;
   }
-  containerEl.innerHTML = products.map(renderProductCard).join('');
+  containerEl.innerHTML = products.map((product, index) => renderProductCard(product, index)).join('');
   highlightProductFromHash();
 }
 
