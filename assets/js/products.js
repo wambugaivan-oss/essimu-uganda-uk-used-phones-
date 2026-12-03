@@ -573,7 +573,8 @@ const OTHER_DEVICE_IMAGES = {
     'watch series 6':'https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series6-aluminum-gps-colors.png',
     'watch series 3':'https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/series3-apple-watch-gps-aluminum.png',
     'watch series 9':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-9.jpg',
-    'watch se':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-se-2022.jpg'
+    'watch se':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-se-2022.jpg',
+    'se 1st gen':'https://i.ebayimg.com/images/g/6MYAAOSw4OBjh7nB/s-l1200.png'
   },
   'Samsung': {
     'tab s10 ultra':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10-ultra.jpg',
