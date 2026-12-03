@@ -167,11 +167,12 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 <section class="cat-hero">
 <div class="breadcrumb"><a href="/">Home</a> / Wholesale</div>
 <h1><em>Wholesale</em> Pricing</h1>
-<p>Bulk pricing for retailers and resellers. Each product has a minimum order quantity (MOQ) — mix and match across brands, and we'll prepare your order on WhatsApp.</p>
+<p>Wholesale pricing for retailers and resellers: every product in our catalogue is available at 5% below the normal price. Pick any items, mix and match across brands, and we'll prepare your order on WhatsApp.</p>
 </section>
 
 <section class="section">
 <div class="filter-bar">
+<input class="filter-select" id="searchBox" type="search" placeholder="Search model, e.g. iPhone 15" aria-label="Search products" style="min-width:200px;">
 <select class="filter-select" id="brandSelect"><option value="all">All Brands</option></select>
 <select class="filter-select" id="sortSelect">
 <option value="default">Sort: Default</option>
@@ -281,11 +282,15 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 
 <script type="module">
 import { fetchProducts } from './assets/js/supabase.js';
+import { promoPrice } from './assets/js/products.js';
 
 const grid = document.getElementById('productsGrid');
 const countEl = document.getElementById('resultsCount');
 const brandSelect = document.getElementById('brandSelect');
 const sortSelect = document.getElementById('sortSelect');
+const searchBox = document.getElementById('searchBox');
+const PAGE_SIZE = 60;
+let shown = PAGE_SIZE;
 
 let ALL_PRODUCTS = [];
 let CART = {}; // { productId: qty }
@@ -295,8 +300,15 @@ function fmtUGX(n) { return 'UGX ' + Number(n).toLocaleString('en-US'); }
 async function init() {
   grid.innerHTML = '<div class="no-data-msg">Loading wholesale catalogue…</div>';
   const all = await fetchProducts({});
-  // Only products with wholesale pricing actually set are wholesale-eligible
-  ALL_PRODUCTS = all.filter(p => p.wholesale_price != null && p.wholesale_min_qty != null);
+  // Every product can be ordered wholesale. The wholesale unit price is the
+  // default 5% off the normal price; a price set in the admin for a specific
+  // product (wholesale_price) is kept. Minimum order is 1 unless set in the admin.
+  const rank = b => (b === 'Samsung' ? 0 : b === 'Apple' ? 1 : 2);
+  ALL_PRODUCTS = all.filter(p => p.price > 0).map(p => ({
+    ...p,
+    wholesale_price: p.wholesale_price != null ? p.wholesale_price : promoPrice(p.price),
+    wholesale_min_qty: p.wholesale_min_qty != null ? p.wholesale_min_qty : 1
+  })).sort((a, b) => rank(a.brand) - rank(b.brand) || String(a.brand).localeCompare(b.brand) || a.model.localeCompare(b.model));
 
   const brands = [...new Set(ALL_PRODUCTS.map(p => p.brand))].sort();
   brandSelect.innerHTML = '<option value="all">All Brands</option>' +
@@ -309,7 +321,9 @@ function render() {
   const brandFilter = brandSelect.value;
   const sortMode = sortSelect.value;
 
-  let list = ALL_PRODUCTS.filter(p => brandFilter === 'all' || p.brand === brandFilter);
+  const words = searchBox.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let list = ALL_PRODUCTS.filter(p => (brandFilter === 'all' || p.brand === brandFilter) &&
+    words.every(w => (p.brand + ' ' + p.model + ' ' + (p.storage || '') + ' ' + p.condition).toLowerCase().includes(w)));
   if (sortMode === 'low')  list = list.slice().sort((a, b) => a.wholesale_price - b.wholesale_price);
   if (sortMode === 'high') list = list.slice().sort((a, b) => b.wholesale_price - a.wholesale_price);
 
@@ -320,6 +334,8 @@ function render() {
   }
 
   countEl.textContent = list.length + ' wholesale items available';
+  const total = list.length;
+  list = list.slice(0, shown);
   grid.innerHTML = list.map(p => {
     const qty = CART[p.id] || 0;
     const maxQty = p.stock;
@@ -346,10 +362,12 @@ function render() {
       ` : `<div class="wprod-stock" style="color:var(--red);">Not enough stock to meet MOQ</div>`}
     </div>
     `;
-  }).join('');
+  }).join('') + (total > list.length ? `<div style="grid-column:1/-1;text-align:center;margin:20px 0;"><button class="add-btn" style="max-width:260px;" onclick="window.showMore()">Show more (${total - list.length} left)</button></div>` : '');
 
   updateCartBar();
 }
+
+window.showMore = () => { shown += PAGE_SIZE; render(); };
 
 window.startAtMoq = (id) => {
   const p = ALL_PRODUCTS.find(x => x.id === id);
@@ -435,8 +453,10 @@ document.getElementById('placeOrderBtn').addEventListener('click', () => {
   window.open(`https://wa.me/256756922058?text=${encodeURIComponent(msg)}`, '_blank');
 });
 
-brandSelect.addEventListener('change', render);
-sortSelect.addEventListener('change', render);
+brandSelect.addEventListener('change', () => { shown = PAGE_SIZE; render(); });
+sortSelect.addEventListener('change', () => { shown = PAGE_SIZE; render(); });
+let searchTimer;
+searchBox.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { shown = PAGE_SIZE; render(); }, 250); });
 
 init();
 </script>

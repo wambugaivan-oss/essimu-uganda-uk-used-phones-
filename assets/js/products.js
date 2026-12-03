@@ -144,7 +144,15 @@ export function renderProductGrid(containerEl, products) {
   highlightProductFromHash();
 }
 
-export { fmtUGX, fmtPriceRange, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, highlightProductFromHash };
+// Default promotional discount used by Hot Deals and Wholesale:
+// 5% off the normal price, rounded to the nearest UGX 1,000.
+// Nothing is saved - prices in the database stay as they are.
+const PROMO_DISCOUNT_PERCENT = 5;
+function promoPrice(price) {
+  return Math.round(Number(price) * (100 - PROMO_DISCOUNT_PERCENT) / 100 / 1000) * 1000;
+}
+
+export { PROMO_DISCOUNT_PERCENT, promoPrice, fmtUGX, fmtPriceRange, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, highlightProductFromHash };
 
 // ============================================================
 // PRODUCT STRUCTURED DATA (Schema.org Product + Offer)

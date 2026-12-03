@@ -191,7 +191,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 <div class="deals-hero-bg"></div>
 <div class="breadcrumb"><a href="/">Home</a> / Hot Deals</div>
 <h1>🔥 Hot Deals <em>Clearance Zone</em></h1>
-<p>Special prices on phones, TVs, laptops, audio systems and other gadgets. Limited stock and selected deals — updated regularly.</p>
+<p>Every phone in our catalogue is 5% off — brand new and UK used, Samsung, iPhone and more. Plus selected deals on TVs, laptops and audio. Prices change with stock, so confirm on WhatsApp.</p>
 </section>
 
 <section class="section">
@@ -300,7 +300,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 // database, simply repurposed as the "show on Hot Deals" switch.
 // ============================================================
 import { fetchProducts } from './assets/js/supabase.js';
-import { fmtUGX, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, injectProductSchema, highlightProductFromHash } from './assets/js/products.js';
+import { PROMO_DISCOUNT_PERCENT, promoPrice, fmtUGX, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, injectProductSchema, highlightProductFromHash } from './assets/js/products.js';
 
 const contentEl = document.getElementById('dealsContent');
 const countEl = document.getElementById('resultsCount');
@@ -331,7 +331,7 @@ function matchesTab(p, tab) {
 }
 
 function dealCardHtml(p) {
-  const pct = discountPercent(p);
+  const pct = p.promo ? PROMO_DISCOUNT_PERCENT : discountPercent(p);
   const outOfStock = p.stock === 0;
   const emoji = CATEGORY_EMOJI[p.category] || BRAND_EMOJI[p.brand] || '📦';
   const imageHtml = p.image_url
@@ -365,8 +365,9 @@ function emptyStateHtml() {
 }
 
 function render() {
-  const list = ALL_DEALS.filter(p => matchesTab(p, activeTab));
-  countEl.textContent = list.length + ' deal' + (list.length !== 1 ? 's' : '') + ' found';
+  const matched = ALL_DEALS.filter(p => matchesTab(p, activeTab));
+  const list = matched.slice(0, shown);
+  countEl.textContent = matched.length + ' deal' + (matched.length !== 1 ? 's' : '') + ' found';
 
   if (!list.length) {
     contentEl.innerHTML = emptyStateHtml();
@@ -388,15 +389,31 @@ function render() {
   } else {
     contentEl.innerHTML = `<div class="deals-grid">${list.map(dealCardHtml).join('')}</div>`;
   }
+  if (matched.length > list.length) {
+    contentEl.insertAdjacentHTML('beforeend', `<div style="text-align:center;margin:28px 0;"><button class="tab-btn" id="showMoreBtn" type="button">Show more (${matched.length - list.length} left)</button></div>`);
+    document.getElementById('showMoreBtn').addEventListener('click', () => { shown += PAGE_SIZE; render(); });
+  }
   highlightProductFromHash();
+}
+
+const PAGE_SIZE = 60;
+let shown = PAGE_SIZE;
+const brandRank = b => (b === 'Samsung' ? 0 : b === 'Apple' ? 1 : 2);
+
+// Every phone gets the default 5% promotional price (read-time only, nothing is saved).
+// Other categories keep showing only the items flagged as hot deals in the admin.
+function asPromo(p) {
+  return { ...p, promo: true, original_price: p.price, price: promoPrice(p.price), price_max: null };
 }
 
 async function init() {
   contentEl.innerHTML = `<div class="empty-state"><div class="icon">⏳</div><div>Loading hot deals…</div></div>`;
-  // Single query against the existing products table — only rows
-  // marked featured (the site's existing Hot Deal flag) come back.
-  ALL_DEALS = await fetchProducts({ featured: true });
-  injectProductSchema(ALL_DEALS, document.querySelector('link[rel="canonical"]').href);
+  const rows = await fetchProducts({});
+  const phones = rows.filter(p => p.category === 'Phone' && p.price > 0).map(asPromo)
+    .sort((a, b) => brandRank(a.brand) - brandRank(b.brand) || String(a.brand).localeCompare(b.brand) || b.price - a.price);
+  const others = rows.filter(p => p.category !== 'Phone' && p.featured);
+  ALL_DEALS = phones.concat(others);
+  injectProductSchema(ALL_DEALS.slice(0, 30), document.querySelector('link[rel="canonical"]').href);
   render();
 }
 
@@ -405,6 +422,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     activeTab = btn.dataset.tab;
+    shown = PAGE_SIZE;
     render();
   });
 });
