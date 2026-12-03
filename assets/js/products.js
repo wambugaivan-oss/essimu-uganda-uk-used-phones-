@@ -842,8 +842,8 @@ const LAPTOP_PRODUCT_IMAGES = {
     'xps 13 plus': 'https://benson.ph/cdn/shop/products/xs9320t-cnb-00005ff090-sl.jpg?v=1674269600',
     'alienware m15 r4': 'https://www.notebookcheck.net/fileadmin/Notebooks/Alienware/m15_R4/Alienware_m15_R4_4.jpg',
     'latitude 5440': 'https://i.dell.com/is/image/DellContent/content/dam/images/products/laptops-and-2-in-1s/latitude/14-5440-non-touch/la5440nt-rgb-cnb-00000ff090-gy.psd?fmt=jpg&hei=2629&wid=4210',
-    // Latitude 7430 intentionally omitted until a verified laptop photo is sourced,
-    'precision 5570': 'https://metrocs.co.uk/cdn/shop/files/99549580_1397707190_1024x1024%402x.jpg?v=1719488311'
+    'precision 5570': 'https://metrocs.co.uk/cdn/shop/files/99549580_1397707190_1024x1024%402x.jpg?v=1719488311',
+    // Latitude 7430 intentionally omitted until a verified laptop photo is sourced
   },
   HP: {
     'elitebook 840 g5': 'https://www.laptopsdirect.co.uk/Images/3JX27EA_1_supersize.jpg?v=2',
@@ -865,21 +865,21 @@ const LAPTOP_PRODUCT_IMAGES = {
   Samsung: {
     'galaxy book4 pro': 'https://img.pccomponentes.com/articles/1081/10815456/1942-samsung-galaxy-book4-pro-14-np940xgk-kg1es-intel-evo-core-ultra-5-125h-16gb-512gb-ssd-14-tactil.jpg'
   },
+  MSI: {
+    'raider ge78': 'https://storage-asset.msi.com/jp/picture/image/2023_MSI_NB_JP/202303/MSI_NB_Raider_GE78_photo01.png'
+  },
+  Razer: {
+    'blade 18': 'https://cdn.mos.cms.futurecdn.net/wFyxVXaKnUzpp6wF5GSWdE.jpg'
+  },
   Microsoft: {
     'surface laptop 5': 'https://media.ldlc.com/r1600/ld/products/00/05/99/42/LD0005994261_0005994299_0005994321.jpg',
     'surface laptop 7': 'https://content.etilize.com/1300/1083839868.jpg',
     'surface pro 9': 'https://media-cdn.bnn.in.th/251020/Microsoft-Surface-Pro9-i5-8-256-Thai-Sapphire-QEZ-00051-2-square_medium.jpg',
-    'surface pro 11': 'https://www.pc-canada.com/dd2/img/item/A-1500x1500/8747295-2.jpg'
-  }
-
-  MSI: {
-    'raider ge78': 'https://storage-asset.msi.com/jp/picture/image/2023_MSI_NB_JP/202303/MSI_NB_Raider_GE78_photo01.png',
+    'surface pro 11': 'https://www.pc-canada.com/dd2/img/item/A-1500x1500/8747295-2.jpg',
     'surface laptop studio 2': 'https://s3-ap-southeast-1.amazonaws.com/hnsgsfp/9/images/MICROSOFT_Surface_Laptop_Studio_2/1.png',
     'surface book 3': 'https://www.custommacbd.com/cdn/shop/products/surfacebook3custommacbd_aec191cf-97cd-4c7c-9048-f73fd851103f.jpg?v=1613634966'
-  },
-  Razer: {
-    'blade 18': 'https://cdn.mos.cms.futurecdn.net/wFyxVXaKnUzpp6wF5GSWdE.jpg'
-  },};
+  }
+};
 
 function laptopFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
