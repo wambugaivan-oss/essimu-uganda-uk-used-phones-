@@ -538,7 +538,9 @@
   // and keeps working if the wording of the name is tidied later.
   function productPath(p) {
     const named = slugify([p.title, p.storage, p.cond].filter(Boolean).join(' '));
-    return '/product/' + named + '-' + p.id + '/';
+    // Canonical product routes are slashless to match the Vercel rewrite.
+    // A permanent redirect in vercel.json preserves old trailing-slash links.
+    return '/product/' + named + '-' + p.id;
   }
 
   function idFromSlug(slug) {
