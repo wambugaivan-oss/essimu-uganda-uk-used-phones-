@@ -81,6 +81,24 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 .float-wa svg{width:26px;height:26px;fill:white;}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:420px){.footer-grid{grid-template-columns:1fr;}}
+
+/* ---- Blog listing: featured story, search, topic chips, colourful cards ---- */
+.blog-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px}
+.blog-search{flex:1;min-width:220px;max-width:420px;background:var(--surface);border:1px solid var(--border2);border-radius:100px;padding:11px 18px;font-size:.92rem;color:var(--text);outline:none}
+.blog-search:focus{border-color:var(--blue)}
+.blog-chips{display:flex;flex-wrap:wrap;gap:8px}
+.blog-chip{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:8px 16px;font-size:.8rem;font-weight:600;color:var(--text2);cursor:pointer}
+.blog-chip:hover{border-color:var(--blue);color:var(--text)}.blog-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.blog-feature{display:grid;grid-template-columns:1.1fr 1fr;border-radius:22px;overflow:hidden;border:1px solid var(--border2);background:var(--surface);margin-bottom:30px;transition:transform .25s,border-color .25s}
+.blog-feature:hover{transform:translateY(-4px);border-color:var(--blue)}
+.blog-cover{display:flex;align-items:center;justify-content:center;font-size:5rem;min-height:190px;background:linear-gradient(135deg,var(--g1,#2563eb),var(--g2,#0f172a));background-size:cover;background-position:center}
+.blog-feature .blog-cover{font-size:7rem;min-height:300px}
+.blog-feature-body{padding:30px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.blog-feature-body .blog-card-title{font-size:1.6rem;line-height:1.25}
+.blog-new{align-self:flex-start;background:#22c55e;color:#052e16;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:100px;padding:4px 12px}
+.blog-card{overflow:hidden}.blog-card .blog-cover{border-radius:0}
+.blog-empty{padding:40px 0;text-align:center;color:var(--text2)}
+@media(max-width:760px){.blog-feature{grid-template-columns:1fr}.blog-feature .blog-cover{min-height:170px;font-size:5rem}.blog-feature-body{padding:22px}.blog-feature-body .blog-card-title{font-size:1.3rem}}
 </style>
 <link rel="stylesheet" href="/assets/css/site-shell.css">
 </head>
@@ -145,10 +163,15 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 <div class="cat-hero-bg"></div>
 <div class="breadcrumb"><a href="/">Home</a> / Blog</div>
 <h1>Phone Buying <em>Guides</em></h1>
-<p>Straight answers to the questions Kampala phone buyers actually ask — UK used vs brand new, how to check a phone before you buy, and where the best deals really are.</p>
+<p>Straight answers to the questions Kampala buyers actually ask — which iPhone or Samsung to buy, how to check a phone before you pay, swaps, repairs and battery care. Short, honest and easy to read.</p>
 </section>
 
 <section class="section">
+<div class="blog-tools">
+<input class="blog-search" id="blogSearch" type="search" placeholder="Search guides, e.g. battery, swap, iPhone" aria-label="Search articles">
+<div class="blog-chips" id="blogChips"></div>
+</div>
+<div id="blogFeature"></div>
 <div class="blog-grid" id="blogGrid">
 <div class="loading-state">Loading articles…</div>
 </div>
@@ -229,6 +252,56 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 <script type="module">
 import { supabase } from './assets/js/supabase.js';
 
+const GRADIENTS = {
+  'buying guide': ['#2563eb', '#0f172a'], 'buyer protection': ['#059669', '#0f172a'], recommendations: ['#d97706', '#1e1b4b'],
+  comparison: ['#7c3aed', '#0f172a'], 'phone care': ['#0891b2', '#0f172a'], 'swap & sell': ['#db2777', '#1e1b4b'],
+  repairs: ['#ea580c', '#0f172a'], news: ['#4f46e5', '#0f172a'], tablets: ['#0d9488', '#0f172a']
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const colours = tag => GRADIENTS[String(tag || '').toLowerCase()] || ['#2563eb', '#0f172a'];
+
+let POSTS = [];
+let activeTag = 'all';
+
+function cover(p) {
+  const [g1, g2] = colours(p.tag);
+  const image = p.image_url ? `background-image:url('${esc(p.image_url)}');font-size:0;` : '';
+  return `<div class="blog-cover" style="--g1:${g1};--g2:${g2};${image}">${p.image_url ? '' : esc(p.emoji || '📱')}</div>`;
+}
+
+function render() {
+  const words = document.getElementById('blogSearch').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = POSTS.filter(p => (activeTag === 'all' || p.tag === activeTag) &&
+    words.every(w => (p.title + ' ' + (p.excerpt || '') + ' ' + (p.tag || '')).toLowerCase().includes(w)));
+  const featureEl = document.getElementById('blogFeature');
+  const grid = document.getElementById('blogGrid');
+  if (!list.length) { featureEl.innerHTML = ''; grid.innerHTML = '<div class="blog-empty">No articles match that search. Try another word or tap All.</div>'; return; }
+
+  const showFeature = activeTag === 'all' && !words.length;
+  const [first, ...rest] = list;
+  featureEl.innerHTML = showFeature ? `
+    <a href="/blog/${esc(first.slug)}/" class="blog-feature">
+      ${cover(first)}
+      <div class="blog-feature-body">
+        <span class="blog-new">Latest guide</span>
+        <div class="blog-card-tag">${esc(first.tag)}</div>
+        <div class="blog-card-title">${esc(first.title)}</div>
+        <p class="blog-card-excerpt">${esc(first.excerpt)}</p>
+        <div class="blog-card-read">Read the guide →</div>
+      </div>
+    </a>` : '';
+  grid.innerHTML = (showFeature ? rest : list).map(p => `
+    <a href="/blog/${esc(p.slug)}/" class="blog-card">
+      ${cover(p)}
+      <div class="blog-card-body">
+        <div class="blog-card-tag">${esc(p.tag)}</div>
+        <div class="blog-card-title">${esc(p.title)}</div>
+        <p class="blog-card-excerpt">${esc(p.excerpt)}</p>
+        <div class="blog-card-read">Read guide →</div>
+      </div>
+    </a>`).join('');
+}
+
 async function loadBlogGrid() {
   const grid = document.getElementById('blogGrid');
   const { data: posts, error } = await supabase
@@ -237,26 +310,23 @@ async function loadBlogGrid() {
     .eq('published', true)
     .order('created_at', { ascending: false });
 
-  if (error) {
-    grid.innerHTML = `<div class="loading-state">Could not load articles: ${error.message}</div>`;
-    return;
-  }
-  if (!posts || posts.length === 0) {
-    grid.innerHTML = '<div class="loading-state">No articles yet. Check back soon.</div>';
-    return;
-  }
+  if (error) { grid.innerHTML = '<div class="loading-state">Could not load articles right now. Please refresh in a moment.</div>'; return; }
+  if (!posts || posts.length === 0) { grid.innerHTML = '<div class="loading-state">No articles yet. Check back soon.</div>'; return; }
 
-  grid.innerHTML = posts.map(p => `
-    <a href="blog-post.html?slug=${p.slug}" class="blog-card">
-      <div class="blog-card-img"${p.image_url ? ` style="background-image:url('${p.image_url}');background-size:cover;background-position:center;font-size:0;"` : ''}>${p.image_url ? '' : (p.emoji || '📱')}</div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag">${p.tag || ''}</div>
-        <div class="blog-card-title">${p.title}</div>
-        <p class="blog-card-excerpt">${p.excerpt || ''}</p>
-        <div class="blog-card-read">Read guide →</div>
-      </div>
-    </a>
-  `).join('');
+  POSTS = posts;
+  const tags = [...new Set(posts.map(p => p.tag).filter(Boolean))];
+  const chips = document.getElementById('blogChips');
+  chips.innerHTML = ['all', ...tags].map(t => `<button type="button" class="blog-chip${t === 'all' ? ' on' : ''}" data-tag="${esc(t)}">${t === 'all' ? 'All' : esc(t)}</button>`).join('');
+  chips.addEventListener('click', e => {
+    const chip = e.target.closest('.blog-chip');
+    if (!chip) return;
+    activeTag = chip.dataset.tag;
+    chips.querySelectorAll('.blog-chip').forEach(c => c.classList.toggle('on', c === chip));
+    render();
+  });
+  let timer;
+  document.getElementById('blogSearch').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 200); });
+  render();
 }
 
 loadBlogGrid();

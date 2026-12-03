@@ -4,6 +4,21 @@
       "source": "/lg",
       "destination": "/lg/",
       "permanent": true
+    },
+    {
+      "source": "/blog-uk-used-vs-brand-new.html",
+      "destination": "/blog/uk-used-vs-brand-new/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-best-budget-phones-kampala.html",
+      "destination": "/blog/best-budget-phones-kampala/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-spot-genuine-uk-used-phone.html",
+      "destination": "/blog/spot-genuine-uk-used-phone/",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -26,6 +41,14 @@
     {
       "source": "/repair-sitemap.xml",
       "destination": "/api/repair-sitemap"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog?slug=:slug"
+    },
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "/api/blog-sitemap"
     }
   ]
 }
