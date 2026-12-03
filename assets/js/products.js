@@ -674,20 +674,31 @@ const ACCESSORY_PRODUCT_IMAGES = {
     '96w macbook charger': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MW2L3_GEO_BR?.v=1711746828728&fmt=jpeg&hei=2000&qlt=95&wid=2000',
     'original lightning cable': 'https://media.4rgos.it/i/Argos/1168790_R_Z004A',
     'watch magnetic fast charging cable': 'https://cf.shopee.tw/file/tw-11134207-7r98t-lx6efgxer4ti73',
-    'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
+    'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg',
+    '35w dual usb c port compact power adapter': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MNWP3_GEO_CN?.v=cFgzRmJQU0dkUlZ3TWE0YmJhUlljVnFwc3MzeTdYYk93SEk5TXdaOTI1eStpNFY0WVMxUVlnblJXSGt4T2pKc05YajRySzdhTG5JS2RCRzRBYTNjWlE&fmt=jpeg&hei=1144&qlt=90&wid=1144'
   },
   Anker: {
     '20000mah': 'https://down-sg.img.susercontent.com/file/sg-11134207-824gn-mfnfqx6t1y4p23',
+    '20 000mah': 'https://down-sg.img.susercontent.com/file/sg-11134207-824gn-mfnfqx6t1y4p23',
     '3 in 1 wireless charging station': 'https://www.notebookcheck.net/fileadmin/_processed_/f/0/csm_Anker-3-in-1-Prime-Wireless-charging-station-1_f15e2c3da0.png',
     'powercore 10000mah': 'https://rokbucket.rokomari.io/ProductNew20190903/1104X1581/Anker_PowerCore_10000_PD_Redux_Power_Ban-Anker-7cb01-355007.jpg',
     'maggo 10000mah': 'https://down-id.img.susercontent.com/file/sg-11134201-7repr-m8khgn5rwutx2a'
   },
   Baseus: {
-    '10000mah 20w': 'https://cellphones.com.vn/media/catalog/product/p/i/pin-sac-du-phong-baseus-bipow-10000mah-20w-man-hinh-lcd_1_.png'
+    '10000mah 20w': 'https://cellphones.com.vn/media/catalog/product/p/i/pin-sac-du-phong-baseus-bipow-10000mah-20w-man-hinh-lcd_1_.png',
+    '20000mah 65w power bank': 'https://gobaseus.com/cdn/shop/files/PWBSTAR-LORDDIGITAL20000_media-06.jpg?v=1703016561&width=1445'
+  },
+  'Google Pixel': {
+    '30w usb c charger': 'https://static01.galaxus.com/productimages/3/8/5/4/5/7/2/3/8/5/7/6/6/0/5/7/0/0/8/019c2223-e232-7e9a-9713-09d54477ae2b_720.jpeg'
+  },
+  Kingston: {
+    'datatraveler exodia usb flash drive': 'https://tuanphong.vn/pictures/full/2021/10/1634005371-662-usb-256gb-datatraveler-exodia-dtx-2.jpg'
   },
   Oraimo: {
     'drivegan 69w dual super car charger': 'https://cdn-img.oraimo.com/UG/2025/11/25/OCC-7691D-6.png',
     'hydra 8 strong magnetic car mount': 'https://neotechaccessories.com/cdn/shop/files/oraimo-hydra-8-magnetic-air-vent-car-phone-mountneo-tech-accessories-8066670.webp?v=1780881618',
+    'magpower 15 10000mah wireless power bank': 'https://be.oraimo.com/cdn/shop/files/magpower-15-opb-7102w-1.webp?v=1748253486&width=600',
+    'hypergan 65w gan charger kit with 100w cable': 'https://cdn-img.oraimo.com/fit-in/600x600/NG/product/2024/08/14/OCW-7652U.png',
     'powernova l11': 'https://www.techdenbd.com/backend/img/product/oraimo-powernova-l11-10000mah-22-5w-power-bank-opb-7103c-20260226-699ff073bc502.jpg',
     'traveler 15': 'https://ug.jumia.is/cms/external/pet/OR212EA3HK4AVNAFAMZ/e671969499ec09c1e4449fc89e82c2bb.jpg',
     'type c 3a fast charging cable': 'https://cdn.youcan.shop/stores/b327a01623c22917cd8de22d24301f03/products/rzSoWl8Nw00rCMhB8UikNqFreRHmepi4Xr0378Ft.webp',
