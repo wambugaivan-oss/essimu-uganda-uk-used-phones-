@@ -51,7 +51,17 @@ const fallbackCases = [
   { brand: 'Hisense', model: 'Hisense U7 ULED 65 inch', category: 'TV', condition: 'Brand New' },
   { brand: 'Anker', model: 'Anker 20,000mAh', category: 'Accessory', condition: 'Brand New' },
   { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '512GB', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Seagate', model: 'Portable External Hard Drive', storage: '2TB', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Seagate', model: 'Portable External Hard Drive', storage: '2TB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Apple', model: 'iPhone Premium Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oraimo', model: 'Oraimo 20,000mAh', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oraimo', model: 'Slim 5000mAh Power Bank', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Wireless Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Curved Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Tecno', model: 'Tecno 10000mAh Power Bank', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Xiaomi', model: 'Xiaomi 20,000mAh', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '32GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '64GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
