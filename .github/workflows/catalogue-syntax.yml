@@ -1,0 +1,42 @@
+name: Catalogue JavaScript checks
+
+on:
+  pull_request:
+    paths:
+      - 'assets/js/**'
+      - 'lib/**'
+      - 'api/**'
+      - 'scripts/**'
+      - '.github/workflows/catalogue-syntax.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'assets/js/**'
+      - 'lib/**'
+      - 'api/**'
+      - 'scripts/**'
+      - '.github/workflows/catalogue-syntax.yml'
+
+jobs:
+  syntax:
+    name: Check JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Parse catalogue and product API files
+        run: |
+          node --check assets/js/products.js
+          node --check assets/js/catalogue.js
+          node --check assets/js/catalogue-api.js
+          node --check lib/product-image-fallbacks.js
+          node --check api/product.js
+          node --check api/product-sitemap.js
+          node --check scripts/build-guide-pages.js
