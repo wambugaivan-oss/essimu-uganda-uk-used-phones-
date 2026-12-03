@@ -32,7 +32,7 @@ const EXTRA_CSS = `
 .guide-links a:hover{border-color:var(--blue);color:var(--blue);}`;
 
 const SCRIPT = `<script type="module">
-import { fetchProducts } from './assets/js/supabase.js';
+import { fetchProducts } from './assets/js/catalogue-api.js';
 import { renderProductGrid, injectProductSchema } from './assets/js/products.js';
 
 const KIDS = __KIDS__;
