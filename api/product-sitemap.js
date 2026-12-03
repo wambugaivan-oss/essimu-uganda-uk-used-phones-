@@ -12,10 +12,17 @@ const SUPABASE_URL = 'https://ptlciktuhfmmbrgmowid.supabase.co';
 const PUBLISHABLE_KEY = 'sb_publishable_lBRCkzGE-erx7XgD3NhPag_3znsuUju';
 
 function buildSitemap(rows) {
-  const urls = rows.map(Catalogue.toProduct).filter(p => p && Catalogue.hasOwnPage(p)).map(p =>
-    '<url><loc>' + Catalogue.escapeHtml(Catalogue.SITE_URL + Catalogue.productPath(p)) + '</loc>' +
-    (p.updatedAt ? '<lastmod>' + String(p.updatedAt).slice(0, 10) + '</lastmod>' : '') + '</url>');
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  const urls = rows.map(Catalogue.toProduct).filter(p => p && Catalogue.hasOwnPage(p)).map(p => {
+    const image = p.image
+      ? '<image:image><image:loc>' + Catalogue.escapeHtml(p.image) + '</image:loc></image:image>'
+      : '';
+    const updated = p.updatedAt && !Number.isNaN(Date.parse(p.updatedAt))
+      ? '<lastmod>' + new Date(p.updatedAt).toISOString().slice(0, 10) + '</lastmod>'
+      : '';
+    return '<url><loc>' + Catalogue.escapeHtml(Catalogue.SITE_URL + Catalogue.productPath(p)) + '</loc>' +
+      updated + image + '</url>';
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     urls.join('\n') + '\n</urlset>\n';
 }
 
