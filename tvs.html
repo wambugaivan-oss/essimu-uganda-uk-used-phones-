@@ -111,6 +111,9 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 @media(max-width:768px){.nav-right .nav-wa{display:none;}.nav-ham{display:flex;}.section{padding:24px 6% 60px;}.products-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}}
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:420px){.footer-grid{grid-template-columns:1fr;}}
+
+/* Lightweight television product fallback; uploaded catalogue photos remain preferred. */
+.tv-fallback-img{width:100%;height:100%;object-fit:contain;display:block;padding:12px 24px;}
 </style>
 <link rel="stylesheet" href="/assets/css/site-shell.css">
 </head>
@@ -300,6 +303,28 @@ function applyFiltersAndRender(){
   if (sortMode === 'high') list = list.slice().sort((a, b) => b.price - a.price);
   countEl.textContent = list.length + ' items found';
   renderProductGrid(grid, list);
+  // Fill only TV cards that do not already have an uploaded/model image.
+  [...grid.querySelectorAll('.prod-card')].forEach((card, i) => {
+    const wrap = card.querySelector('.prod-img-wrap');
+    if (!wrap || wrap.querySelector('img')) return;
+    const p = list[i] || {};
+    const model = String(p.model || '').toLowerCase();
+    const brand = String(p.brand || 'TV');
+    const isCurved = /curved/.test(model);
+    const isFrame = /frame|art/.test(model);
+    const isGaming = /gaming|120hz|144hz/.test(model);
+    const screen = isFrame
+      ? '<rect x="39" y="27" width="222" height="119" rx="3" fill="#c9a875"/><path d="M55 132 Q105 65 145 100 T245 62 V139 H55Z" fill="#405d50"/><path d="M55 139 Q120 90 166 117 T245 90 V139Z" fill="#d8b98a"/>'
+      : isGaming
+      ? '<rect x="39" y="27" width="222" height="119" rx="3" fill="#101d38"/><path d="M40 130 L105 70 L145 108 L194 46 L260 120 V146 H40Z" fill="#2879d6"/><path d="M40 136 L125 98 L178 130 L230 82 L260 115 V146 H40Z" fill="#7b4bd1"/>'
+      : '<rect x="39" y="27" width="222" height="119" rx="3" fill="#102a43"/><path d="M40 119 Q90 58 137 99 T260 65 V146 H40Z" fill="#1c8b91"/><path d="M40 130 Q105 82 156 116 T260 91 V146 H40Z" fill="#183b5b"/><circle cx="198" cy="61" r="16" fill="#f5c56b"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190"><defs><linearGradient id="frame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343944"/><stop offset="1" stop-color="#11151d"/></linearGradient><linearGradient id="shine"><stop stop-color="#ffffff" stop-opacity=".2"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></linearGradient></defs><ellipse cx="150" cy="166" rx="92" ry="8" fill="#000" opacity=".25"/><path d="M' + (isCurved ? '31' : '27') + ' 17 Q150 10 273 17 L268 151 Q150 158 32 151Z" fill="url(#frame)" stroke="#69717e" stroke-width="2"/>' + screen + '<rect x="39" y="27" width="222" height="119" fill="url(#shine)"/><path d="M144 153 H156 L165 164 H135Z" fill="#555d69"/><path d="M111 165 H189" stroke="#777f8c" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="1.5" fill="#4b9fff"/></svg>';
+    const img = document.createElement('img');
+    img.className = 'tv-fallback-img';
+    img.alt = brand + ' ' + String(p.model || 'television') + ' TV product illustration';
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    wrap.replaceChildren(img);
+  });
 }
 
 async function init(){
