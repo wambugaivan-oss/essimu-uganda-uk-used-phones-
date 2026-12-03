@@ -623,6 +623,12 @@ const TV_PRODUCT_IMAGES = {
 };
 
 const ACCESSORY_PRODUCT_IMAGES = {
+  Universal: {
+    '10w usb wall charger': 'https://fix4u.au/cdn/shop/products/6972475750435_3.png?v=1710304422&width=416',
+    '20w usb c pd fast charger': 'https://i.ebayimg.com/images/g/yHwAAOSwVthhlLGU/s-l1200.jpg',
+    '33w fast charger with type c cable': 'https://sc04.alicdn.com/kf/Hc15d179314e6429692163fcd1ea4c1f9W.jpg',
+    '120w 4 port gan charger': 'https://cabletimetech.com/cdn/shop/files/CT-GAN120-PW.jpg?v=1776319309&width=2048'
+  },
   Apple: {
     '96w macbook charger': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MW2L3_GEO_BR?.v=1711746828728&fmt=jpeg&hei=2000&qlt=95&wid=2000',
     'original lightning cable': 'https://media.4rgos.it/i/Argos/1168790_R_Z004A',
