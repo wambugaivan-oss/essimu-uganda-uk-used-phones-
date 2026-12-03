@@ -267,6 +267,224 @@ const SAMSUNG_PRODUCT_IMAGES = {
   'note 8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note8.jpg'
 };
 
+ 
+// Model-specific fallback photos for the remaining phone brands.
+// Only exact model-family matches are used; unknown models keep their
+// existing uploaded photo or the normal placeholder rather than showing
+// a misleading image. Applies to Brand New and UK Used stock.
+const OTHER_PHONE_IMAGES = {
+  'Google Pixel': {
+    '10 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro-xl.jpg',
+    '10 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro.jpg',
+    '10':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10.jpg',
+    '9 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-xl.jpg',
+    '9 pro fold':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-fold.jpg',
+    '9 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro.jpg',
+    '9':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9.jpg',
+    '8 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg',
+    '8a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8a.jpg',
+    '8':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8.jpg',
+    '7 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7-pro.jpg',
+    '7a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7a.jpg',
+    '7':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-7.jpg',
+    '6 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6-pro.jpg',
+    '6a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6a.jpg',
+    '6':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-6.jpg'
+  },
+  'Oppo': {
+    'find x8 ultra':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8-ultra.jpg',
+    'find x8 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8-pro.jpg',
+    'find x8':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8.jpg',
+    'find x7 ultra':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg',
+    'reno14 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14-pro.jpg',
+    'reno14':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',
+    'reno13 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',
+    'reno13':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13.jpg',
+    'reno12 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12-pro.jpg',
+    'reno12':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12.jpg',
+    'reno11 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno11-pro.jpg',
+    'reno11':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno11.jpg',
+    'reno10 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10-pro-plus.jpg',
+    'reno10 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10-pro.jpg',
+    'reno10':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10.jpg',
+    'reno8':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno8-5g.jpg',
+    'a98':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a98.jpg',
+    'a78':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a78-5g.jpg',
+    'a58':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a58.jpg',
+    'a38':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a38.jpg',
+    'a18':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a18.jpg'
+  },
+  'Redmi': {
+    'note 14 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-plus-5g.jpg',
+    'note 14 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-pro-5g.jpg',
+    'note 14':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-14-5g.jpg',
+    'note 13 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-plus-5g.jpg',
+    'note 13 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-5g.jpg',
+    'note 13':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-5g.jpg',
+    'note 12 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-12-pro-plus-5g.jpg',
+    'note 12 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-12-pro-5g.jpg',
+    'note 12':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-12.jpg',
+    '13 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-13-pro-plus.jpg',
+    '13c':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-13c.jpg',
+    '13':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-13.jpg',
+    '12c':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-12c.jpg',
+    '12':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-12.jpg',
+    '15c':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15c.jpg',
+    '15 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15-pro.jpg',
+    '15':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15.jpg'
+  },
+  'Xiaomi': {
+    '15 ultra':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra.jpg',
+    '15t pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15t-pro.jpg',
+    '15t':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15t.jpg',
+    '15 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-pro.jpg',
+    '15':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15.jpg',
+    '14 ultra':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-ultra.jpg',
+    '14t pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14t-pro.jpg',
+    '14t':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14t.jpg',
+    '14 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14-pro.jpg',
+    '14':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14.jpg'
+  },
+  'Poco': {
+    'f7 ultra':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7-ultra.jpg',
+    'f7 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7-pro.jpg',
+    'f7':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7.jpg',
+    'x7 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x7-pro.jpg',
+    'x7':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x7.jpg',
+    'x6 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x6-pro.jpg',
+    'x6':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x6.jpg',
+    'm7 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-m7-pro-5g.jpg',
+    'm6 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-m6-pro.jpg'
+  },
+  'Tecno': {
+    'phantom v fold2':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-fold2.jpg',
+    'phantom v flip2':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-flip2.jpg',
+    'phantom v fold':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-fold.jpg',
+    'phantom v flip':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-flip.jpg',
+    'phantom x2 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-x2-pro.jpg',
+    'phantom x2':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-x2.jpg',
+    'camon 40 premier':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-40-premier.jpg',
+    'camon 40 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-40-pro.jpg',
+    'camon 40':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-40.jpg',
+    'camon 30 premier':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-30-premier.jpg',
+    'camon 30 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-30-pro.jpg',
+    'camon 30':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-30.jpg',
+    'spark 30 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-30-pro.jpg',
+    'spark 30':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-30.jpg',
+    'spark 20 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-20-pro.jpg',
+    'spark 20':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-20.jpg',
+    'spark 10 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-10-pro.jpg',
+    'spark 10':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-10.jpg',
+    'pova 6 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova-6-pro.jpg',
+    'pova 6':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova-6.jpg'
+  },
+  'Infinix': {
+    'zero 40':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-40.jpg',
+    'zero 30':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-30.jpg',
+    'note 50 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-50-pro-plus.jpg',
+    'note 50 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-50-pro.jpg',
+    'note 50':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-50.jpg',
+    'note 40 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-40-pro.jpg',
+    'note 40':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-40.jpg',
+    'note 30 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-30-pro.jpg',
+    'note 30':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-30.jpg',
+    'hot 50 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-50-pro-plus.jpg',
+    'hot 50 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-50-pro.jpg',
+    'hot 50':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-50.jpg',
+    'hot 40 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-40-pro.jpg',
+    'hot 40':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-40.jpg',
+    'smart 9':'https://fdn2.gsmarena.com/vv/bigpic/infinix-smart-9.jpg',
+    'smart 8':'https://fdn2.gsmarena.com/vv/bigpic/infinix-smart-8.jpg'
+  },
+  'itel': {
+    's25 ultra':'https://fdn2.gsmarena.com/vv/bigpic/itel-s25-ultra.jpg',
+    's25':'https://fdn2.gsmarena.com/vv/bigpic/itel-s25.jpg',
+    's24':'https://fdn2.gsmarena.com/vv/bigpic/itel-s24.jpg',
+    'p55':'https://fdn2.gsmarena.com/vv/bigpic/itel-p55.jpg',
+    'p40':'https://fdn2.gsmarena.com/vv/bigpic/itel-p40.jpg',
+    'a70':'https://fdn2.gsmarena.com/vv/bigpic/itel-a70.jpg',
+    'a60s':'https://fdn2.gsmarena.com/vv/bigpic/itel-a60s.jpg'
+  },
+  'Nokia': {
+    'g42':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g42-5g.jpg',
+    'g22':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g22.jpg',
+    'g21':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g21.jpg',
+    'x30':'https://fdn2.gsmarena.com/vv/bigpic/nokia-x30-5g.jpg',
+    'x20':'https://fdn2.gsmarena.com/vv/bigpic/nokia-x20-5g.jpg',
+    'c32':'https://fdn2.gsmarena.com/vv/bigpic/nokia-c32.jpg',
+    'c31':'https://fdn2.gsmarena.com/vv/bigpic/nokia-c31.jpg',
+    'c22':'https://fdn2.gsmarena.com/vv/bigpic/nokia-c22.jpg',
+    'c21':'https://fdn2.gsmarena.com/vv/bigpic/nokia-c21.jpg'
+  }
+};
+
+// Tablets and watches also get exact-model fallbacks when the catalogue
+// identifies their product category. No generic laptop/TV/accessory image
+// is substituted for a specific model.
+const OTHER_DEVICE_IMAGES = {
+  'Apple': {
+    'ipad pro 13':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-pro-13-2024.jpg',
+    'ipad pro 11':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-pro-11-2024.jpg',
+    'ipad air 13':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-air-13-2024.jpg',
+    'ipad air 11':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-air-11-2024.jpg',
+    'ipad 10':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-10-2022.jpg',
+    'ipad mini':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-mini-2021.jpg',
+    'watch ultra 2':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-ultra-2.jpg',
+    'watch series 10':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-10.jpg',
+    'watch series 9':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-9.jpg',
+    'watch se':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-se-2022.jpg'
+  },
+  'Samsung': {
+    'tab s10 ultra':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10-ultra.jpg',
+    'tab s10 plus':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10-plus.jpg',
+    'tab s10':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s10.jpg',
+    'tab s9 ultra':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-ultra.jpg',
+    'tab s9 fe':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9-fe.jpg',
+    'tab s9':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-s9.jpg',
+    'tab a9 plus':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9-plus.jpg',
+    'tab a9':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-tab-a9.jpg',
+    'watch ultra':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch-ultra.jpg',
+    'watch7':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg',
+    'watch 7':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg',
+    'watch6 classic':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6-classic.jpg',
+    'watch6':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6.jpg',
+    'watch 6':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6.jpg'
+  },
+  'Xiaomi': {
+    'pad 7 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-7-pro.jpg',
+    'pad 7':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-7.jpg',
+    'pad 6':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-pad-6.jpg',
+    'smart band 9':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-smart-band-9.jpg'
+  }
+};
+
+function normalizedOtherModel(model) {
+  return String(model || '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').replace(/\\b(5g|4g|lte)\\b/g, ' ')
+    .replace(/\\b(32|64|128|256|512|1024)\\s?gb\\b/g, ' ')
+    .replace(/\\b(2|3|4|6|8|12|16)\\s?gb\\s?ram\\b/g, ' ')
+    .replace(/\\s+/g, ' ').trim();
+}
+function mappedImage(map, model) {
+  const normalized = normalizedOtherModel(model);
+  const keys = Object.keys(map || {}).sort((a,b) => b.length-a.length);
+  const match = keys.find(key => normalized === key || normalized.startsWith(key + ' '));
+  return match ? optimizedProductImageUrl(map[match]) : null;
+}
+function otherBrandFallbackImage(product) {
+  const brand = String(product && product.brand || '').trim();
+  const condition = String(product && product.condition || '').trim().toLowerCase();
+  if (!product || !['brand new','uk used'].includes(condition)) return null;
+  const map = OTHER_PHONE_IMAGES[brand];
+  return map ? mappedImage(map, product.model) : null;
+}
+function otherDeviceFallbackImage(product) {
+  const category = String(product && product.category || '').trim().toLowerCase();
+  if (!product || !['tablet','smartwatch'].includes(category)) return null;
+  const map = OTHER_DEVICE_IMAGES[String(product.brand || '').trim()];
+  return map ? mappedImage(map, product.model) : null;
+}
+
 function samsungModelKey(model) {
   return String(model || '')
     .toLowerCase()
@@ -305,7 +523,18 @@ function productImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new', 'uk used'].includes(condition)) return null;
   const brand = String(product.brand || '').trim().toLowerCase();
-  if (brand === 'samsung') return samsungFallbackImage(product);
+  if (brand === 'samsung') {
+    const samsungPhone = samsungFallbackImage(product);
+    if (samsungPhone) return samsungPhone;
+  }
+  if (brand === 'apple') {
+    const appleDevice = mappedImage(OTHER_DEVICE_IMAGES.Apple, product.model);
+    if (appleDevice && ['tablet','smartwatch'].includes(String(product.category || '').toLowerCase())) return appleDevice;
+  }
+  const otherPhone = otherBrandFallbackImage(product);
+  if (otherPhone) return otherPhone;
+  const otherDevice = otherDeviceFallbackImage(product);
+  if (otherDevice) return otherDevice;
   if (brand !== 'apple') return null;
 
   const model = String(product.model || '')
