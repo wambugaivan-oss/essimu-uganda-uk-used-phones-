@@ -464,20 +464,20 @@ const AUDIO_PRODUCT_IMAGES = {
   Apple: {
     'airpods 2nd gen': 'https://content.macstore.mx/img/sku/accapp701_FZ.jpg',
     'airpods 3rd gen': 'https://cdn.shopify.com/s/files/1/0525/9290/2303/products/MME73_1600x.jpg?v=1635329076',
-    'airpods 4 with anc': 'https://www.pcrichard.com/dw/image/v2/BFXM_PRD/on/demandware.static/-/Sites-pcrichard-master-product-catalog/default/dw6c9d64eb/images/hires/AZ8_MXP93LL-A.jpg?sh=800&sm=fit&sw=800',
-    'airpods pro 2nd gen': 'https://vipoutlet.com/cdn/shop/files/3a82d3b177c44fab90b87528c43dffd1_dccfb4b8-67ea-4aa3-833d-5f85463f9d0d.jpg?v=1773853909',
+    'airpods 4 with anc': 'https://app-area.riointernational.com.bd/productImages/ZCynf1734524717.png',
+    'airpods pro 2nd gen': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MTJV3?wid=1000&hei=1000&fmt=jpeg&qlt=90&.v=1694014871985',
     'airpods max': 'https://i.ebayimg.com/images/g/bNcAAeSwS~5pjivm/s-l1200.png'
   },
   Samsung: {
     'buds fe': 'https://resized-images.tiendamia.com/TMWIDTHxTMHEIGHT/marketplace_manager_service/production/product_362d2da2_mirakl_image_1_large.jpg',
     'buds2': 'https://hotline.ua/img/tx/292/2923508675.jpg',
-    'buds2 pro': 'https://www.samsungmobilepress.com/file/AEDBF08B2F103371FF39C0D1557AAE6B4B4CB5A9B2CA74FDB2447E4EF2D00118A6E176AA339FEA569E09AA84AEA44CFB0761A165546B14BF7787A63BE261CA41BFFE7AADD4AD49E0110BE9E3EF3C3FEF8612C2944EAE7A4CE70CB81F2114189559110CD890D397D17B78EB2595A647BC1932583667B5DDA8738359D41DB1E68E',
-    'buds3 pro': 'https://pimcdn.sharafdg.com/cdn-cgi/image/width%3D1000%2Cheight%3D1000%2Cfit%3Dpad%2Cformat%3Dwebp%2Cquality%3D70/images/S400892679_1?1756981493%3Fg=0'
+    'buds2 pro': 'https://connecteddevices.co.za/cdn/shop/products/LD0005969904_700x700.jpg?v=1669115141',
+    'buds3 pro': 'https://service.pcconnection.com/images/inhouse/9839014E-0543-4CF6-9189-F32E52FE57EE.jpg?downsize=800%3A%2A&interpolation=lanczos-none',
   },
   JBL: {
     'tune buds': 'https://www.jbl.com.au/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw14ea1478/01.JBL_Tune%20Buds_Product%20Image_Hero_Black.png',
     'charge 5': 'https://media.guitarcenter.com/is/image/MMGS7/L86965000001000-00-2000x2000.jpg',
-    'flip 6': 'https://msldigital.com.my/storage/2023/05/a6e94a0da9f8abe4984673b88aba3885.jpeg',
+    'flip 6': 'https://in.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw08652a69/3_JBL_FLIP6_FRONT_BLACK_29509_x2.png?sh=1605&sw=1605',
     'xtreme 3': 'https://www.kjell.com/globalassets/productimages/917218_24814_01.jpg?format=jpg&h=960&mode=pad&w=960',
     'partybox 310': 'https://kr.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw50976b6f/JBL_PartyBox_310_Hero_0176_x3.png',
     'partybox 710': 'https://www.germanos.gr/images/type6/20408693/20408693_BluetoothJBLPartyBox710_medium_1.png',
@@ -485,12 +485,12 @@ const AUDIO_PRODUCT_IMAGES = {
   },
   Sony: {
     'wf 1000xm5': 'https://www.istudio.store/cdn/shop/files/SonyWF-1000XM5-Black._001.jpg?v=1733912717&width=823',
-    'wh 1000xm4': 'https://www.sony.dk/image/5d02da5df552836db894cead8a68f5f3?fmt=png-alpha',
-    'wh 1000xm5': 'https://www.sony.ro/image/6145c1d32e6ac8e63a46c912dc33c5bb?fmt=png-alpha'
+    'wh 1000xm4': 'https://www.buyitdirect.ie/Images/WH1000XM4B.CE7_1_12455218_Supersize.jpg?v=15',
+    'wh 1000xm5': 'https://pcdiga-prod.eu.saleor.cloud/media/thumbnails/products/P044643_4402f3bd_thumbnail_1024.jpg',
   },
   Anker: {
     'soundcore motion': 'https://i5.walmartimages.com/asr/3b545d73-4892-44bc-910c-e89360643bce.646eab804f27aa3cf48fad6dfd5aa554.jpeg',
-    'soundcore boom 2': 'https://cdn.vatanbilgisayar.com/Upload/PRODUCT/anker/thumb/146463-3-3_large.jpg'
+    'soundcore boom 2': 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/811ff2bd-b522-46c7-9574-7cdabb9aadf0.png%3BmaxHeight%3D1920%3BmaxWidth%3D900?format=webp',
   }
 };
 
