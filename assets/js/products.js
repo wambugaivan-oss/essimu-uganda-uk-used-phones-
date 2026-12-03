@@ -108,9 +108,9 @@ function productImage(product) {
 
   const model = String(product.model || '')
     .toLowerCase()
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\\s+(64|128|256|512)\\s?gb.*$/i, '');
+    .replace(/\s+(64|128|256|512)\\s?gb.*$/i, '');
 
   // Match the longest model name first so Pro/Pro Max and Plus variants
   // never inherit the image for a shorter base model.
