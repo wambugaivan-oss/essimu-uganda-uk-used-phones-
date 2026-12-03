@@ -480,13 +480,13 @@ function otherBrandFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new','uk used'].includes(condition)) return null;
   const map = OTHER_PHONE_IMAGES[brand];
-  return map ? mappedImage(map, product.model) : null;
+  return map ? mappedImage(map, product.model, brand) : null;
 }
 function otherDeviceFallbackImage(product) {
   const category = String(product && product.category || '').trim().toLowerCase();
   if (!product || !['tablet','smartwatch'].includes(category)) return null;
   const map = OTHER_DEVICE_IMAGES[String(product.brand || '').trim()];
-  return map ? mappedImage(map, product.model) : null;
+  return map ? mappedImage(map, product.model, product.brand) : null;
 }
 
 function samsungModelKey(model) {
