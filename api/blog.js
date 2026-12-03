@@ -40,7 +40,7 @@ const EXTRA = `
 .bl-article p{margin-bottom:16px}.bl-article strong{color:var(--text)}
 .bl-article ul,.bl-article ol{margin:0 0 18px 4px;padding-left:22px;display:grid;gap:9px}
 .bl-article a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-.bl-article img{border-radius:14px;margin:22px 0;width:100%}
+.bl-article img{border-radius:14px;margin:22px 0;width:100%;height:auto}.bl-feature-image{margin:0 0 26px;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:var(--surface2)}.bl-feature-image img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
 .takeaways{background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(34,197,94,.1));border:1px solid var(--border2);border-radius:16px;padding:20px 22px;margin:8px 0 28px}
 .takeaways h3{margin:0 0 10px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
 .takeaways ul{margin:0}
@@ -154,7 +154,7 @@ function articlePage(post, related) {
     (post.tag ? '<span class="bl-tag">' + esc(post.tag) + '</span>\n' : '') + '<h1>' + esc(post.title) + '</h1>\n' +
     '<div class="bl-meta"><span>By Essimu Uganda</span><span>Updated ' + esc(dateText(updated)) + '</span><span>' + minutes + ' min read</span></div>\n</header>\n' +
     '<div class="bl-layout">\n<article class="bl-article">\n' +
-    (post.image_url ? '<img src="' + esc(post.image_url) + '" alt="' + esc(post.title) + '" width="760" height="428" fetchpriority="high">\n' : '') +
+    (post.image_url ? '<figure class="bl-feature-image"><img src="' + esc(post.image_url) + '" alt="' + esc(post.title) + ' — Essimu Uganda article cover" width="1200" height="675" fetchpriority="high" loading="eager" decoding="async"></figure>\n' : '') +
     body + '\n' +
     '<div class="bl-cta"><h3>Have a question about a specific phone?</h3><p>Chat with us on WhatsApp. We reply fast and can check stock and today’s price for you.</p>' +
     '<a href="https://wa.me/256756922058?text=' + encodeURIComponent('Hello Essimu Uganda, I read your article "' + post.title + '" and have a question') + '" target="_blank" rel="noopener">Chat on WhatsApp</a></div>\n' +
