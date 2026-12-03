@@ -52,6 +52,23 @@ function metaDescription(p) {
     'phone swaps and top-ups. Order on WhatsApp 0756 922 058.';
 }
 
+function productSummary(p) {
+  if (p.description) return p.description;
+  const type = ({
+    Phone: 'phone', Laptop: 'laptop', TV: 'TV', Audio: 'audio product',
+    Smartwatch: 'smartwatch', Tablet: 'tablet', Accessory: 'accessory'
+  })[p.category] || 'product';
+  const details = [
+    p.storage ? p.storage + ' storage' : '',
+    p.ram ? p.ram + ' RAM' : '',
+    p.colour ? p.colour + ' colour' : ''
+  ].filter(Boolean);
+  const recorded = details.length ? 'Recorded details: ' + details.join(', ') + '. ' : '';
+  const condition = p.cond ? 'It is listed as ' + p.cond + '. ' : '';
+  return 'This ' + type + ' listing is for the ' + p.title + '. ' + recorded + condition +
+    'Contact Essimu Uganda to confirm the exact unit, included items, current availability and final price before ordering.';
+}
+
 function categoryCrumb(p) {
   if (p.category === 'Phone') {
     const brand = Catalogue.BRANDS[p.brand];
@@ -78,7 +95,7 @@ function structuredData(p, url, crumb) {
     sku: String(p.id),
     brand: { '@type': 'Brand', name: p.brand },
     category: p.category,
-    description: p.description || metaDescription(p),
+    description: p.description || productSummary(p),
     url,
     offers: offer
   };
@@ -186,7 +203,9 @@ function renderProductPage(p, siblings, related) {
   const display = [p.title, p.storage].filter(Boolean).join(' ');
 
   const conditionText = isUsed
-    ? 'This is a UK used device. Every used device we sell is tested (display, touch, cameras, speakers, charging, network, battery and more) and graded honestly. Minor signs of previous use are normal, and we explain the exact condition of your unit before you pay. See the <a href="/terms.html#used-condition">condition grades</a>.'
+    ? ((p.category === 'Phone' || p.category === 'Laptop')
+      ? 'This is a UK used device. Every used device we sell is tested (display, touch, cameras, speakers, charging, network, battery and more) and graded honestly. Minor signs of previous use are normal, and we explain the exact condition of your unit before you pay. See the <a href="/terms.html#used-condition">condition grades</a>.'
+      : 'This item is listed as UK used. Contact us to confirm the exact unit condition and included items before purchase.')
     : (p.cond === 'Brand New'
       ? 'This is a brand new product. Please inspect it in the shop or on delivery and ask us anything before you pay.'
       : 'Please contact Essimu Uganda to confirm the exact condition and included items before ordering.');
@@ -207,7 +226,7 @@ function renderProductPage(p, siblings, related) {
     '<a class="pp-btn" href="tel:+256756922058">Call 0756 922 058</a></div>\n' +
     '<table class="pp-specs"><tbody>' + rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table>\n' +
     '</div>\n</div>\n' +
-    (p.description ? '<section class="pp-sec"><h2>About this ' + esc(p.category === 'Phone' ? 'phone' : 'product') + '</h2><p>' + esc(p.description) + '</p></section>\n' : '') +
+    '<section class="pp-sec"><h2>About this ' + esc(p.category === 'Phone' ? 'phone' : 'product') + '</h2><p>' + esc(productSummary(p)) + '</p></section>\n' +
     (p.cond ? '<section class="pp-sec"><h2>Condition</h2><p>' + conditionText + '</p></section>\n' : '') +
     (siblings.length ? '<section class="pp-sec"><h2>Other versions of the ' + esc(p.model) + '</h2><div class="pp-grid">' + siblings.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Warranty, delivery and payment</h2><ul>' +
