@@ -607,10 +607,9 @@ const TV_PRODUCT_IMAGES = {
 
 const ACCESSORY_PRODUCT_IMAGES = {
   Apple: {
+    '96w macbook charger': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MW2L3_GEO_BR?.v=1711746828728&fmt=jpeg&hei=2000&qlt=95&wid=2000',
     'original lightning cable': 'https://media.4rgos.it/i/Argos/1168790_R_Z004A',
     'watch magnetic fast charging cable': 'https://cf.shopee.tw/file/tw-11134207-7r98t-lx6efgxer4ti73',
-    'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
-  },
     'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
   },
   Anker: {
@@ -619,11 +618,19 @@ const ACCESSORY_PRODUCT_IMAGES = {
   Baseus: {
     '10000mah 20w': 'https://cellphones.com.vn/media/catalog/product/p/i/pin-sac-du-phong-baseus-bipow-10000mah-20w-man-hinh-lcd_1_.png'
   },
+  Oraimo: {
+    'lightning 2a cable': 'https://almiria.co.ke/media/products/2023/11/OCD-L53.jpg',
+    'powercube 10': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/20/OCW-1111U-M53.png'
+  },
+  Romoss: {
+    '20000mah': 'https://cdn.comfy.ua/media/catalog/product/cache/5/image/600x/9df78eab33525d08d6e5fb8d27136e95/4/0/4032138112.webp.jpg'
+  },
   Samsung: {
+    '10000mah 25w': 'https://www.megatone.net/images/Articulos/zoom2x/99/MKT1943MTP-2.jpg',
     'portable ssd t7': 'https://media.ldlc.com/r1600/ld/products/00/05/65/57/LD0005655730_2_0005655840.jpg'
   },
-  Oraimo: {
-    'powercube 10': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/20/OCW-1111U-M53.png'
+  Xiaomi: {
+    '10000mah 22 5w': 'https://laptopmarket.az/image/cache/catalog/Xiaomi-Power-Bank-3-10000mAh-22-5W-PB100DZM-QC3-0-PD-Type-C-Two-way-Fast01-1000x1000.jpg'
   }
 };
 
