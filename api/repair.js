@@ -69,8 +69,10 @@ const brands = new Map();   // brand → models[]
   models.bySlug = bySlug;
 })();
 
-const pathOf = m => '/repair/' + m.slug + '/';
-const hubPath = brand => '/repair/' + brand + '/';
+// Keep repair URLs slashless so they match the Vercel /repair/:slug rewrite.
+// The redirect above normalizes any older trailing-slash links to these canonicals.
+const pathOf = m => '/repair/' + m.slug;
+const hubPath = brand => '/repair/' + brand;
 
 const EXTRA_STYLE = `
 .rp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}

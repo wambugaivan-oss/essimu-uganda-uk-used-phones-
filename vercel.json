@@ -24,6 +24,11 @@
       "source": "/blog/:slug/",
       "destination": "/blog/:slug",
       "permanent": true
+    },
+    {
+      "source": "/repair/:slug/",
+      "destination": "/repair/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
