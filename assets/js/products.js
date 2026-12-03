@@ -554,6 +554,8 @@ const OTHER_DEVICE_IMAGES = {
     'watch ultra 2':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-ultra-2.jpg',
     'watch ultra':'https://fdn2.gsmarena.com/vv/pics/apple/apple-watch-ultra-1.jpg',
     'watch series 10':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-10.jpg',
+    'watch series 6':'https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series6-aluminum-gps-colors.png',
+    'watch series 3':'https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/series3-apple-watch-gps-aluminum.png',
     'watch series 9':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-9.jpg',
     'watch se':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-se-2022.jpg'
   },
