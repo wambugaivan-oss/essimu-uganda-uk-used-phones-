@@ -104,8 +104,14 @@ function buildFeedXml(products) {
   const items = eligible.map(p => {
     const page = BRAND_PAGE[p.brand];
     const link = `${SITE_URL}/${page}#product-${p.id}`;
-    const title = `${p.brand} ${p.model}`.trim();
-    const description = specsLine(p) || `${p.brand} ${p.model} (${p.condition}) — available at Essimu Uganda, William Street, Kampala.`;
+    const modelName = String(p.model || '').trim();
+    const brandName = String(p.brand || '').trim();
+    const titleModel = brandName.toLowerCase() === 'google pixel'
+      ? modelName.replace(/^pixel\s+/i, '')
+      : modelName.replace(new RegExp('^' + brandName.replace(/[.*+?^${}()|[\]\\]/g, '\\    const title = `${p.brand} ${p.model}`.trim();
+    const description = specsLine(p) || `${p.brand} ${p.model} (${p.condition}) — available at Essimu Uganda, William Street, Kampala.`;') + '\\s+', 'i'), '');
+    const title = `${brandName} ${titleModel}`.trim();
+    const description = specsLine(p) || `${title} (${p.condition}) — available at Essimu Uganda, William Street, Kampala.`;
 
     return `  <item>
     <g:id>${escapeXml(p.id)}</g:id>
