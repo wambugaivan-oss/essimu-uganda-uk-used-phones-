@@ -299,7 +299,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 // dashboard — the same column that already existed in the
 // database, simply repurposed as the "show on Hot Deals" switch.
 // ============================================================
-import { fetchProducts } from './assets/js/supabase.js';
+import { fetchProducts } from './assets/js/catalogue-api.js';
 import { PROMO_DISCOUNT_PERCENT, promoPrice, fmtUGX, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, injectProductSchema, highlightProductFromHash } from './assets/js/products.js';
 
 const contentEl = document.getElementById('dealsContent');
