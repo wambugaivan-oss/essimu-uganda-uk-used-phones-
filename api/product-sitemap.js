@@ -6,7 +6,7 @@
 // database, so new products appear and removed ones disappear
 // without editing any file. Sold-out products stay listed.
 // ============================================================
-globalThis.EssimuProductImageFallbacks = require('./_product-image-fallbacks.js');
+globalThis.EssimuProductImageFallbacks = require('../lib/product-image-fallbacks.js');
 const Catalogue = (require('../assets/js/catalogue.js'), globalThis.EssimuCatalogue);
 
 const SUPABASE_URL = 'https://ptlciktuhfmmbrgmowid.supabase.co';
