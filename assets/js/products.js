@@ -602,6 +602,18 @@ const TV_PRODUCT_IMAGES = {
 };
 
 const ACCESSORY_PRODUCT_IMAGES = {
+  Apple: {
+    'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
+  },
+  Anker: {
+    'powercore 10000': 'https://rokbucket.rokomari.io/ProductNew20190903/1104X1581/Anker_PowerCore_10000_PD_Redux_Power_Ban-Anker-7cb01-355007.jpg'
+  },
+  Baseus: {
+    '10000mah 20w': 'https://cellphones.com.vn/media/catalog/product/p/i/pin-sac-du-phong-baseus-bipow-10000mah-20w-man-hinh-lcd_1_.png'
+  },
+  Samsung: {
+    'portable ssd t7': 'https://media.ldlc.com/r1600/ld/products/00/05/65/57/LD0005655730_2_0005655840.jpg'
+  },
   Oraimo: {
     'powercube 10': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/20/OCW-1111U-M53.png'
   }
