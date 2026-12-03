@@ -76,6 +76,8 @@ const fallbackCases = [
   { brand: 'Universal', model: '22mm Smartwatch Strap', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: '10W Qi Wireless Charger Pad', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Wired Lavalier Microphone', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Phone Ring Holder Pop Grip', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Samsung Galaxy Watch Silicone Band', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Apple', model: 'iPhone Premium Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Oraimo', model: 'Oraimo 20,000mAh', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Oraimo', model: 'Slim 5000mAh Power Bank', category: 'Accessory', condition: 'Brand New' },
