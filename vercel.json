@@ -7,17 +7,22 @@
     },
     {
       "source": "/blog-uk-used-vs-brand-new.html",
-      "destination": "/blog/uk-used-vs-brand-new/",
+      "destination": "/blog/uk-used-vs-brand-new",
       "permanent": true
     },
     {
       "source": "/blog-best-budget-phones-kampala.html",
-      "destination": "/blog/best-budget-phones-kampala/",
+      "destination": "/blog/best-budget-phones-kampala",
       "permanent": true
     },
     {
       "source": "/blog-spot-genuine-uk-used-phone.html",
-      "destination": "/blog/spot-genuine-uk-used-phone/",
+      "destination": "/blog/spot-genuine-uk-used-phone",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/blog/:slug",
       "permanent": true
     }
   ],
