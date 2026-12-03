@@ -101,6 +101,8 @@ const SEO_PRODUCT_IMAGES = {
   'iphone 17': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg',
   'iphone 17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
   'iphone 17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
+  'iphone 18 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro.jpg',
+  'iphone 18 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-18-pro-max.jpg',
 };
 
 // Model-specific Samsung Galaxy phone photos. Keys are normalized model names;
@@ -140,6 +142,10 @@ const SAMSUNG_PRODUCT_IMAGES = {
   's9': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s9.jpg',
   's8 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s8-plus.jpg',
   's8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s8.jpg',
+  's7 edge': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s7-edge.jpg',
+  's7': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s7.jpg',
+  'a01 core': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a01-core.jpg',
+  'a01': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a01.jpg',
 
   // Galaxy A family
   'a57': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a57-5g.jpg',
@@ -238,14 +244,19 @@ const SAMSUNG_PRODUCT_IMAGES = {
   'f12': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-f12.jpg',
 
   // Galaxy Z foldables
+  'z fold8 ultra': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold8-ultra.jpg',
+  'z fold8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold8.jpg',
   'z fold7': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold7.jpg',
   'z fold6': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold6.jpg',
   'z fold5': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold5-5g.jpg',
   'z fold4': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold4.jpg',
   'z fold3': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold3-5g.jpg',
   'z fold2': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold2-5g.jpg',
+  'z flip8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip8.jpg',
   'z flip7 fe': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip7-fe.jpg',
   'z flip7': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip7.jpg',
+  'z flip': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip.jpg',
+  'z flip 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip-5g.jpg',
   'z flip6': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip6.jpg',
   'z flip5': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip5-5g.jpg',
   'z flip4': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip4.jpg',
@@ -264,7 +275,8 @@ const SAMSUNG_PRODUCT_IMAGES = {
   'note 10 lite': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note10-lite.jpg',
   'note 10': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note10.jpg',
   'note 9': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note9.jpg',
-  'note 8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note8.jpg'
+  'note 8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note8.jpg',
+  'fold': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-fold.jpg'
 };
 
  
@@ -275,6 +287,11 @@ const SAMSUNG_PRODUCT_IMAGES = {
 const OTHER_PHONE_IMAGES = {
   'Google Pixel': {
     '10 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro-xl.jpg',
+    '5a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-5a-5g.jpg',
+    '5':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-5.jpg',
+    '4a':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-4a.jpg',
+    '4 xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-4-xl.jpg',
+    '3 xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-3-xl.jpg',
     '10 pro':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10-pro.jpg',
     '10':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-10.jpg',
     '9 pro xl':'https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-xl.jpg',
@@ -296,6 +313,15 @@ const OTHER_PHONE_IMAGES = {
     'find x8 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8-pro.jpg',
     'find x8':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8.jpg',
     'find x7 ultra':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg',
+    'find x6':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x6.jpg',
+    'find x5':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x5.jpg',
+    'reno 12':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12.jpg',
+    'reno 10':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno10.jpg',
+    'reno 8':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno8-5g.jpg',
+    'f23':'https://fdn2.gsmarena.com/vv/bigpic/oppo-f23.jpg',
+    'f21 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-f21-pro.jpg',
+    'a54':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a54.jpg',
+    'a17':'https://fdn2.gsmarena.com/vv/bigpic/oppo-a17.jpg',
     'reno14 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14-pro.jpg',
     'reno14':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',
     'reno13 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',
@@ -329,11 +355,13 @@ const OTHER_PHONE_IMAGES = {
     '13':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-13.jpg',
     '12c':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-12c.jpg',
     '12':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-12.jpg',
+    'a3':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-a3.jpg',
     '15c':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15c.jpg',
     '15 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15-pro.jpg',
     '15':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-15.jpg'
   },
   'Xiaomi': {
+    '13':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-13.jpg',
     '15 ultra':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra.jpg',
     '15t pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15t-pro.jpg',
     '15t':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15t.jpg',
@@ -346,6 +374,9 @@ const OTHER_PHONE_IMAGES = {
     '14':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14.jpg'
   },
   'Poco': {
+    'f6 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f6-pro.jpg',
+    'f5':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f5.jpg',
+    'x5 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x5-pro.jpg',
     'f7 ultra':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7-ultra.jpg',
     'f7 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7-pro.jpg',
     'f7':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f7.jpg',
@@ -357,6 +388,25 @@ const OTHER_PHONE_IMAGES = {
     'm6 pro':'https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-m6-pro.jpg'
   },
   'Tecno': {
+    'phantom 9':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-9.jpg',
+    'phantom 8':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-8.jpg',
+    'phantom x':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-x.jpg',
+    'camon 20 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-20-pro.jpg',
+    'camon 20':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-20.jpg',
+    'camon 19 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-19-pro.jpg',
+    'camon 19':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-19.jpg',
+    'camon 17':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-17.jpg',
+    'camon 15':'https://fdn2.gsmarena.com/vv/bigpic/tecno-camon-15.jpg',
+    'pop 10':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pop-10.jpg',
+    'pop 8':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pop-8.jpg',
+    'pop 5':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pop-5.jpg',
+    'pova 5 pro':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova-5-pro.jpg',
+    'pova 5':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova-5.jpg',
+    'pova 3':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova-3.jpg',
+    'pova':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova.jpg',
+    'spark 40':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-40.jpg',
+    'spark 8':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-8.jpg',
+    'spark 5':'https://fdn2.gsmarena.com/vv/bigpic/tecno-spark-5.jpg',
     'phantom v fold2':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-fold2.jpg',
     'phantom v flip2':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-flip2.jpg',
     'phantom v fold':'https://fdn2.gsmarena.com/vv/bigpic/tecno-phantom-v-fold.jpg',
@@ -379,6 +429,20 @@ const OTHER_PHONE_IMAGES = {
     'pova 6':'https://fdn2.gsmarena.com/vv/bigpic/tecno-pova-6.jpg'
   },
   'Infinix': {
+    'zero x pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-x-pro.jpg',
+    'zero ultra':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-ultra.jpg',
+    'zero flip':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-flip.jpg',
+    'zero 8':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-8.jpg',
+    'smart 7':'https://fdn2.gsmarena.com/vv/bigpic/infinix-smart-7.jpg',
+    'smart 5':'https://fdn2.gsmarena.com/vv/bigpic/infinix-smart-5.jpg',
+    'note 12 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-12-pro.jpg',
+    'note 12':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-12.jpg',
+    'note 11':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-11.jpg',
+    'note 7':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-7.jpg',
+    'hot 30':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-30.jpg',
+    'hot 20':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-20.jpg',
+    'hot 12':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-12.jpg',
+    'hot 10':'https://fdn2.gsmarena.com/vv/bigpic/infinix-hot-10.jpg',
     'zero 40':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-40.jpg',
     'zero 30':'https://fdn2.gsmarena.com/vv/bigpic/infinix-zero-30.jpg',
     'note 50 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-50-pro-plus.jpg',
@@ -397,6 +461,11 @@ const OTHER_PHONE_IMAGES = {
     'smart 8':'https://fdn2.gsmarena.com/vv/bigpic/infinix-smart-8.jpg'
   },
   'itel': {
+    'vision 5':'https://fdn2.gsmarena.com/vv/bigpic/itel-vision-5.jpg',
+    's23':'https://fdn2.gsmarena.com/vv/bigpic/itel-s23.jpg',
+    'p65':'https://fdn2.gsmarena.com/vv/bigpic/itel-p65.jpg',
+    'a90':'https://fdn2.gsmarena.com/vv/bigpic/itel-a90.jpg',
+    'a60':'https://fdn2.gsmarena.com/vv/bigpic/itel-a60.jpg',
     's25 ultra':'https://fdn2.gsmarena.com/vv/bigpic/itel-s25-ultra.jpg',
     's25':'https://fdn2.gsmarena.com/vv/bigpic/itel-s25.jpg',
     's24':'https://fdn2.gsmarena.com/vv/bigpic/itel-s24.jpg',
@@ -406,6 +475,7 @@ const OTHER_PHONE_IMAGES = {
     'a60s':'https://fdn2.gsmarena.com/vv/bigpic/itel-a60s.jpg'
   },
   'Nokia': {
+    'g60':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g60-5g.jpg',
     'g42':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g42-5g.jpg',
     'g22':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g22.jpg',
     'g21':'https://fdn2.gsmarena.com/vv/bigpic/nokia-g21.jpg',
