@@ -60,6 +60,26 @@ function discountPercent(product) {
   return Math.round((1 - product.price / product.original_price) * 100);
 }
 
+// Officially named product-photo fallbacks for the iPhone 17 family.
+// Keep admin-uploaded image_url values as the source of truth when present.
+const SEO_PRODUCT_IMAGES = {
+  'iphone 17': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17.jpg',
+  'iphone 17 pro': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro.jpg',
+  'iphone 17 pro max': 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-17-pro-max.jpg',
+};
+
+function productImage(product) {
+  if (product && product.image_url) return product.image_url;
+  if (!product || product.brand !== 'Apple') return null;
+  const model = String(product.model || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return SEO_PRODUCT_IMAGES[model] || null;
+}
+
+function productImageAlt(product) {
+  const model = String(product.model || '').trim();
+  return `${product.brand || 'Smartphone'} ${model} product photo at Essimu Uganda, Kampala`;
+}
+
 function specsLine(product) {
   const parts = [];
   if (product.storage) parts.push(product.storage);
@@ -84,8 +104,9 @@ function productLink(row) {
 function renderProductCard(product) {
   const badgeClass = product.condition === 'Brand New' ? 'badge-new' : 'badge-used';
   const emoji = CATEGORY_EMOJI[product.category] || BRAND_EMOJI[product.brand] || '📦';
-  const imageHtml = product.image_url
-    ? `<img src="${product.image_url}" alt="${product.brand} ${product.model}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`
+  const imageSrc = productImage(product);
+  const imageHtml = imageSrc
+    ? `<img src="${imageSrc}" alt="${productImageAlt(product)}" title="${product.brand} ${product.model} at Essimu Uganda" loading="lazy" decoding="async" width="640" height="640" style="width:100%;height:100%;object-fit:contain;">`
     : `<span class="prod-img-placeholder">${emoji}</span>`;
   const outOfStock = product.stock === 0;
   // Stable per-product anchor id, e.g. id="product-10088". This is what makes
@@ -202,7 +223,7 @@ function productToSchema(product, pageUrl) {
     '@type': 'Product',
     name: `${product.brand} ${product.model}`.trim(),
     url,
-    image: product.image_url,
+    image: productImage(product),
     description: specsLine(product) || `${product.brand} ${product.model} (${product.condition}) — available at Essimu Uganda, William Street, Kampala.`,
     brand: { '@type': 'Brand', name: product.brand },
     itemCondition: conditionSchemaUrl(product.condition),
@@ -239,7 +260,7 @@ export function injectProductSchema(products, pageUrl) {
   const url = pageUrl || document.querySelector('link[rel="canonical"]')?.href || location.href;
 
   const eligible = products.filter(p =>
-    p && p.image_url && p.price != null && p.stock !== 0
+    p && productImage(p) && p.price != null && p.stock !== 0
   );
   if (!eligible.length) return;
 
