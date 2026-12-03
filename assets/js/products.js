@@ -462,9 +462,9 @@ function normalizedOtherModel(model, brand) {
   let value = String(model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
   const brandPrefix = String(brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   if (brandPrefix) value = value.replace(new RegExp('^' + brandPrefix + ' '), '');
-  value = value.replace(/^(google pixel|pixel|galaxy tab|galaxy watch|ipad|apple watch) /, '');
+  value = value.replace(/^(google pixel|pixel|galaxy |apple watch )/, '');
   return value
-    .replace(/\b(5g|4g|lte)\b/g, ' ');
+    .replace(/\b(5g|4g|lte)\b/g, ' ')
     .replace(/\b(32|64|128|256|512|1024)\s?gb\b/g, ' ')
     .replace(/\b(2|3|4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
     .replace(/\s+/g, ' ').trim();
