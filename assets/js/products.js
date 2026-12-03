@@ -297,7 +297,9 @@ const OTHER_PHONE_IMAGES = {
     'find x8':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x8.jpg',
     'find x7 ultra':'https://fdn2.gsmarena.com/vv/bigpic/oppo-find-x7-ultra.jpg',
     'reno14 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14-pro.jpg',
-    'reno14':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',    'reno13 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',    'reno13':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13.jpg',
+    'reno14':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno14.jpg',
+    'reno13 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13-pro.jpg',
+    'reno13':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno13.jpg',
     'reno12 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12-pro.jpg',
     'reno12':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12.jpg',
     'reno11 pro':'https://fdn2.gsmarena.com/vv/bigpic/oppo-reno11-pro.jpg',
@@ -506,7 +508,7 @@ const LAPTOP_PRODUCT_IMAGES = {
   },
   HP: {
     'elitebook 840 g9': 'https://www.mediaexpert.pl/media/cache/resolve/gallery/images/38/3836986/Laptop-HP-EliteBook-840-G9-1.jpg'
-  },
+  }
 };
 
 function laptopFallbackImage(product) {
@@ -592,6 +594,7 @@ function samsungFallbackImage(product) {
     .find(name => model === name || model.startsWith(name + ' '));
   return match ? optimizedProductImageUrl(SAMSUNG_PRODUCT_IMAGES[match]) : null;
 }
+
 function optimizedProductImageUrl(source) {
   // Serve fallback catalogue photos as responsive-sized WebP via the image
   // optimization CDN instead of downloading the original large JPEGs.
@@ -622,6 +625,7 @@ function productImage(product) {
   const otherDevice = otherDeviceFallbackImage(product);
   if (otherDevice) return otherDevice;
   if (brand !== 'apple') return null;
+
   const model = String(product.model || '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
