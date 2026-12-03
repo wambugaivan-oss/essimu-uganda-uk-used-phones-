@@ -672,6 +672,7 @@ const ACCESSORY_PRODUCT_IMAGES = {
     'original lightning cable': 'https://media.4rgos.it/i/Argos/1168790_R_Z004A',
     'watch magnetic fast charging cable': 'https://cf.shopee.tw/file/tw-11134207-7r98t-lx6efgxer4ti73',
     'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg',
+    '20w usb c fast charger': 'https://store.storeimages.cdn-apple.com/8567/as-images.apple.com/is/MU7T2_AV2_GEO_JP?.v=1542406385978&fmt=jpeg&hei=1144&qlt=90&wid=1144',
     '30w usb c charger': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MY1W2_GEO_BR?.v=1595349845000&fmt=jpeg&hei=2000&qlt=95&wid=2000',
     '61w macbook charger': 'https://i.ebayimg.com/images/g/8TMAAOSwFNdjGm8j/s-l1200.jpg',
     'magsafe charger 15w': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MHXH3_AV1?.v=M1VzY2ljeFlzTWQ3Nk00MURQVnpSMVZya2lKWlJmUEwrYndWOTJiVWJWQUYwVmtIbGRkS25RMVpBRlo0bk5DUUJrc0hiZWVveXB2VlZCZXFveE1jSUE&fmt=jpeg&hei=1144&qlt=90&wid=1144',
