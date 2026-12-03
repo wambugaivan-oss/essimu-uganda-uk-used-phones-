@@ -458,15 +458,19 @@ const OTHER_DEVICE_IMAGES = {
   }
 };
 
-function normalizedOtherModel(model) {
-  return String(model || '').toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ').replace(/\\b(5g|4g|lte)\\b/g, ' ')
-    .replace(/\\b(32|64|128|256|512|1024)\\s?gb\\b/g, ' ')
-    .replace(/\\b(2|3|4|6|8|12|16)\\s?gb\\s?ram\\b/g, ' ')
-    .replace(/\\s+/g, ' ').trim();
+function normalizedOtherModel(model, brand) {
+  let value = String(model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  const brandPrefix = String(brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (brandPrefix) value = value.replace(new RegExp('^' + brandPrefix + ' '), '');
+  value = value.replace(/^(google pixel|pixel|galaxy tab|galaxy watch|ipad|apple watch) /, '');
+  return value
+    .replace(/\b(5g|4g|lte)\b/g, ' ');
+    .replace(/\b(32|64|128|256|512|1024)\s?gb\b/g, ' ')
+    .replace(/\b(2|3|4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
+    .replace(/\s+/g, ' ').trim();
 }
-function mappedImage(map, model) {
-  const normalized = normalizedOtherModel(model);
+function mappedImage(map, model, brand) {
+  const normalized = normalizedOtherModel(model, brand);
   const keys = Object.keys(map || {}).sort((a,b) => b.length-a.length);
   const match = keys.find(key => normalized === key || normalized.startsWith(key + ' '));
   return match ? optimizedProductImageUrl(map[match]) : null;
@@ -528,7 +532,7 @@ function productImage(product) {
     if (samsungPhone) return samsungPhone;
   }
   if (brand === 'apple') {
-    const appleDevice = mappedImage(OTHER_DEVICE_IMAGES.Apple, product.model);
+    const appleDevice = mappedImage(OTHER_DEVICE_IMAGES.Apple, product.model, brand);
     if (appleDevice && ['tablet','smartwatch'].includes(String(product.category || '').toLowerCase())) return appleDevice;
   }
   const otherPhone = otherBrandFallbackImage(product);
