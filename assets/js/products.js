@@ -635,7 +635,11 @@ const ACCESSORY_PRODUCT_IMAGES = {
     '30000mah power bank': 'https://media.falabella.com/falabellaCL/149576470_01/public',
     '20w usb c pd fast charger': 'https://i.ebayimg.com/images/g/yHwAAOSwVthhlLGU/s-l1200.jpg',
     '33w fast charger with type c cable': 'https://sc04.alicdn.com/kf/Hc15d179314e6429692163fcd1ea4c1f9W.jpg',
-    '120w 4 port gan charger': 'https://cabletimetech.com/cdn/shop/files/CT-GAN120-PW.jpg?v=1776319309&width=2048'
+    '120w 4 port gan charger': 'https://cabletimetech.com/cdn/shop/files/CT-GAN120-PW.jpg?v=1776319309&width=2048',
+    '6 port usb charging station': 'https://soundinduction.co.uk/media/catalog/product/cache/1181bd02df03f3cab8ff237565ba4950/u/n/univox_usb_6_port_charging_station.jpg',
+    'micro usb 2a charger with cable': 'https://www.cdiscount.com/pdt2/5/6/7/1/700x700/1001710562584567/rw/chargeur-5v-2a-pour-xiaomi-9a-10a-9c-12c-samsung-g.jpg',
+    'lightning 20w fast charger with cable': 'https://www.cdiscount.com/pdt2/5/7/1/1/700x700/auc3094844779571/rw/chargeur-rapide-usb-c-certifie-mfi-pd-20w-avec.jpg',
+    '30w type c pd charger for iphone and android': 'https://myhypergear.com/cdn/shop/files/16313-HYG-30W-PD-Wall-Charger-White-003_54f97702-b918-4ad0-b44d-d20f2d203054_1200x1200.jpg?v=1755022521'
   },
   Apple: {
     '96w macbook charger': 'https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MW2L3_GEO_BR?.v=1711746828728&fmt=jpeg&hei=2000&qlt=95&wid=2000',
@@ -664,7 +668,12 @@ const ACCESSORY_PRODUCT_IMAGES = {
     'original usb c cable 1m': 'https://img.pchome.com.tw/cs/items/DYBA67A900GCERU/l000001_1727420397.jpg',
     'galaxy watch charger': 'https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/184/18479/18479028.jpg',
     '15w wireless charger pad': 'https://cdn.talaco.net/talaco/assets/images/2022/08/31104446/levant-ep-p2400-ep-p2400tbegww-531924216.jpg',
-    'wireless charger duo': 'https://springkart.in/cdn/shop/files/samsung-wireless-charger-dual-usb-port-view.webp?v=1744622460&width=1445'
+    'wireless charger duo': 'https://springkart.in/cdn/shop/files/samsung-wireless-charger-dual-usb-port-view.webp?v=1744622460&width=1445',
+    '15w adaptive fast charger': 'https://cdn.manomano.com/pim-media/images/medium/9ef9279c0b7d4b1b5755e47d911cdb1bd6385972.jpg'
+  },
+  Tecno: {
+    '18w fast charger': 'https://ph-live-01.slatic.net/p/b673f3e5ba09fd93fd0c743b1f986eb3.jpg',
+    '45w fast charger': 'https://down-ph.img.susercontent.com/file/cn-11134207-7ras8-maxu7ra3h9649d'
   },
   Xiaomi: {
     '10000mah 22 5w': 'https://laptopmarket.az/image/cache/catalog/Xiaomi-Power-Bank-3-10000mAh-22-5W-PB100DZM-QC3-0-PD-Type-C-Two-way-Fast01-1000x1000.jpg'
