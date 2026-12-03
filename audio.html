@@ -112,8 +112,6 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:420px){.footer-grid{grid-template-columns:1fr;}}
 
-/* Audio category image fallbacks; admin-uploaded product photos always take priority. */
-.audio-fallback-thumb{width:100%;height:100%;background-image:url("data:image/webp;base64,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");background-size:400% 400%;background-repeat:no-repeat;}
 </style>
 <link rel="stylesheet" href="/assets/css/site-shell.css">
 </head>
@@ -284,7 +282,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 
 <script type="module">
 import { fetchProducts } from './assets/js/supabase.js';
-import { renderProductGrid } from './assets/js/products.js';
+import { renderProductGrid, injectProductSchema } from './assets/js/products.js';
 
 const grid = document.getElementById('productsGrid');
 const countEl = document.getElementById('resultsCount');
@@ -304,33 +302,7 @@ function applyFiltersAndRender(){
   if (sortMode === 'high') list = list.slice().sort((a, b) => b.price - a.price);
   countEl.textContent = list.length + ' items found';
   renderProductGrid(grid, list);
-  // Add a suitable audio-type image only where no admin/model photo was rendered.
-  const audioKinds = list.map(p => {
-    const name = String(p.model || '').toLowerCase();
-    const brand = String(p.brand || '').toLowerCase();
-    const text = name + ' ' + brand + ' ' + String(p.specs || '').toLowerCase();
-    if (/soundbar|sound bar/.test(text)) return [0,1];
-    if (/party speaker|boombox|karaoke|tower speaker/.test(text)) return [3,0];
-    if (/speaker|jbl|sony xb|flip [3-9]|charge [3-7]|go [2-4]|clip [3-5]/.test(text)) return [2,0];
-    if (/microphone|mic\b|wireless mic|lavalier/.test(text)) return [2,2];
-    if (/gaming|headset|with mic/.test(text)) return [3,1];
-    if (/neckband|band/.test(text)) return [2,1];
-    if (/wired|type.?c|usb.?c|lightning|earphone/.test(text)) return [1,1];
-    if (/headphone|over.?ear|studio/.test(text)) return [1,0];
-    if (/airpod|buds|earbud|tws|galaxy bud|liberty|freebuds|redmi buds/.test(text)) return brand.includes('apple') || /airpod/.test(text) ? [3,2] : [0,0];
-    return [0,0];
-  });
-  [...grid.querySelectorAll('.prod-card')].forEach((card, i) => {
-    const wrap = card.querySelector('.prod-img-wrap');
-    if (!wrap || wrap.querySelector('img')) return;
-    const [col,row] = audioKinds[i] || [0,0];
-    const visual = document.createElement('div');
-    visual.className = 'audio-fallback-thumb';
-    visual.setAttribute('role','img');
-    visual.setAttribute('aria-label','Audio product category image');
-    visual.style.backgroundPosition = (col * 100 / 3) + '% ' + (row * 100 / 3) + '%';
-    wrap.replaceChildren(visual);
-  });
+  injectProductSchema(list, 'https://essimuuganda.site/audio.html');
 }
 
 async function init(){
