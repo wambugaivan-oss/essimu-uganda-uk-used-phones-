@@ -150,7 +150,7 @@ function build(def) {
     '<select class="filter-select" id="sortSelect" aria-label="Sort tablets">\n<option value="default">Sort: Default</option>\n<option value="low">Price: Low to High</option>\n<option value="high">Price: High to Low</option>\n</select>\n</div>\n' +
     '<div class="results-count" id="resultsCount">Loading…</div>\n<div id="productsGrid"></div>\n\n' +
     '<div class="repair-strip">\n<div><h3>Need Tablet Repair?</h3><p>Cracked screen, weak battery or charging problem? See our tablet repair prices.</p></div>\n' +
-    '<a href="/repair/tablets/" class="btn-outline">See Tablet Repair Prices →</a>\n</div>\n\n' +
+    '<a href="/repair/tablets" class="btn-outline">See Tablet Repair Prices →</a>\n</div>\n\n' +
     '<div class="guide">\n' + def.sections.map(s => '<h2>' + esc(s.h) + '</h2>' + s.html).join('\n') + '\n' +
     '<div class="gd-faq"><h2>Questions we are often asked</h2>' + def.faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</div>\n' +
     '<h2>Visit Essimu Uganda</h2><p>' + esc(page.SHOP_ADDRESS) + '. Open every day, 8:00 AM – 8:00 PM.</p>\n' +
@@ -167,7 +167,7 @@ function build(def) {
 
 const box = (h, p) => '<div class="gd-box"><h3>' + esc(h) + '</h3><p>' + esc(p) + '</p></div>';
 const list = items => '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
-const common = [['/repair/tablets/', 'Tablet repair prices'], ['/laptops.html', 'Laptops'], ['/uk-used.html', 'UK used phones'], ['/samsung.html', 'Samsung'], ['/iphone.html', 'iPhone'], ['/terms.html#warranty', 'Warranty'], ['/terms.html#delivery', 'Delivery']];
+const common = [['/repair/tablets', 'Tablet repair prices'], ['/laptops.html', 'Laptops'], ['/uk-used.html', 'UK used phones'], ['/samsung.html', 'Samsung'], ['/iphone.html', 'iPhone'], ['/terms.html#warranty', 'Warranty'], ['/terms.html#delivery', 'Delivery']];
 
 build({
   file: 'tablets.html', kids: false, hero: ['Tablets & iPads in ', 'Kampala'], keywords: 'tablets Uganda, iPad price Uganda, Samsung Galaxy Tab Uganda, buy tablet Kampala, kids tablet Uganda', name: 'Tablets', eyebrow: 'Tablets & iPads',
@@ -196,7 +196,7 @@ build({
       '3-month warranty and a 2-week guarantee as set out on your receipt — <a href="/terms.html#warranty">warranty terms</a>.',
       'Free delivery in Kampala and nearby areas; delivery to other towns at extra cost — <a href="/terms.html#delivery">delivery policy</a>.',
       'Swap your old phone or tablet and top up the difference, or sell us your used device.',
-      'Cracked screen or weak battery? See our <a href="/repair/tablets/">tablet repair prices</a>.']) }
+      'Cracked screen or weak battery? See our <a href="/repair/tablets">tablet repair prices</a>.']) }
   ],
   faq: [
     ['Do you sell UK used tablets?', 'Yes. We sell brand new and UK used electronics, and tell you the exact condition of the tablet before you pay.'],
@@ -230,7 +230,7 @@ build({
     { h: 'Make it last', html: list([
       'Use a shock-absorbing case with raised edges and a tempered-glass screen protector.',
       'Teach children to charge with the original charger and cable.',
-      'If it is dropped, we can help — see our <a href="/repair/tablets/">tablet repair prices</a>. Repairs carry a 3-month warranty on the part replaced.']) }
+      'If it is dropped, we can help — see our <a href="/repair/tablets">tablet repair prices</a>. Repairs carry a 3-month warranty on the part replaced.']) }
   ],
   faq: [
     ['What is the best tablet for a young child?', 'For ages 3–6, choose a small, tough tablet with parental controls and a protective case. Tell us your child’s age and budget on WhatsApp and we will suggest what we have.'],
