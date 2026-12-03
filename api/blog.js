@@ -122,7 +122,7 @@ async function getJson(path) {
 }
 
 function articlePage(post, related) {
-  const url = SITE + '/blog/' + post.slug + '/';
+  const url = SITE + '/blog/' + post.slug;
   const [g1, g2] = colours(post.tag);
   const { body, toc } = prepareBody(post.body_html);
   const questions = faqs(post.body_html);
@@ -159,7 +159,7 @@ function articlePage(post, related) {
     '<div class="bl-cta"><h3>Have a question about a specific phone?</h3><p>Chat with us on WhatsApp. We reply fast and can check stock and today’s price for you.</p>' +
     '<a href="https://wa.me/256756922058?text=' + encodeURIComponent('Hello Essimu Uganda, I read your article "' + post.title + '" and have a question') + '" target="_blank" rel="noopener">Chat on WhatsApp</a></div>\n' +
     (related.length ? '<section class="bl-related"><h2>Keep reading</h2><div class="bl-rel-grid">' + related.map(r =>
-      '<a class="bl-rel" href="/blog/' + esc(r.slug) + '/"><small>' + esc(r.tag || 'Guide') + '</small><b>' + esc(r.title) + '</b></a>').join('') + '</div></section>\n' : '') +
+      '<a class="bl-rel" href="/blog/' + esc(r.slug) + '"><small>' + esc(r.tag || 'Guide') + '</small><b>' + esc(r.title) + '</b></a>').join('') + '</div></section>\n' : '') +
     '</article>\n<aside class="bl-side">\n' + tocHtml +
     '<div class="bl-card"><h4>Talk to us</h4><a class="bl-wa" href="https://wa.me/256756922058?text=' + encodeURIComponent('Hello Essimu Uganda, I have a question') + '" target="_blank" rel="noopener">' + WA_ICON + 'WhatsApp 0756 922 058</a></div>\n' +
     '<div class="bl-card"><h4>Share this article</h4><div class="bl-share"><a href="https://wa.me/?text=' + shareText + '" target="_blank" rel="noopener">WhatsApp</a>' +
