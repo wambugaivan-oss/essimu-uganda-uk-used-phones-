@@ -570,16 +570,16 @@
   };
 
   function normalizedFallbackModel(row) {
-    let model = String(row.model || '').toLowerCase().replace(/\\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ');
+    let model = String(row.model || '').toLowerCase().replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ');
     const brand = String(row.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     if (brand) model = model.replace(new RegExp('^' + brand + ' '), '');
     model = model.replace(/^(google pixel|pixel|galaxy |apple watch )/, '');
-    model = model.replace(/\\b(32|64|128|256|512|1024)\\s?gb\\b/g, ' ')
-      .replace(/\\b(2|3|4|6|8|12|16)\\s?gb\\s?ram\\b/g, ' ')
-      .replace(/\\s+/g, ' ').trim();
+    model = model.replace(/\b(32|64|128|256|512|1024)\s?gb\b/g, ' ')
+      .replace(/\b(2|3|4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
+      .replace(/\s+/g, ' ').trim();
     if (String(row.category || '').toLowerCase() === 'smartwatch' && brand === 'apple') {
-      if (/^se 1st gen\\b/.test(model)) return '';
-      if (/^(series |ultra|se\\b)/.test(model)) model = 'watch ' + model;
+      if (/^se 1st gen\b/.test(model)) return '';
+      if (/^(series |ultra|se\b)/.test(model)) model = 'watch ' + model;
     }
     return model;
   }
