@@ -591,6 +591,12 @@ const OTHER_DEVICE_IMAGES = {
 
 // Exact-model photo fallbacks for audio products. Only use a photo when the
 // catalogue model resolves to that specific product; uploaded admin photos win.
+const ACCESSORY_PRODUCT_IMAGES = {
+  Oraimo: {
+    'powercube 10': 'https://cdn-img.oraimo.com/fit-in/600x600/KE/product/2024/11/20/OCW-1111U-M53.png'
+  }
+};
+
 const AUDIO_PRODUCT_IMAGES = {
   Apple: {
     'airpods 2nd gen': 'https://content.macstore.mx/img/sku/accapp701_FZ.jpg',
@@ -714,6 +720,14 @@ function otherDeviceFallbackImage(product) {
   return map ? mappedImage(map, product.model, product.brand) : null;
 }
 
+function accessoryFallbackImage(product) {
+  const condition = String(product && product.condition || '').trim().toLowerCase();
+  if (!product || normalizedCategory(product) !== 'accessory' ||
+      !['brand new', 'uk used'].includes(condition)) return null;
+  const map = brandMapFor(ACCESSORY_PRODUCT_IMAGES, product.brand);
+  return map ? mappedImage(map, product.model, product.brand) : null;
+}
+
 function audioFallbackImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || normalizedCategory(product) !== 'audio' ||
@@ -762,6 +776,8 @@ function productImage(product) {
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new', 'uk used'].includes(condition)) return null;
   const brand = String(product.brand || '').trim().toLowerCase();
+  const accessoryImage = accessoryFallbackImage(product);
+  if (accessoryImage) return accessoryImage;
   const audioImage = audioFallbackImage(product);
   if (audioImage) return audioImage;
   const laptopImage = laptopFallbackImage(product);
