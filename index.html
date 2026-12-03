@@ -240,8 +240,10 @@ html[data-theme="light"] .nav-logo img.logo-on-light{display:block;}
 .service-card:hover,.service-card:focus-visible{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 12px 34px var(--blue-glow);outline:none;}
 .service-card:hover::before,.service-card:focus-visible::before{opacity:1;}
 .service-card:hover::after,.service-card:focus-visible::after{transform:translate(2px,-2px);background:var(--blue);color:#fff;}
-.service-icon-wrap{width:58px;height:58px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:20px;transition:transform .25s;}
-.service-card:hover .service-icon-wrap{transform:scale(1.06) rotate(-3deg);}
+.service-icon-wrap{width:64px;height:64px;background:linear-gradient(145deg,rgba(59,130,246,.17),rgba(34,197,94,.09));border:1px solid rgba(96,165,250,.28);border-radius:19px;display:flex;align-items:center;justify-content:center;color:#60a5fa;margin-bottom:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 22px rgba(37,99,235,.10);transition:transform .28s,box-shadow .28s,border-color .28s;}
+.service-icon-wrap svg{width:39px;height:39px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;overflow:visible;}
+.service-icon-wrap svg .icon-accent{stroke:#34d399;}
+.service-card:hover .service-icon-wrap{transform:translateY(-3px) scale(1.06);border-color:rgba(52,211,153,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(37,99,235,.18);}
 .service-name{font-family:var(--font-display);font-size:1.08rem;font-weight:800;margin-bottom:9px;letter-spacing:-.2px;}
 .service-desc{font-size:.84rem;color:var(--text2);line-height:1.65;flex:1;}
 .service-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;padding:10px 15px;border-radius:999px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);font-size:.78rem;font-weight:800;color:var(--blue);transition:background .2s,color .2s,border-color .2s;}
@@ -621,22 +623,22 @@ button.search-result-item:hover,button.search-result-item:focus-visible,a.search
   </div>
   <div class="services-grid">
     <a href="/swap.html" class="service-card" aria-label="Explore Phone Swaps">
-      <div class="service-icon-wrap" aria-hidden="true">🔄</div><h3 class="service-name">Phone Swaps</h3>
+      <div class="service-icon-wrap" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><rect x="19" y="8" width="22" height="42" rx="5"></rect><path d="M27 44h6"></path><path class="icon-accent" d="M45 20h9l-4-4M54 20l-4 4M10 40H5l4 4M5 40l4-4"></path><path d="M45 20a16 16 0 0 1 4 11M19 40a16 16 0 0 1-4-11"></path></svg></div><h3 class="service-name">Phone Swaps</h3>
       <p class="service-desc">Have an old phone? Swap it for a newer model at Essimu Uganda. We accept UK used phones and top-up the difference. Get the phone you want without paying full price.</p>
       <span class="service-link">Explore phone swaps <span aria-hidden="true">→</span></span>
     </a>
     <a href="/top-up.html" class="service-card" aria-label="Explore Top-Ups">
-      <div class="service-icon-wrap" aria-hidden="true">💳</div><h3 class="service-name">Top-Ups</h3>
+      <div class="service-icon-wrap" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><rect x="8" y="15" width="40" height="31" rx="6"></rect><path d="M8 25h40M16 36h10"></path><circle class="icon-accent" cx="47" cy="42" r="11"></circle><path class="icon-accent" d="M47 36v12M42 42h10"></path></svg></div><h3 class="service-name">Top-Ups</h3>
       <p class="service-desc">Add cash to your old device and upgrade to a better smartphone. We offer flexible top-up options on all phones in our inventory. Fair valuations guaranteed.</p>
       <span class="service-link">See top-up options <span aria-hidden="true">→</span></span>
     </a>
     <a href="/repair.html" class="service-card" aria-label="Explore Phone Repairs">
-      <div class="service-icon-wrap" aria-hidden="true">🔧</div><h3 class="service-name">Phone Repairs</h3>
+      <div class="service-icon-wrap" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><rect x="18" y="7" width="25" height="48" rx="6"></rect><path d="M27 13h7M27 48h7"></path><path class="icon-accent" d="M47 13l5 5-8 8-5-5zM39 24l-7 7M44 29l-7 7"></path><path d="M12 20l-4 4 4 4M8 24h7"></path></svg></div><h3 class="service-name">Phone Repairs</h3>
       <p class="service-desc">Screen cracked? Battery dead? We offer expert phone repair services at our Kampala shop. All brands serviced. Same-day repairs for most issues.</p>
       <span class="service-link">View repair services <span aria-hidden="true">→</span></span>
     </a>
     <a href="#why" class="service-card" aria-label="Learn about our Quality Assurance">
-      <div class="service-icon-wrap" aria-hidden="true">🛡️</div><h3 class="service-name">Quality Assurance</h3>
+      <div class="service-icon-wrap" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M32 7l19 7v14c0 13-8 23-19 29C21 51 13 41 13 28V14z"></path><path class="icon-accent" d="M22 31l7 7 14-15"></path><path d="M24 15l8-3 8 3"></path></svg></div><h3 class="service-name">Quality Assurance</h3>
       <p class="service-desc">Every UK used phone we sell is fully tested — battery health, screen, cameras, charging, and software. No surprises. What you see is what you get.</p>
       <span class="service-link">How we check phones <span aria-hidden="true">→</span></span>
     </a>
