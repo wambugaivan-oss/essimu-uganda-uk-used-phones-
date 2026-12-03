@@ -1,0 +1,4 @@
+-- APPLIED 2026-12-03 to project ptlciktuhfmmbrgmowid (record only).
+-- Swap / Top-Up requests: public INSERT only; only the owner can read, update or delete.
+-- Private storage bucket "trade-in-photos" (5MB, jpeg/png/webp); anyone can upload into <uuid>/<file>, only the owner can read.
+-- Table: public.trade_requests (service_type 'Phone Swap' | 'Phone Top-Up', status New/Contacted/Valued/Completed/Declined).

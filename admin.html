@@ -43,6 +43,15 @@ main{padding:20px 5% 60px;max-width:1100px;margin:0 auto;}
 .tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--border);}
 .tab-btn{background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;padding:10px 4px;margin-right:20px;color:var(--text3);font-weight:600;}
 .tab-btn.active{color:var(--text);border-bottom-color:var(--blue);}
+.req-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;}
+.req-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;}
+.req-ref{background:var(--surface2);border-radius:6px;padding:2px 8px;font-size:.75rem;letter-spacing:.06em;}
+.req-date{color:var(--text3);font-size:.75rem;margin-left:auto;}
+.req-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:.85rem;}
+.req-grid small{display:block;color:var(--text3);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
+.req-grid a{color:var(--green);}
+.req-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.req-photos img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--border);}
 .tab-panel{display:none;}
 .tab-panel.active{display:block;}
 
@@ -112,6 +121,7 @@ tbody tr:hover{background:var(--surface2);}
     <div class="tabs">
       <button class="tab-btn active" data-tab="products">Products</button>
       <button class="tab-btn" data-tab="blog">Blog</button>
+      <button class="tab-btn" data-tab="requests">Swaps &amp; Top-Ups <span id="reqNewCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
     </div>
 
     <!-- ============ PRODUCTS TAB ============ -->
@@ -147,6 +157,16 @@ tbody tr:hover{background:var(--surface2);}
       <div id="blogTableWrap">
         <div class="loading">Loading posts…</div>
       </div>
+    </div>
+
+    <!-- ============ SWAP & TOP-UP REQUESTS TAB ============ -->
+    <div class="tab-panel" id="tab-requests">
+      <div class="toolbar">
+        <select id="reqTypeFilter"><option value="">Swaps &amp; Top-Ups</option><option value="Phone Swap">Phone Swaps</option><option value="Phone Top-Up">Phone Top-Ups</option></select>
+        <select id="reqStatusFilter"><option value="">All Status</option><option>New</option><option>Contacted</option><option>Valued</option><option>Completed</option><option>Declined</option></select>
+        <button class="btn-outline" id="reqRefreshBtn">Refresh</button>
+      </div>
+      <div id="reqWrap"><div class="loading">Loading requests…</div></div>
     </div>
   </main>
 </div>
@@ -314,6 +334,7 @@ function showAdmin() {
   adminScreen.style.display = 'block';
   loadProducts();
   loadPosts();
+  loadRequests();
 }
 
 document.getElementById('loginBtn').addEventListener('click', async () => {
@@ -333,6 +354,67 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   await supabase.auth.signOut();
   showLogin();
 });
+
+
+// ============================================================
+// SWAP & TOP-UP REQUESTS
+// ============================================================
+let ALL_REQUESTS = [];
+const reqEsc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reqWrap = document.getElementById('reqWrap');
+
+async function loadRequests() {
+  const { data, error } = await supabase.from('trade_requests').select('*').order('created_at', { ascending: false }).limit(300);
+  if (error) { reqWrap.innerHTML = '<div class="loading">Could not load requests: ' + reqEsc(error.message) + '</div>'; return; }
+  ALL_REQUESTS = data || [];
+  const n = ALL_REQUESTS.filter((r) => r.status === 'New').length;
+  const badge = document.getElementById('reqNewCount');
+  badge.textContent = n; badge.style.display = n ? 'inline-block' : 'none';
+  renderRequests();
+}
+
+function renderRequests() {
+  const t = document.getElementById('reqTypeFilter').value, st = document.getElementById('reqStatusFilter').value;
+  const rows = ALL_REQUESTS.filter((r) => (!t || r.service_type === t) && (!st || r.status === st));
+  if (!rows.length) { reqWrap.innerHTML = '<div class="loading">No requests yet.</div>'; return; }
+  reqWrap.innerHTML = rows.map((r) => {
+    const wa = String(r.whatsapp).replace(/[^\d]/g, '');
+    const msg = encodeURIComponent('Hello ' + r.customer_name + ', this is Essimu Uganda about your ' + r.service_type + ' request ' + r.reference + '.');
+    return '<div class="req-card" data-id="' + reqEsc(r.id) + '">' +
+      '<div class="req-top"><strong>' + reqEsc(r.service_type) + '</strong> <span class="req-ref">' + reqEsc(r.reference) + '</span>' +
+      '<span class="req-date">' + new Date(r.created_at).toLocaleString('en-GB') + '</span>' +
+      '<select class="req-status" data-id="' + reqEsc(r.id) + '">' + ['New', 'Contacted', 'Valued', 'Completed', 'Declined'].map((x) => '<option' + (x === r.status ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></div>' +
+      '<div class="req-grid">' +
+      '<div><small>Customer</small>' + reqEsc(r.customer_name) + '<br><a href="https://wa.me/' + wa + '?text=' + msg + '" target="_blank" rel="noopener">' + reqEsc(r.whatsapp) + ' · WhatsApp</a></div>' +
+      '<div><small>Their phone</small>' + reqEsc(r.current_brand + ' ' + r.current_model) + ' ' + reqEsc(r.current_storage || '') + '<br>Condition: ' + reqEsc(r.current_condition) + (r.condition_notes ? '<br><em>' + reqEsc(r.condition_notes) + '</em>' : '') + '</div>' +
+      '<div><small>Wants</small>' + reqEsc(r.desired_brand + ' ' + r.desired_model) + ' ' + reqEsc(r.desired_storage || '') + '<br>' + reqEsc(r.desired_type) + '</div>' +
+      '<div><small>' + (r.service_type === 'Phone Swap' ? 'Willing to add' : 'Top-up budget') + '</small><strong>UGX ' + Number(r.budget_ugx).toLocaleString('en-US') + '</strong>' + (r.notes ? '<br><em>' + reqEsc(r.notes) + '</em>' : '') + '</div></div>' +
+      '<div class="req-photos" data-paths="' + reqEsc((r.photo_paths || []).join('|')) + '"><button class="btn-outline req-load">Show ' + (r.photo_paths || []).length + ' photo(s)</button></div></div>';
+  }).join('');
+}
+
+reqWrap.addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('.req-load');
+  if (!btn) return;
+  const box = btn.parentElement;
+  const paths = (box.dataset.paths || '').split('|').filter(Boolean);
+  btn.textContent = 'Loading…';
+  const { data, error } = await supabase.storage.from('trade-in-photos').createSignedUrls(paths, 3600);
+  if (error || !data) { btn.textContent = 'Could not load photos'; return; }
+  box.innerHTML = data.filter((d) => d.signedUrl).map((d) => '<a href="' + reqEsc(d.signedUrl) + '" target="_blank" rel="noopener"><img src="' + reqEsc(d.signedUrl) + '" alt="Customer phone photo" loading="lazy"></a>').join('');
+});
+reqWrap.addEventListener('change', async (ev) => {
+  const sel = ev.target.closest('.req-status');
+  if (!sel) return;
+  const { error } = await supabase.from('trade_requests').update({ status: sel.value }).eq('id', sel.dataset.id);
+  if (error) { alert('Could not update status: ' + error.message); return; }
+  const r = ALL_REQUESTS.find((x) => x.id === sel.dataset.id); if (r) r.status = sel.value;
+  const n = ALL_REQUESTS.filter((x) => x.status === 'New').length;
+  const badge = document.getElementById('reqNewCount'); badge.textContent = n; badge.style.display = n ? 'inline-block' : 'none';
+});
+document.getElementById('reqTypeFilter').addEventListener('change', renderRequests);
+document.getElementById('reqStatusFilter').addEventListener('change', renderRequests);
+document.getElementById('reqRefreshBtn').addEventListener('click', loadRequests);
 
 // ---------- TABS ----------
 document.querySelectorAll('.tab-btn').forEach(btn => {
