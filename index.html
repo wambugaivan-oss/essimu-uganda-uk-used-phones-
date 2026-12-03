@@ -255,7 +255,9 @@ html[data-theme="light"] .nav-logo img.logo-on-light{display:block;}
 .why-card:hover{transform:translateY(-2px);}
 .why-card::after{content:attr(data-num);position:absolute;bottom:-10px;right:10px;font-family:var(--font-display);font-size:5rem;font-weight:800;color:rgba(255,255,255,.03);line-height:1;}
 [data-theme="light"] .why-card::after{color:rgba(0,0,0,.04);}
-.why-icon{font-size:1.8rem;margin-bottom:14px;}
+.why-icon{width:58px;height:58px;margin-bottom:16px;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#60a5fa;background:linear-gradient(145deg,rgba(59,130,246,.17),rgba(34,197,94,.09));border:1px solid rgba(96,165,250,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 22px rgba(37,99,235,.09);}
+.why-icon svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible;}
+.why-icon svg .why-accent{stroke:#34d399;}
 .why-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;margin-bottom:6px;}
 .why-desc{font-size:.8rem;color:var(--text2);line-height:1.6;}
 .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
@@ -650,12 +652,12 @@ button.search-result-item:hover,button.search-result-item:focus-visible,a.search
     <div><div class="section-eyebrow">Why Essimu Uganda</div><h2 class="section-title">Why Choose Us</h2></div>
   </div>
   <div class="why-grid">
-    <div class="why-card" data-num="01"><div class="why-icon">💰</div><h3 class="why-title">Affordable Prices</h3><p class="why-desc">Get genuine UK used phones at the most competitive prices in Uganda. We beat the market — always.</p></div>
-    <div class="why-card" data-num="02"><div class="why-icon">🇬🇧</div><h3 class="why-title">Trusted UK Used Stock</h3><p class="why-desc">Our phones come directly from the UK — fully graded, tested, and ready to use. Not refurbished copies.</p></div>
-    <div class="why-card" data-num="03"><div class="why-icon">✅</div><h3 class="why-title">Quality Assurance</h3><p class="why-desc">Every phone goes through a full 20-point check before sale. Battery health, screen, speakers, cameras — all verified.</p></div>
-    <div class="why-card" data-num="04"><div class="why-icon">⚡</div><h3 class="why-title">Fast WhatsApp Response</h3><p class="why-desc">Ask about any phone and get a reply within minutes. Our team is always available on WhatsApp — 7 days a week.</p></div>
-    <div class="why-card" data-num="05"><div class="why-icon">🔄</div><h3 class="why-title">Phone Swaps Welcome</h3><p class="why-desc">Bring your old phone — we'll value it fairly and let you upgrade to something better with a top-up.</p></div>
-    <div class="why-card" data-num="06"><div class="why-icon">📍</div><h3 class="why-title">Physical Shop — Kampala</h3><p class="why-desc">Visit us at William Street, Kampala. Walk in, inspect your phone in person, and leave with it same day.</p></div>
+    <div class="why-card" data-num="01"><div class="why-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 18h31a6 6 0 0 1 6 6v25H18a6 6 0 0 1-6-6z"/><path d="M12 25h37M21 38h10"/><circle class="why-accent" cx="43" cy="40" r="12"/><path class="why-accent" d="M43 33v14M39 36h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6"/></svg></div><h3 class="why-title">Affordable Prices</h3><p class="why-desc">Get genuine UK used phones at the most competitive prices in Uganda. We beat the market — always.</p></div>
+    <div class="why-card" data-num="02"><div class="why-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="29" cy="31" r="21"/><path d="M8 31h42M29 10c7 6 10 13 10 21s-3 15-10 21M29 10c-7 6-10 13-10 21s3 15 10 21"/><path class="why-accent" d="M42 45l7 7 9-12M46 52h12"/></svg></div><h3 class="why-title">Trusted UK Used Stock</h3><p class="why-desc">Our phones come directly from the UK — fully graded, tested, and ready to use. Not refurbished copies.</p></div>
+    <div class="why-card" data-num="03"><div class="why-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 7l20 8v14c0 13-8 23-20 29C20 52 12 42 12 29V15z"/><path class="why-accent" d="M21 32l7 7 15-16"/><path d="M24 16l8-3 8 3"/></svg></div><h3 class="why-title">Quality Assurance</h3><p class="why-desc">Every phone goes through a full 20-point check before sale. Battery health, screen, speakers, cameras — all verified.</p></div>
+    <div class="why-card" data-num="04"><div class="why-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 14h34a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H28L16 56v-8h-6a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/><path class="why-accent" d="M31 20l-8 13h9l-4 11 14-17h-9l4-7"/></svg></div><h3 class="why-title">Fast WhatsApp Response</h3><p class="why-desc">Ask about any phone and get a reply within minutes. Our team is always available on WhatsApp — 7 days a week.</p></div>
+    <div class="why-card" data-num="05"><div class="why-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="19" y="8" width="22" height="42" rx="5"/><path d="M27 44h6"/><path class="why-accent" d="M44 19h11l-5-5M55 19l-5 5M20 43H9l5 5M9 43l5-5"/><path d="M44 19a16 16 0 0 1 4 11M20 43a16 16 0 0 1-4-11"/></svg></div><h3 class="why-title">Phone Swaps Welcome</h3><p class="why-desc">Bring your old phone — we'll value it fairly and let you upgrade to something better with a top-up.</p></div>
+    <div class="why-card" data-num="06"><div class="why-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 56s19-18 19-33a19 19 0 1 0-38 0c0 15 19 33 19 33z"/><circle class="why-accent" cx="32" cy="23" r="7"/><path d="M21 51h22"/></svg></div><h3 class="why-title">Physical Shop — Kampala</h3><p class="why-desc">Visit us at William Street, Kampala. Walk in, inspect your phone in person, and leave with it same day.</p></div>
   </div>
 </section>
 
