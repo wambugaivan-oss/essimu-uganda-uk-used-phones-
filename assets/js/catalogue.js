@@ -448,6 +448,55 @@
       '&w=640&h=640&fit=contain&output=webp&q=82';
   }
 
+  // Model-specific laptop fallbacks shared by catalogue cards, product pages
+  // and the product sitemap. Admin-uploaded image_url always takes priority.
+  // Keep this list conservative: unmatched models retain the honest placeholder.
+  const LAPTOP_IMAGE_FALLBACKS = {
+    acer: {
+      'aspire 5': 'https://fujiokadistribuidor.vteximg.com.br/arquivos/ids/418178',
+      'nitro 5': 'https://nvs.tn-cdn.net/2023/09/acer-nitro-5-tiger-2022-an515-58-50d2.jpg',
+      'swift go': 'https://hnau.imgix.net/media/catalog/product/a/c/acer-swift-go-14-sfg14-71-sfg14-71t-with-fingerprint-with-backlit-wallpaper-win11-pure-silver-02.jpg',
+      'predator helios neo 16': 'https://laptopmarket.az/image/cache/catalog/NOUTBUKLAR/ACER/NH.QRFER.001/Acer%20Predator%20Helios%20Neo%2016%20PHN16-72-94N9%20NH.QRFER.001-baki-550x550.jpg'
+    },
+    apple: {
+      'macbook air m1': 'https://basselectronics.ca/cdn/shop/products/MGN63LL_1200x.jpg?v=1637980344',
+      'macbook air m2': 'https://www.apple.com/newsroom/images/product/mac/standard/Apple-WWDC22-MacBook-Air-hero-220606_big.jpg.large_2x.jpg',
+      'macbook air m4': 'https://sidewalk-pro.s3-us-west-2.amazonaws.com/images/0448267b-711d-40e9-b002-09717666838f',
+      'macbook pro 16 inch m4 max': 'https://media-cdn.bnn.in.th/443912/MacBook_Pro_16-inch_M4_Pro_or_Max_chip_Space_Black_1.jpg',
+      'macbook pro m1 pro': 'https://buytec.it/cdn/shop/products/apple-apple-macbook-pro-16-m1-max-10-cpu-32-gpu-64gb-1tb-2021-b-7155403-b2-39534899986672_2048x2048.jpg?v=1676307721'
+    },
+    asus: {
+      'zenbook 14 oled': 'https://press.asus.com/assets/w_1024%2Ch_1024/81924e9b-0644-4e0f-85eb-c5e748f84180/ASUS%20Zenbook%2014%20OLED_UX3405MA_Product%20photo_3S_Foggy%20Silver_03.PNG'
+    },
+    dell: {
+      'latitude 5400': 'https://pro-jex.de/media/image/product/14521/lg/dell-latitude-5400.png',
+      'latitude 5420': 'https://cdn.idealo.com/folder/Product/201733/3/201733394/s2_produktbild_max/dell-latitude-5420-767n6.jpg'
+    },
+    hp: {
+      'elitebook 840 g7': 'https://img.pccomponentes.com/articles/1086/10861483/1979-hp-elitebook-840-g7-intel-core-i7-i7-10610u-16gb-512gb-ssd-14-9e897208-814b-46f9-8ff1-2e377756c956.jpg',
+      'elitebook 840 g9': 'https://www.mediaexpert.pl/media/cache/resolve/gallery/images/38/3836986/Laptop-HP-EliteBook-840-G9-1.jpg',
+      'elitebook 840 g10': 'https://coremarketcomputers.ae/cdn/shop/files/819F9EA.png?v=1760610377'
+    },
+    lenovo: {
+      'thinkpad t480': 'https://images-cdn.ubuy.co.in/63513a37f69e5e1e8f6a69b4-used-lenovo-thinkpad-t480-14-hd.jpg'
+    }
+  };
+
+  function laptopFallbackPhoto(row) {
+    if (!row || String(row.category || '').toLowerCase() !== 'laptop' ||
+        !['brand new', 'uk used'].includes(String(row.condition || '').trim().toLowerCase())) return null;
+    const brand = String(row.brand || '').trim().toLowerCase();
+    const map = LAPTOP_IMAGE_FALLBACKS[brand];
+    if (!map) return null;
+    let model = String(row.model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const prefix = brand.replace(/[^a-z0-9]+/g, ' ').trim();
+    if (prefix) model = model.replace(new RegExp('^' + prefix + ' '), '');
+    model = model.replace(/\\b\\d+\\s?gb\\b/g, ' ').replace(/\\s+/g, ' ').trim();
+    const key = Object.keys(map).sort((a, b) => b.length - a.length)
+      .find(candidate => model === candidate || model.startsWith(candidate + ' '));
+    return key ? map[key] : null;
+  }
+
   // ---------- database rows → products ----------
 
   // Returns null for rows that must not be shown (no confirmed price).
@@ -466,7 +515,7 @@
     const brand = BRANDS[row.brand];
     const price = Number(row.price);
     const priceMax = Number(row.price_max) > price ? Number(row.price_max) : null;
-    const sourceImage = row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null);
+    const sourceImage = row.image_url || (category === 'Phone' || category === 'Audio' ? legacyPhoto(title) : null) || laptopFallbackPhoto(row);
     // A discount is only shown when the shop recorded a real earlier price.
     const oldPrice = Number(row.original_price) > price ? Number(row.original_price) : null;
     return {
