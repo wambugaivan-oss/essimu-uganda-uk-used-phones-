@@ -740,7 +740,9 @@ function samsungFallbackImage(product) {
 function optimizedProductImageUrl(source) {
   // Keep local assets and already-optimized URLs untouched. Remote catalogue
   // images are resized and converted to WebP to reduce mobile image weight.
-  if (!source || !/^https?:\\/\\//i.test(String(source)) || /images\\.weserv\\.nl/i.test(String(source))) return source;
+  const remote = String(source || '');
+  if (!remote.startsWith('http://') && !remote.startsWith('https://')) return source;
+  if (remote.includes('images.weserv.nl')) return source;
   return 'https://images.weserv.nl/?url=' + encodeURIComponent(source) +
     '&w=640&h=640&fit=contain&output=webp&q=80';
 }
