@@ -12,7 +12,7 @@
 // vercel.json rewrites /product/:slug to this function.
 // Page rules live in assets/js/catalogue.js (shared with the site).
 // ============================================================
-globalThis.EssimuProductImageFallbacks = require('./_product-image-fallbacks.js');
+globalThis.EssimuProductImageFallbacks = require('../lib/product-image-fallbacks.js');
 const Catalogue = (require('../assets/js/catalogue.js'), globalThis.EssimuCatalogue);
 const shell = require('./_shell.js');
 
