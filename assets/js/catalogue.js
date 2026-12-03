@@ -100,8 +100,8 @@
     'apple iphone 17 air': 'apple-iphone-air',
     'apple iphone 17 pro': 'apple-iphone-17-pro',
     'apple iphone 17 pro max': 'apple-iphone-17-pro-max',
-    'apple iphone 18 pro': 'https://fonesmart.com.vn/images/products/2026/09/10/original/iphone-18-pro-do-chery_1789017063.png',
-    'apple iphone 18 pro max': 'https://www.gsmarena.com.bd/images/products/Apple-iPhone-18Pro-Max.jpg',
+    'apple iphone 18 pro': 'https://ak-asset.jarir.com/akeneo-prod/asset/6/a/4/e/6a4e0323aad6a3e3091eca43c25c3e3e286880ca_689700.jpg',
+    'apple iphone 18 pro max': 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro-max.png',
     'google pixel 3': 'google-pixel-3',
     'google pixel 3 xl': 'google-pixel-3-xl',
     'google pixel 3a': 'google-pixel-3a',
@@ -207,8 +207,8 @@
     'infinix note 30 pro': 'infinix-note-30-pro',
     'infinix note 30 5g': 'infinix-note-30-5g',
     'infinix note 40': 'infinix-note-40',
-    'apple iphone 18 pro': 'https://fonesmart.com.vn/images/products/2026/09/10/original/iphone-18-pro-do-chery_1789017063.png',
-    'apple iphone 18 pro max': 'https://www.gsmarena.com.bd/images/products/Apple-iPhone-18Pro-Max.jpg',
+    'apple iphone 18 pro': 'https://ak-asset.jarir.com/akeneo-prod/asset/6/a/4/e/6a4e0323aad6a3e3091eca43c25c3e3e286880ca_689700.jpg',
+    'apple iphone 18 pro max': 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-18-pro-max.png',
     'infinix hot 10': 'infinix-hot-10',
     'infinix hot 12': 'infinix-hot-12',
     'infinix hot 20': 'infinix-hot-20',
@@ -417,7 +417,8 @@
   function legacyPhoto(title) {
     const slug = LEGACY_PHOTOS[normalise(title)];
     if (!slug) return null;
-    const source = /^https?:\/\//i.test(slug) ? slug : LEGACY_PHOTO_BASE + slug + '.jpg';
+    if (/^https?:\/\//i.test(slug)) return slug;
+    const source = LEGACY_PHOTO_BASE + slug + '.jpg';
     // Use the same responsive WebP optimization as the brand catalogue pages.
     return 'https://images.weserv.nl/?url=' + encodeURIComponent(source) +
       '&w=640&h=640&fit=contain&output=webp&q=82';
