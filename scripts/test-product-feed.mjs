@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { buildFeedXml } from '../api/product-feed.xml.js';
+import productImageFallback from '../lib/product-image-fallbacks.js';
 
 const rows = [
   {
@@ -41,4 +42,20 @@ assert.match(xml, /<title>Oppo Reno17 Pro<\/title>/, 'brand should not be duplic
 assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive invented imagery');
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
-console.log('Merchant product feed regression tests passed.');
+const fallbackCases = [
+  { brand: 'Apple', model: 'Apple AirPods Pro 2nd Gen (USB-C)', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Anker', model: 'Anker Soundcore Boom 2', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 10 (42/46mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Watch 8 Classic', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Crystal UHD DU8000 55 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Hisense', model: 'Hisense U7 ULED 65 inch', category: 'TV', condition: 'Brand New' }
+];
+for (const row of fallbackCases) {
+  assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
+}
+assert.equal(productImageFallback({
+  brand: 'Hisense', model: 'Hisense Smart TV 55 inch',
+  category: 'TV', condition: 'Brand New'
+}), null, 'generic TV models must not receive a guessed image');
+
+console.log('Merchant feed and shared product-image regression tests passed.');
