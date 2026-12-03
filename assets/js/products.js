@@ -552,6 +552,7 @@ const OTHER_DEVICE_IMAGES = {
     'ipad 10':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-10-2022.jpg',
     'ipad mini':'https://fdn2.gsmarena.com/vv/bigpic/apple-ipad-mini-2021.jpg',
     'watch ultra 2':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-ultra-2.jpg',
+    'watch ultra':'https://fdn2.gsmarena.com/vv/pics/apple/apple-watch-ultra-1.jpg',
     'watch series 10':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-10.jpg',
     'watch series 9':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-series-9.jpg',
     'watch se':'https://fdn2.gsmarena.com/vv/bigpic/apple-watch-se-2022.jpg'
@@ -568,6 +569,12 @@ const OTHER_DEVICE_IMAGES = {
     'watch ultra':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch-ultra.jpg',
     'watch7':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg',
     'watch 7':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch7.jpg',
+    'watch 4':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch4.jpg',
+    'watch 4 classic':'https://fdn2.gsmarena.com/vv/pics/samsung/galaxy-watch4-classic-1.jpg',
+    'watch 5':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch5.jpg',
+    'watch 5 pro':'https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-watch5pro-1.jpg',
+    'watch active 2':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch-active2-stainless-steel.jpg',
+    'watch 8 classic':'https://api.samsungmobilepress.com/file/5495BF8144384EE8F4F31254738F9871BE8B11EB552D4F792499937805A123A53F051E9A7FAC6A8499AC9150BD986600DE33B0D2CFACD9366B09B2236275808A365F198DAB89B4ED9C19B4469290D41ED67D25E9E2C78856B69FF004CD241287E29EA0C5F10FCFF6034D6FDBC5CCE88E2732F47F',
     'watch6 classic':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6-classic.jpg',
     'watch6':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6.jpg',
     'watch 6':'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-watch6.jpg'
