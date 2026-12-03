@@ -494,6 +494,31 @@ const AUDIO_PRODUCT_IMAGES = {
   }
 };
 
+// Verified model-specific laptop photos. Unmatched laptop models deliberately
+// keep the existing placeholder rather than inheriting a generic brand image.
+const LAPTOP_PRODUCT_IMAGES = {
+  Acer: {
+    'aspire 5': 'https://fujiokadistribuidor.vteximg.com.br/arquivos/ids/418178',
+    'nitro 5': 'https://nvs.tn-cdn.net/2023/09/acer-nitro-5-tiger-2022-an515-58-50d2.jpg',
+    'swift go': 'https://hnau.imgix.net/media/catalog/product/a/c/acer-swift-go-14-sfg14-71-sfg14-71t-with-fingerprint-with-backlit-wallpaper-win11-pure-silver-02.jpg'
+  },
+  Apple: {
+    'macbook air m1': 'https://basselectronics.ca/cdn/shop/products/MGN63LL_1200x.jpg?v=1637980344',
+    'macbook air m4': 'https://sidewalk-pro.s3-us-west-2.amazonaws.com/images/0448267b-711d-40e9-b002-09717666838f'
+  },
+  HP: {
+    'elitebook 840 g9': 'https://www.mediaexpert.pl/media/cache/resolve/gallery/images/38/3836986/Laptop-HP-EliteBook-840-G9-1.jpg'
+  }
+};
+
+function laptopFallbackImage(product) {
+  const condition = String(product && product.condition || '').trim().toLowerCase();
+  if (!product || normalizedCategory(product) !== 'laptop' ||
+      !['brand new', 'uk used'].includes(condition)) return null;
+  const map = brandMapFor(LAPTOP_PRODUCT_IMAGES, product.brand);
+  return map ? mappedImage(map, product.model, product.brand) : null;
+}
+
 function normalizedOtherModel(model, brand) {
   let value = String(model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
   const brandPrefix = String(brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -585,6 +610,8 @@ function productImage(product) {
   const brand = String(product.brand || '').trim().toLowerCase();
   const audioImage = audioFallbackImage(product);
   if (audioImage) return audioImage;
+  const laptopImage = laptopFallbackImage(product);
+  if (laptopImage) return laptopImage;
   if (brand === 'samsung') {
     const samsungPhone = samsungFallbackImage(product);
     if (samsungPhone) return samsungPhone;
