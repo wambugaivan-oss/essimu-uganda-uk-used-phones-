@@ -134,10 +134,13 @@ const SAMSUNG_PRODUCT_IMAGES = {
   's20 ultra': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s20-ultra.jpg',
   's20 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s20-plus.jpg',
   's20 fe': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s20-fe.jpg',
+  's20 fe 4g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s20-fe.jpg',
+  's20 fe 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s20-fe.jpg',
   's20': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s20.jpg',
   's10 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s10-plus.jpg',
   's10e': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s10e.jpg',
   's10': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s10.jpg',
+  's10 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s10-5g.jpg',
   's9 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s9-plus.jpg',
   's9': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s9.jpg',
   's8 plus': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s8-plus.jpg',
@@ -150,33 +153,53 @@ const SAMSUNG_PRODUCT_IMAGES = {
   // Galaxy A family
   'a57': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a57-5g.jpg',
   'a56': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a56-5g.jpg',
+  'a56 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a56-5g.jpg',
   'a55': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55-5g.jpg',
+  'a55 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55-5g.jpg',
   'a54': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a54-5g.jpg',
+  'a54 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a54-5g.jpg',
   'a53': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a53-5g.jpg',
+  'a53 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a53-5g.jpg',
   'a52s': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a52s-5g.jpg',
-  'a52': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a52-5g.jpg',
+  'a52s 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a52s-5g.jpg',
+  'a52': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a52.jpg',
+  'a52 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a52-5g.jpg',
   'a51': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a51.jpg',
+  'a51 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a51-5g.jpg',
   'a50': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a50.jpg',
   'a36': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a36-5g.jpg',
+  'a36 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a36-5g.jpg',
   'a35': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a35-5g.jpg',
+  'a35 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a35-5g.jpg',
   'a34': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a34-5g.jpg',
+  'a34 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a34-5g.jpg',
   'a33': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a33-5g.jpg',
-  'a32': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a32-5g.jpg',
+  'a33 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a33-5g.jpg',
+  'a32': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a32.jpg',
+  'a32 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a32-5g.jpg',
   'a31': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a31.jpg',
   'a30s': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a30s.jpg',
   'a30': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a30.jpg',
   'a26': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a26-5g.jpg',
+  'a26 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a26-5g.jpg',
   'a25': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a25-5g.jpg',
+  'a25 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a25-5g.jpg',
   'a24': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a24.jpg',
-  'a23': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a23-5g.jpg',
-  'a22': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a22-5g.jpg',
+  'a23': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a23.jpg',
+  'a23 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a23-5g.jpg',
+  'a22': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a22.jpg',
+  'a22 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a22-5g.jpg',
   'a21s': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a21s.jpg',
   'a20s': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a20s.jpg',
   'a20': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a20.jpg',
-  'a16': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a16-5g.jpg',
-  'a15': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a15-5g.jpg',
-  'a14': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a14-5g.jpg',
-  'a13': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a13-5g.jpg',
+  'a16': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a16-4g.jpg',
+  'a16 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a16-5g.jpg',
+  'a15': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a15.jpg',
+  'a15 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a15-5g.jpg',
+  'a14': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a14.jpg',
+  'a14 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a14-5g.jpg',
+  'a13': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a13.jpg',
+  'a13 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a13-5g.jpg',
   'a12': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a12.jpg',
   'a11': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a11.jpg',
   'a10s': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a10s.jpg',
@@ -197,6 +220,7 @@ const SAMSUNG_PRODUCT_IMAGES = {
   'a90': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a90-5g.jpg',
   'a80': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a80.jpg',
   'a73': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a73-5g.jpg',
+  'a73 5g': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a73-5g.jpg',
   'a72': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a72.jpg',
   'a71': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a71.jpg',
   'a70': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a70.jpg',
@@ -276,7 +300,8 @@ const SAMSUNG_PRODUCT_IMAGES = {
   'note 10': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note10.jpg',
   'note 9': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note9.jpg',
   'note 8': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-note8.jpg',
-  'fold': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-fold.jpg'
+  'fold': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-fold.jpg',
+  'fold 1st gen': 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-fold.jpg'
 };
 
  
@@ -449,6 +474,7 @@ const OTHER_PHONE_IMAGES = {
     'note 50 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-50-pro.jpg',
     'note 50':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-50.jpg',
     'note 40 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-40-pro.jpg',
+    'note 40 pro plus':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-40-pro-plus-5g.jpg',
     'note 40':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-40.jpg',
     'note 30 pro':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-30-pro.jpg',
     'note 30':'https://fdn2.gsmarena.com/vv/bigpic/infinix-note-30.jpg',
@@ -607,7 +633,7 @@ function laptopFallbackImage(product) {
 }
 
 function normalizedOtherModel(model, brand) {
-  let value = String(model || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  let value = String(model || '').toLowerCase().replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ');
   const brandPrefix = String(brand || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   if (brandPrefix) value = value.replace(new RegExp('^' + brandPrefix + ' '), '');
   value = value.replace(/^(google pixel|pixel|galaxy |apple watch )/, '');
@@ -634,12 +660,17 @@ function mappedImage(map, model, brand) {
   const match = keys.find(key => normalized === key || normalized.startsWith(key + ' '));
   return match ? optimizedProductImageUrl(map[match]) : null;
 }
+function mappedPhoneImageExact(map, model, brand) {
+  const normalized = normalizedOtherModel(model, brand);
+  const source = map && map[normalized];
+  return source ? optimizedProductImageUrl(source) : null;
+}
 function otherBrandFallbackImage(product) {
   const brand = String(product && product.brand || '').trim();
   const condition = String(product && product.condition || '').trim().toLowerCase();
   if (!product || !['brand new','uk used'].includes(condition)) return null;
   const map = brandMapFor(OTHER_PHONE_IMAGES, brand);
-  return map ? mappedImage(map, product.model, brand) : null;
+  return map ? mappedPhoneImageExact(map, product.model, brand) : null;
 }
 function otherDeviceFallbackImage(product) {
   const category = normalizedCategory(product);
@@ -660,9 +691,9 @@ function audioFallbackImage(product) {
 function samsungModelKey(model) {
   return String(model || '')
     .toLowerCase()
+    .replace(/\+/g, ' plus ')
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/^(samsung )?(galaxy )?/, '')
-    .replace(/\b(5g|4g|lte)\b/g, ' ')
     .replace(/\b(64|128|256|512|1024)\s?gb\b/g, ' ')
     .replace(/\b(4|6|8|12|16)\s?gb\s?ram\b/g, ' ')
     .replace(/\b(4|6|8|12|16)\s?gb\b/g, ' ')
@@ -676,10 +707,8 @@ function samsungFallbackImage(product) {
       !['brand new', 'uk used'].includes(condition)) return null;
   if (product.category && !['phone','smartphone','mobile'].includes(normalizedCategory(product))) return null;
   const model = samsungModelKey(product.model);
-  const match = Object.keys(SAMSUNG_PRODUCT_IMAGES)
-    .sort((a, b) => b.length - a.length)
-    .find(name => model === name || model.startsWith(name + ' '));
-  return match ? optimizedProductImageUrl(SAMSUNG_PRODUCT_IMAGES[match]) : null;
+  const source = SAMSUNG_PRODUCT_IMAGES[model];
+  return source ? optimizedProductImageUrl(source) : null;
 }
 
 function optimizedProductImageUrl(source) {
@@ -722,11 +751,8 @@ function productImage(product) {
 
   // Match the longest model name first so Pro Max/Pro, Plus and mini
   // variants can never inherit the image for a shorter base model.
-  const match = Object.keys(SEO_PRODUCT_IMAGES)
-    .sort((a, b) => b.length - a.length)
-    .find(name => model === name || model.startsWith(name + ' '));
-
-  return match ? optimizedProductImageUrl(SEO_PRODUCT_IMAGES[match]) : null;
+  const source = SEO_PRODUCT_IMAGES[model];
+  return source ? optimizedProductImageUrl(source) : null;
 }
 
 function productImageAlt(product) {
@@ -736,7 +762,7 @@ function productImageAlt(product) {
     ? model
     : [brand, model].filter(Boolean).join(' ');
   const category = String(product.category || 'product').trim().toLowerCase();
-  return `${productName || 'Product'} ${category} product photo at Essimu Uganda, Kampala`;
+  return `${productName || 'Product'} ${category} product photo at Essimu Uganda, Kampala, Uganda`;
 }
 
 function specsLine(product) {
