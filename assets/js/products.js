@@ -845,7 +845,8 @@ const LAPTOP_PRODUCT_IMAGES = {
     // Latitude 7430 intentionally omitted until a verified laptop photo is sourced
     'precision 5560': 'https://data.gigacomputer.cz/Dell/Precision%205560/55601.jpg',
     'precision 5570': 'https://metrocs.co.uk/cdn/shop/files/99549580_1397707190_1024x1024%402x.jpg?v=1719488311',
-    'vostro 3530': 'https://teknoraks.com.tr/cdn/shop/files/dell-vostro-3530-n1601pvnb3530u-i7-1355u-15-6-fullhd-freedos-tasinabilir-bilgisayar-318962.jpg?v=1724307540&width=1445'
+    'vostro 3530': 'https://teknoraks.com.tr/cdn/shop/files/dell-vostro-3530-n1601pvnb3530u-i7-1355u-15-6-fullhd-freedos-tasinabilir-bilgisayar-318962.jpg?v=1724307540&width=1445',
+    'precision 3520': 'https://cdn.cs.1worldsync.com/c3/00/c3006d91-368e-41d5-a960-457b741297b3.jpg'
   },
   HP: {
     'elitebook 840 g5': 'https://www.laptopsdirect.co.uk/Images/3JX27EA_1_supersize.jpg?v=2',
@@ -869,7 +870,12 @@ const LAPTOP_PRODUCT_IMAGES = {
   },
   Hp: {
     'probook 440 g7': 'https://rondamo.co.ke/photok/669364.png',
-    'zbook fury g9': 'https://cl-media.hptiendaenlinea.com/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/Y/6Y3E6LA-1_T1690304354.png'
+    'zbook fury g9': 'https://cl-media.hptiendaenlinea.com/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/6/Y/6Y3E6LA-1_T1690304354.png',
+    'zbook 15 g5': 'https://www.untech.co.uk/wp-content/uploads/2023/03/HP-ZBook-15-G5.jpg',
+    'chromebook 14': 'https://laptopmedia.com/wp-content/uploads/2020/05/3-2-e1590653701248.jpg',
+    'pavilion 14': 'https://images.hindustantimes.com/tech/img/2021/12/06/1600x900/hp_pavilion_14_1638785813531_1638785813685.jpg',
+    'pavilion 15': 'https://laptopmedia.com/wp-content/uploads/2022/01/5-1-e1642680226284.jpg',
+    'pavilion plus 14': 'https://www.notebookcheck.net/fileadmin/Notebooks/HP/Pavilion_Plus_14_2023/HP_Pavilion_Plus_14_2023_4.jpg'
   },
   Huawei: {
     'matebook x pro': 'https://img01.huaweifile.com/sg/ms/ae/pms/uomcdn/AE_HW_B2C/pms/202605/gbom/6942103127069/800_800_ED7DF3A65916A3E6EAE39B7C21408515mp.png'
@@ -889,7 +895,8 @@ const LAPTOP_PRODUCT_IMAGES = {
     'surface laptop 7': 'https://content.etilize.com/1300/1083839868.jpg',
     'surface pro 9': 'https://media-cdn.bnn.in.th/251020/Microsoft-Surface-Pro9-i5-8-256-Thai-Sapphire-QEZ-00051-2-square_medium.jpg',
     'surface pro 11': 'https://www.pc-canada.com/dd2/img/item/A-1500x1500/8747295-2.jpg',
-    'surface laptop studio 2': 'https://www.notebookcheck.info/uploads/tx_nbc2/surface_laptop_studio_2.jpg'
+    'surface laptop studio 2': 'https://www.notebookcheck.info/uploads/tx_nbc2/surface_laptop_studio_2.jpg',
+    'surface book 3': 'https://www.evetech.co.za/repository/ProductImages/microsoft-surface-book-3-1350x900.jpg'
   }
 };
 
