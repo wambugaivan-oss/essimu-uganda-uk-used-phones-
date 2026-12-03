@@ -29,6 +29,11 @@
       "source": "/repair/:slug/",
       "destination": "/repair/:slug",
       "permanent": true
+    },
+    {
+      "source": "/product/:slug/",
+      "destination": "/product/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
