@@ -254,7 +254,7 @@ async function handler(req, res) {
     if (!product || !Catalogue.hasOwnPage(product)) return send(res, 404, renderNotFound(), 'public, s-maxage=300');
 
     const canonicalPath = Catalogue.productPath(product);
-    if (canonicalPath !== '/product/' + slug.replace(/\/+$/, '') + '/') {
+    if (canonicalPath !== '/product/' + slug.replace(/\/+$/, '')) {
       res.statusCode = 301;
       res.setHeader('Location', canonicalPath);
       res.setHeader('Cache-Control', 'public, s-maxage=3600');
