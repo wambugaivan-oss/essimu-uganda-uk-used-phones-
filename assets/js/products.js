@@ -676,6 +676,7 @@ const ACCESSORY_PRODUCT_IMAGES = {
   },
   Anker: {
     '20000mah': 'https://down-sg.img.susercontent.com/file/sg-11134207-824gn-mfnfqx6t1y4p23',
+    '20 000mah': 'https://down-sg.img.susercontent.com/file/sg-11134207-824gn-mfnfqx6t1y4p23',
     '3 in 1 wireless charging station': 'https://www.notebookcheck.net/fileadmin/_processed_/f/0/csm_Anker-3-in-1-Prime-Wireless-charging-station-1_f15e2c3da0.png',
     'powercore 10000mah': 'https://rokbucket.rokomari.io/ProductNew20190903/1104X1581/Anker_PowerCore_10000_PD_Redux_Power_Ban-Anker-7cb01-355007.jpg',
     'maggo 10000mah': 'https://down-id.img.susercontent.com/file/sg-11134201-7repr-m8khgn5rwutx2a'
