@@ -607,6 +607,10 @@ const TV_PRODUCT_IMAGES = {
 
 const ACCESSORY_PRODUCT_IMAGES = {
   Apple: {
+    'original lightning cable': 'https://media.4rgos.it/i/Argos/1168790_R_Z004A',
+    'watch magnetic fast charging cable': 'https://cf.shopee.tw/file/tw-11134207-7r98t-lx6efgxer4ti73',
+    'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
+  },
     'magsafe battery pack': 'https://gsm-bg.net/assets/products/large/p_0f15a53875bb829fd0741f4ce40a0e0f_146388840bb215982e25881fe700fdc9.jpg'
   },
   Anker: {
