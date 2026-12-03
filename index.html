@@ -890,7 +890,7 @@ function discount(p) {
 function productImage(p, eager) {
   const fallback = `<div class="prod-img-fallback"><div class="prod-img-fallback-icon">${p.icon}</div><div class="prod-img-fallback-name">${esc(p.brand)}<br>${esc(p.model)}</div></div>`;
   if (!p.image) return fallback;
-  return `<img src="${esc(p.image)}" alt="${esc(p.title + (p.cond ? ' – ' + p.cond : ''))}" title="${esc(p.title)} at Essimu Uganda" width="240" height="200"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="imgFallback(this)" data-icon="${p.icon}" data-brand="${esc(p.brand)}" data-name="${esc(p.model)}">`;
+  return `<img src="${esc(p.image)}" alt="${esc(p.title + (p.cond ? ' – ' + p.cond : '') + ' product photo at Essimu Uganda, Kampala, Uganda')}" title="${esc(p.title)} at Essimu Uganda, Kampala, Uganda" width="240" height="200"${eager ? '' : ' loading="lazy"'} decoding="async" referrerpolicy="no-referrer" onerror="imgFallback(this)" data-icon="${p.icon}" data-brand="${esc(p.brand)}" data-name="${esc(p.model)}">`;
 }
 
 function imgFallback(img) {
