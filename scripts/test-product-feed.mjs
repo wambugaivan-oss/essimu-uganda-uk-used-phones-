@@ -275,7 +275,16 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy A55 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S21 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S22 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Universal', model: 'Galaxy S24 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Universal', model: 'Galaxy S24 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A35 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A36 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A25 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 9 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 50 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Camon 30 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Kingston', model: 'Canvas Select microSD Card', storage: '128GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '512GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Seagate', model: 'Portable External Hard Drive', storage: '2TB', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
