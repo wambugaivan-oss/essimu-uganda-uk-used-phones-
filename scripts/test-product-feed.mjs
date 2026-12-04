@@ -168,6 +168,7 @@ const laptopFallbackCases = [
   { brand: 'Dell', model: 'Dell Latitude 7420', category: 'Laptop', condition: 'UK Used' },
   { brand: 'Dell', model: 'Dell Precision 5570', category: 'Laptop', condition: 'Brand New' },
   { brand: 'HP', model: 'HP EliteBook 840 G10', category: 'Laptop', condition: 'UK Used' },
+  { brand: 'HP', model: 'HP Spectre x360 16', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Lenovo', model: 'Lenovo ThinkPad T480', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Microsoft', model: 'Microsoft Surface Pro 11', category: 'Laptop', condition: 'UK Used' },
   { brand: 'Razer', model: 'Razer Blade 18', category: 'Laptop', condition: 'Brand New' },
