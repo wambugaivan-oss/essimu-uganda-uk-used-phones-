@@ -260,4 +260,486 @@ assert.equal(productImageFallback({
   category: 'Audio', condition: 'Brand New'
 }), null, 'generic audio models must not receive a guessed image');
 
+
+// Full active laptop catalogue coverage (model + brand combinations from Supabase).
+const activeLaptopModels = [
+  {
+    "brand": "Acer",
+    "model": "Acer Aspire 5 (i7 12th Gen)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Acer",
+    "model": "Acer Nitro 5 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Acer",
+    "model": "Acer Predator Helios Neo 16 (RTX 4060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Acer",
+    "model": "Acer Swift Go (i7 13th Gen)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M1",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M2",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M4",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro 16-inch M4 Max",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M1",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M1 Pro",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M2",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M4",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ExpertBook B5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ROG Strix G16 (RTX 4070)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ROG Zephyrus Duo (RTX 4090)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus TUF Gaming F17 (RTX 4060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus VivoBook 15 OLED",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ZenBook 14 OLED",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Alienware M15 R4 (RTX 3070)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Alienware X16 (RTX 4080)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell G15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Inspiron 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Inspiron 15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Inspiron 16",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 5400",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 5420",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 5440",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 7420",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 7430",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Precision 3520",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Precision 5560",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Precision 5570",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Vostro 3400",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Vostro 3530",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 13",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 13 Plus",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 17",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Chromebook 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G10",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G7",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Envy 13",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Envy x360 (i7 12th Gen)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Omen 16 (RTX 3070)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Omen Transcend 16 (RTX 4080)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Pavilion 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Pavilion 15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Pavilion Plus 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ProBook 440 G7",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ProBook 450 G9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Spectre x360 13",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Spectre x360 16",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Victus 15 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ZBook 15 G5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ZBook Fury G9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Huawei",
+    "model": "Huawei MateBook X Pro",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo IdeaPad 3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo IdeaPad Slim 5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo Legion 5 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo Legion Pro 7 (RTX 4080)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo ThinkPad T14 Gen 3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo ThinkPad T480",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo ThinkPad X1 Carbon Gen 9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo Yoga 9i",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "LG",
+    "model": "LG Gram 17",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Book 3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Laptop 5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Laptop 7",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Laptop Studio 2 (RTX 4060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Pro 11",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Pro 9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "MSI",
+    "model": "MSI Katana GF66 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "MSI",
+    "model": "MSI Raider GE78 (RTX 4090)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Razer",
+    "model": "Razer Blade 18 (RTX 4090)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Samsung Galaxy Book4 Pro",
+    "category": "Laptop",
+    "condition": "Brand New"
+  }
+];
+for (const row of activeLaptopModels) {
+  assert.ok(productImageFallback(row), `expected a laptop fallback for ${row.brand} ${row.model}`);
+}
+
 console.log('Merchant feed and shared product-image regression tests passed.');
