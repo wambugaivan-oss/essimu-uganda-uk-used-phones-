@@ -264,6 +264,22 @@ assert.equal(productImageFallback({
   category: 'Audio', condition: 'Brand New'
 }), null, 'generic audio models must not receive a guessed image');
 
+// Generic accessory labels do not identify a device, connector, or exact design.
+// Keep them on the honest placeholder rather than showing a misleading product photo.
+for (const model of [
+  'Normal Silicone Case',
+  'Shockproof Case',
+  'Normal Tempered Glass',
+  'Privacy Glass',
+  'Original Samsung Case',
+  'Original Apple Case'
+]) {
+  assert.equal(productImageFallback({
+    brand: model.includes('Samsung') ? 'Samsung' : model.includes('Apple') ? 'Apple' : 'Universal',
+    model, category: 'Accessory', condition: 'Brand New'
+  }), null, `generic accessory ${model} must not receive a guessed image`);
+}
+
 
 // Full active laptop catalogue coverage (model + brand combinations from Supabase).
 const activeLaptopModels = [
