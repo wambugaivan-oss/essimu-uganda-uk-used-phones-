@@ -268,7 +268,14 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy S24 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S25 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Universal', model: 'iPhone 16 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Universal', model: 'iPhone 16 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A24 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A25 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A35 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A55 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S21 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
