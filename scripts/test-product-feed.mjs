@@ -7,6 +7,14 @@ const blogTemplate = readFileSync(new URL('../blog-post.html', import.meta.url),
 assert.match(blogTemplate, /<meta name="robots" content="noindex, follow">/,
   'the legacy query-driven blog template must stay out of the index; canonical article pages use /blog/:slug');
 
+const fallbackSource = readFileSync(new URL('../lib/product-image-fallbacks.js', import.meta.url), 'utf8');
+const accessoryStart = fallbackSource.indexOf('const ACCESSORY_IMAGE_FALLBACKS = {');
+const accessoryEnd = fallbackSource.indexOf('\nconst AUDIO_IMAGE_FALLBACKS', accessoryStart);
+const accessorySection = fallbackSource.slice(accessoryStart, accessoryEnd);
+const accessoryKeys = [...accessorySection.matchAll(/^\s{4}'([^']+)':/gm)].map(match => match[1]);
+assert.equal(new Set(accessoryKeys).size, accessoryKeys.length,
+  'accessory fallback maps must not contain duplicate keys');
+
 const rows = [
   {
     id: 10001, brand: 'Samsung', model: 'Galaxy S7 Edge', category: 'Phone',
