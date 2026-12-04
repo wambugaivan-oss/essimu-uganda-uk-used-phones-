@@ -41,7 +41,8 @@ const productEl = document.getElementById('product');
 const form = document.getElementById('reviewForm');
 const feedback = document.getElementById('feedback');
 if (!token || !Number.isSafeInteger(productId) || productId < 1) {
-  productEl.textContent = 'This review link is incomplete.';
+  productEl.textContent = 'Your personal review link is missing. Please open the review link sent to you by Essimu Uganda after your purchase, or contact us on WhatsApp at 0756 922 058 and we will resend it.';
+  document.getElementById('intro').textContent = 'Product reviews are available to customers with a completed purchase. Each review link is unique to the product you bought.';
   form.hidden = true;
 } else {
   const {data,error} = await supabase.rpc('get_essimu_review_product',{p_review_token:token,p_product_id:productId});
