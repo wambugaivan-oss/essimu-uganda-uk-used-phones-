@@ -253,7 +253,14 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy A15 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A16 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S24 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Universal', model: 'iPhone 15 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Universal', model: 'iPhone 15 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple 96W MacBook Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MagSafe Battery Pack', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Anker', model: 'Anker MagGo 10000mAh Magnetic Power Bank', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oraimo', model: 'PowerCube 10W Wall Charger Kit', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 10000mAh 25W Battery Pack', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Portable SSD T7', storage: '1TB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch Charger', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
