@@ -130,6 +130,8 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy A55 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A55 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A55 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Dell', model: 'Dell G15', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Dell', model: 'Dell Inspiron 14', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Dell', model: 'Dell Inspiron 15', category: 'Laptop', condition: 'Brand New' },
