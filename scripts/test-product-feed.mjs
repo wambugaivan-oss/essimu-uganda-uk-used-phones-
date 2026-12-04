@@ -43,6 +43,9 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Universal', model: 'Galaxy A60 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A70 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Tecno Camon 20 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Infinix', model: 'Infinix 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Tecno', model: 'Tecno 45W Fast Charger', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Oppo', model: 'Oppo 80W SuperVOOC Charger', category: 'Accessory', condition: 'Brand New' },
