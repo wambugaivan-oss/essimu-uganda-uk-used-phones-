@@ -41,4 +41,5 @@ jobs:
           node --check api/product-feed.xml.js
           node scripts/test-product-feed.mjs
           node --check api/product-sitemap.js
+          node --check api/crawl-index.js
           node --check scripts/build-guide-pages.js
