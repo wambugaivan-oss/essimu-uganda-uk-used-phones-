@@ -397,6 +397,17 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy S24 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S24 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S24 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 40 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 40 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 40 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 40 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 50 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 50 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 50 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 50 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 50 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Hot 50 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Hot 50 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
