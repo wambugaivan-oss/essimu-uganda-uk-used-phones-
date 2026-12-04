@@ -1201,7 +1201,6 @@ const liveDeviceFallbackCases = [
   { brand: "JBL", model: "JBL Tour One", category: "Audio", condition: 'Brand New' },
   { brand: "JBL", model: "JBL Tune Buds", category: "Audio", condition: 'Brand New' },
   { brand: "JBL", model: "JBL Xtreme 3", category: "Audio", condition: 'Brand New' },
-  { brand: "Oraimo", model: "Oraimo Party Speaker", category: "Audio", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Galaxy Buds FE", category: "Audio", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Galaxy Buds2", category: "Audio", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Galaxy Buds2 Pro", category: "Audio", condition: 'Brand New' },
@@ -1257,5 +1256,9 @@ const liveDeviceFallbackCases = [
 for (const row of liveDeviceFallbackCases) {
   assert.ok(productImageFallback(row), `missing live-catalogue image fallback for ${row.brand} ${row.model}`);
 }
+
+// This database label does not identify an exact Oraimo model/SKU. Keep it
+// on the honest placeholder until the owner confirms the model; do not guess.
+assert.equal(productImageFallback({ brand: 'Oraimo', model: 'Oraimo Party Speaker', category: 'Audio', condition: 'Brand New' }), null);
 
 console.log('Merchant feed and shared product-image regression tests passed.');
