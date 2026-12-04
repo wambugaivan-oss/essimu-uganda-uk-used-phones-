@@ -969,7 +969,9 @@ async function loadSales(){
       const items=(s.sale_items||[]).map(i=>reqEsc(i.product_name)+' × '+i.quantity).join('<br>');
       const links=(s.sale_items||[]).map(i=>({id:i.product_id,name:i.product_name,url:location.origin+'/review.html?token='+encodeURIComponent(s.review_token)+'&product='+encodeURIComponent(i.product_id)}));
       const msg='Thank you for purchasing from Essimu Uganda. Please share your feedback about your product: '+links.map(x=>x.url).join(' | ');
-      const wa=s.customer_whatsapp?'<a href="https://wa.me/'+String(s.customer_whatsapp).replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send review link</a>':'<span style="color:var(--text3)">Add customer WhatsApp to send link</span>';
+      const rawPhone=String(s.customer_whatsapp||'').replace(/[^0-9]/g,'');
+      const waPhone=rawPhone.startsWith('256')?rawPhone:rawPhone.startsWith('0')?'256'+rawPhone.slice(1):rawPhone;
+      const wa=s.customer_whatsapp?'<a href="https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send review link</a>':'<span style="color:var(--text3)">Add customer WhatsApp to send link</span>';
       return '<tr><td data-label="Receipt">'+reqEsc(s.receipt_number)+'<br><small>'+new Date(s.created_at).toLocaleString('en-GB')+'</small></td><td data-label="Customer">'+reqEsc(s.customer_name||'—')+'<br>'+reqEsc(s.channel)+'</td><td data-label="Items">'+items+'<br>'+wa+'</td><td data-label="Total">UGX '+Number(s.total_ugx).toLocaleString('en-UG')+'</td><td data-label="Status">'+reqEsc(s.status)+'</td><td data-label="Actions">'+(s.status==='completed'?'<button class="btn-red" onclick="window.cancelEssimuSale(\''+s.id+'\')">Cancel &amp; restore stock</button>':'—')+'</td></tr>';
     }).join('')+'</tbody></table>';
 }
