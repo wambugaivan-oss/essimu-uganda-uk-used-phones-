@@ -43,6 +43,13 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Apple', model: 'Apple MacBook Pro M1', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M2', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M3', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M4', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Asus', model: 'Asus ExpertBook B5', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Lenovo', model: 'Lenovo IdeaPad 3', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Lenovo', model: 'Lenovo IdeaPad Slim 5', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Apple', model: 'Apple AirPods Pro 2nd Gen (USB-C)', category: 'Audio', condition: 'Brand New' },
   { brand: 'Anker', model: 'Anker Soundcore Boom 2', category: 'Audio', condition: 'Brand New' },
   { brand: 'Apple', model: 'Apple Series 10 (42/46mm)', category: 'Smartwatch', condition: 'Brand New' },
