@@ -530,6 +530,12 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Spark 20 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Spark 30 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Iphone 11 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 Plus Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'hot 40 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'spark 20 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
