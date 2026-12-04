@@ -288,7 +288,11 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy S23 Ultra Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 15 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 17 Air Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Universal', model: 'Pixel 8 Silicone Case', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Universal', model: 'Pixel 8 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A26 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A34 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Redmi Note 14 Pro+ Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 12 Silicone Case', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
