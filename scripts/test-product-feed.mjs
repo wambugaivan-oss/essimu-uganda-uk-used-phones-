@@ -513,6 +513,17 @@ const fallbackCases = [
   { brand: 'Universal', model: 'iPhone 15 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 15 Pro Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 15 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Plus Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Plus Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Plus Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Max Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Max Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Air Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Air Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
