@@ -43,6 +43,12 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Samsung', model: 'Samsung 15W Adaptive Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 25W Car Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 15W Wireless Charger Pad', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Original USB-C Cable 1m', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Wireless Charger Duo', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A60 Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A70 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Camon 20 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
