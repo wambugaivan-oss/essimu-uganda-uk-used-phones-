@@ -43,6 +43,12 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Infinix', model: 'Infinix 33W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Tecno', model: 'Tecno 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Tecno', model: 'Tecno 70W Ultra Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oppo', model: 'Oppo 33W SuperVOOC Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'itel', model: 'itel 10W Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'itel', model: 'itel 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung 15W Adaptive Fast Charger', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung 25W Car Charger', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung 15W Wireless Charger Pad', category: 'Accessory', condition: 'Brand New' },
