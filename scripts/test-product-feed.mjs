@@ -524,6 +524,12 @@ const fallbackCases = [
   { brand: 'Universal', model: 'iPhone 17 Air Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 17 Air Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 17 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 9 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pova 6 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pova 6 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Spark 20 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Spark 30 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Iphone 11 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
