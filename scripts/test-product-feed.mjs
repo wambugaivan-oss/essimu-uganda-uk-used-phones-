@@ -363,6 +363,9 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy A90 Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A90 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A90 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Ultra Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Ultra Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26+ Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
