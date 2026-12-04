@@ -42,6 +42,7 @@ assert.match(xml, /<title>Oppo Reno17 Pro<\/title>/, 'brand should not be duplic
 assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive invented imagery');
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
+// Keep each accessory fallback tied to its exact supported phone model.
 const fallbackCases = [
   { brand: 'Apple', model: 'Apple AirPods Pro 2nd Gen (USB-C)', category: 'Audio', condition: 'Brand New' },
   { brand: 'Anker', model: 'Anker Soundcore Boom 2', category: 'Audio', condition: 'Brand New' },
