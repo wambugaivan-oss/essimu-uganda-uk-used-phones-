@@ -128,9 +128,42 @@ const fallbackCases = [
   { brand: 'Asus', model: 'Asus ExpertBook B5', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Lenovo', model: 'Lenovo IdeaPad 3', category: 'Laptop', condition: 'Brand New' },
   { brand: 'Lenovo', model: 'Lenovo IdeaPad Slim 5', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods 2nd Gen', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods 3rd Gen', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods 4 with ANC', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods Max (USB-C)', category: 'Audio', condition: 'Brand New' },
   { brand: 'Apple', model: 'Apple AirPods Pro 2nd Gen (USB-C)', category: 'Audio', condition: 'Brand New' },
   { brand: 'Anker', model: 'Anker Soundcore Boom 2', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Anker', model: 'Anker Soundcore Motion+', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Charge 5', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Flip 6', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL PartyBox 310', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL PartyBox 710', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Tour One', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Tune Buds', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Xtreme 3', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds FE', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds2', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds2 Pro', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds3 Pro', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony WF-1000XM5', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony WH-1000XM4', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony WH-1000XM5', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple SE 1st Gen', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple SE 2nd Gen', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 3 (38/42mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 6 (40/44mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 9 (41/45mm)', category: 'Smartwatch', condition: 'Brand New' },
   { brand: 'Apple', model: 'Apple Series 10 (42/46mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Ultra (49mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Ultra 2 (49mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 4', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Watch 4 Classic', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 5', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Watch 5 Pro', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 6', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 7', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch Active 2', category: 'Smartwatch', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung Watch 8 Classic', category: 'Smartwatch', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Samsung Crystal UHD DU8000 55 inch', category: 'TV', condition: 'Brand New' },
   { brand: 'Hisense', model: 'Hisense U7 ULED 65 inch', category: 'TV', condition: 'Brand New' },
@@ -221,5 +254,10 @@ assert.equal(productImageFallback({
   brand: 'Hisense', model: 'Hisense Smart TV 55 inch',
   category: 'TV', condition: 'Brand New'
 }), null, 'generic TV models must not receive a guessed image');
+
+assert.equal(productImageFallback({
+  brand: 'Oraimo', model: 'Oraimo Party Speaker',
+  category: 'Audio', condition: 'Brand New'
+}), null, 'generic audio models must not receive a guessed image');
 
 console.log('Merchant feed and shared product-image regression tests passed.');
