@@ -1224,8 +1224,6 @@ const liveDeviceFallbackCases = [
   { brand: "Samsung", model: "Samsung Watch 4 Classic", category: "Smartwatch", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Watch 5 Pro", category: "Smartwatch", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Watch 8 Classic", category: "Smartwatch", condition: 'Brand New' },
-  { brand: "Hisense", model: "Hisense Smart TV 55 inch", category: "TV", condition: 'Brand New' },
-  { brand: "Hisense", model: "Hisense Smart TV 65 inch", category: "TV", condition: 'Brand New' },
   { brand: "Hisense", model: "Hisense U7 ULED 65 inch", category: "TV", condition: 'Brand New' },
   { brand: "LG", model: "LG NanoCell NANO75 65 inch", category: "TV", condition: 'Brand New' },
   { brand: "LG", model: "LG OLED C Series 55 inch", category: "TV", condition: 'Brand New' },
@@ -1260,5 +1258,7 @@ for (const row of liveDeviceFallbackCases) {
 // This database label does not identify an exact Oraimo model/SKU. Keep it
 // on the honest placeholder until the owner confirms the model; do not guess.
 assert.equal(productImageFallback({ brand: 'Oraimo', model: 'Oraimo Party Speaker', category: 'Audio', condition: 'Brand New' }), null);
+assert.equal(productImageFallback({ brand: 'Hisense', model: 'Hisense Smart TV 55 inch', category: 'TV', condition: 'Brand New' }), null);
+assert.equal(productImageFallback({ brand: 'Hisense', model: 'Hisense Smart TV 65 inch', category: 'TV', condition: 'Brand New' }), null);
 
 console.log('Merchant feed and shared product-image regression tests passed.');
