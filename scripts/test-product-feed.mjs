@@ -43,6 +43,11 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Universal', model: 'iPhone 17 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Air Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 7 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 8 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 9 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Pro MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Pro Max MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
