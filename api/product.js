@@ -29,6 +29,20 @@ async function query(params) {
   return response.json();
 }
 
+async function queryReviews(productId) {
+  const params = new URLSearchParams({ select: 'reviewer_name,rating,review_text,verified_purchase,created_at', product_id: 'eq.' + productId, status: 'eq.approved', order: 'created_at.desc', limit: '30' });
+  const response = await fetch(SUPABASE_URL + '/rest/v1/product_reviews?' + params.toString(), { headers: { apikey: PUBLISHABLE_KEY, Authorization: 'Bearer ' + PUBLISHABLE_KEY } });
+  if (!response.ok) throw new Error('Review query failed: ' + response.status);
+  return response.json();
+}
+
+function renderReviews(reviews) {
+  if (!reviews || !reviews.length) return '<section class="pp-sec"><h2>Customer reviews</h2><p>No product reviews yet. Verified customers can share feedback using the review link provided after purchase.</p></section>';
+  const avg = reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length;
+  return '<section class="pp-sec" id="product-reviews"><h2>Customer reviews</h2><p class="pp-review-summary"><strong>' + avg.toFixed(1) + ' / 5</strong> · ' + reviews.length + ' approved review' + (reviews.length === 1 ? '' : 's') + '</p>' +
+    reviews.map(r => '<article class="pp-review"><div class="pp-review-top"><strong>' + esc(r.reviewer_name) + '</strong><span>' + '★'.repeat(Number(r.rating)) + '☆'.repeat(5 - Number(r.rating)) + '</span></div><p>' + esc(r.review_text) + '</p><small>' + (r.verified_purchase ? 'Verified purchase' : 'Customer review') + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</small></article>').join('') + '</section>';
+}
+
 const enc = encodeURIComponent;
 
 function jsonLd(data) {
@@ -80,7 +94,7 @@ function categoryCrumb(p) {
   return { name: category.label, path: category.page };
 }
 
-function structuredData(p, url, crumb) {
+function structuredData(p, url, crumb, reviews) {
   const availability = p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
   const seller = { '@type': 'Organization', name: 'Essimu Uganda', url: SITE_URL + '/' };
   const condition = conditionUrl(p);
@@ -104,6 +118,7 @@ function structuredData(p, url, crumb) {
   // Include any real product image available to the page, including the
   // model-specific catalogue fallback. Never invent a product image URL.
   if (p.image) product.image = p.image;
+  if (reviews && reviews.length) product.aggregateRating = { '@type': 'AggregateRating', ratingValue: (reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / reviews.length).toFixed(1), reviewCount: String(reviews.length), bestRating: '5', worstRating: '1' };
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: crumb.name, path: crumb.path },
@@ -134,6 +149,7 @@ function relatedCard(p) {
 }
 
 const STYLE = `
+.pp-review-summary{color:var(--text2);margin:8px 0 14px}.pp-review-summary strong{color:var(--gold);font-size:1.1rem}.pp-review{padding:14px 0;border-top:1px solid var(--border)}.pp-review-top{display:flex;justify-content:space-between;gap:12px}.pp-review-top span{color:var(--gold);letter-spacing:1px}.pp-review p{margin:8px 0;color:var(--text2)}.pp-review small{font-size:.72rem;color:var(--text3)}
 :root{--bg:#0d0d0f;--bg2:#131316;--bg3:#1a1a1f;--surface:#1e1e24;--surface2:#26262d;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--text:#f0f0f4;--text2:#a0a0b0;--text3:#6a6a7a;--blue:#3b82f6;--blue2:#2563eb;--green:#22c55e;--gold:#f59e0b;--red:#ef4444;--radius:14px;--radius-sm:8px;--font-body:'DM Sans',system-ui,sans-serif;--font-display:'Syne','DM Sans',system-ui,sans-serif}
 html[data-theme=light]{--bg:#f8f8fc;--bg2:#f0f0f6;--bg3:#e8e8f0;--surface:#fff;--surface2:#f4f4f8;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.14);--text:#0d0d1a;--text2:#444458;--text3:#6b6b7b}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px}
@@ -193,7 +209,7 @@ function layout({ title, description, canonical, robots, body, schema, ogType, o
     WA_ICON.replace('width="18" height="18"', '') + '</a>\n</body>\n</html>\n';
 }
 
-function renderProductPage(p, siblings, related) {
+function renderProductPage(p, siblings, related, reviews) {
   const url = SITE_URL + Catalogue.productPath(p);
   const crumb = categoryCrumb(p);
   const isUsed = p.cond === 'UK Used';
@@ -230,6 +246,7 @@ function renderProductPage(p, siblings, related) {
     '</div>\n</div>\n' +
     '<section class="pp-sec"><h2>About this ' + esc(p.category === 'Phone' ? 'phone' : 'product') + '</h2><p>' + esc(productSummary(p)) + '</p></section>\n' +
     (p.cond ? '<section class="pp-sec"><h2>Condition</h2><p>' + conditionText + '</p></section>\n' : '') +
+    renderReviews(reviews) +
     (siblings.length ? '<section class="pp-sec"><h2>Other versions of the ' + esc(p.model) + '</h2><div class="pp-grid">' + siblings.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Warranty, delivery and payment</h2><ul>' +
     '<li>3-month warranty on products, plus a 2-week guarantee, as set out on your receipt. <a href="/terms.html#warranty">Read the warranty</a>.</li>' +
@@ -245,7 +262,7 @@ function renderProductPage(p, siblings, related) {
 
   return layout({
     title: pageTitle(p), description: metaDescription(p), canonical: url, robots: 'index, follow',
-    ogImage: p.image, body, schema: structuredData(p, url, crumb)
+    ogImage: p.image, body, schema: structuredData(p, url, crumb, reviews)
   });
 }
 
@@ -286,7 +303,9 @@ async function handler(req, res) {
       '&category=eq.' + enc(product.category) + '&active=eq.true&order=id.asc&limit=300');
     const peers = sameBrand.map(Catalogue.toProduct).filter(x => x && x.id !== product.id && Catalogue.hasOwnPage(x));
     const siblings = peers.filter(x => x.model === product.model).slice(0, 6);
-    send(res, 200, renderProductPage(product, siblings, pickRelated(product, sameBrand)),
+    let reviews = [];
+    try { reviews = await queryReviews(product.id); } catch (reviewError) { console.error('product reviews unavailable:', reviewError); }
+    send(res, 200, renderProductPage(product, siblings, pickRelated(product, sameBrand), reviews),
       'public, s-maxage=300, stale-while-revalidate=3600');
   } catch (error) {
     console.error('product page failed:', error);
