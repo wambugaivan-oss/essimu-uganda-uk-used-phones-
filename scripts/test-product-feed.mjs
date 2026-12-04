@@ -249,7 +249,7 @@ const fallbackCases = [
   { brand: 'Xiaomi', model: 'Xiaomi 20,000mAh', category: 'Accessory', condition: 'Brand New' },
   { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '32GB', category: 'Accessory', condition: 'Brand New' },
   { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '64GB', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A15 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A16 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S24 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
