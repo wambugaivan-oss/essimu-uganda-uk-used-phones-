@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildFeedXml } from '../api/product-feed.xml.js';
+import { buildFeedXml, buildFeedPageUrl, fetchFeedProducts } from '../api/product-feed.xml.js';
 import productImageFallback from '../lib/product-image-fallbacks.js';
 
 const blogTemplate = readFileSync(new URL('../blog-post.html', import.meta.url), 'utf8');
@@ -1160,5 +1160,27 @@ const activeLaptopModels = [
 for (const row of activeLaptopModels) {
   assert.ok(productImageFallback(row), `expected a laptop fallback for ${row.brand} ${row.model}`);
 }
+
+
+const feedPageUrl = new URL(buildFeedPageUrl(1000));
+assert.equal(feedPageUrl.searchParams.get('active'), 'eq.true');
+assert.equal(feedPageUrl.searchParams.get('category'), 'eq.Phone');
+assert.equal(feedPageUrl.searchParams.get('condition'), 'in.("Brand New","UK Used")');
+assert.equal(feedPageUrl.searchParams.get('stock'), 'gt.0');
+assert.equal(feedPageUrl.searchParams.get('price'), 'gt.0');
+assert.match(feedPageUrl.searchParams.get('brand'), /Samsung/);
+
+const requestedRanges = [];
+let mockedPage = 0;
+const fetchedProducts = await fetchFeedProducts(async (url, options) => {
+  requestedRanges.push({ url: String(url), range: options.headers.Range });
+  mockedPage++;
+  const rows = mockedPage === 1
+    ? Array.from({ length: 1000 }, (_, index) => ({ id: index + 1 }))
+    : [{ id: 1001 }];
+  return { ok: true, json: async () => rows };
+});
+assert.equal(fetchedProducts.length, 1001, 'feed fetch must read beyond the first 1,000 rows');
+assert.deepEqual(requestedRanges.map(request => request.range), ['0-999', '1000-1999']);
 
 console.log('Merchant feed and shared product-image regression tests passed.');
