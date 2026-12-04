@@ -43,6 +43,18 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Universal', model: 'iPhone 14 MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 14 Pro MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 14 Pro Max MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 Plus MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 Pro MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Plus MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Max MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Air MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Mini MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Pro MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Pro Max MagSafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
