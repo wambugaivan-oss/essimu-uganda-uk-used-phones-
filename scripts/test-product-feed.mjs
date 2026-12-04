@@ -43,6 +43,12 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Universal', model: 'iPhone 11 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Max Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 Mini Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 Mini Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 Pro Max Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Pro Max Silicone Case', category: 'Accessory', condition: 'Brand New' },
