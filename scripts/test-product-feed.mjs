@@ -433,6 +433,16 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Smart 9 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Hot 40 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Hot 40 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A60 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A60 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A35 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A55 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Original Apple Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Original Samsung Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Normal Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Normal Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Privacy Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Shockproof Case', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
