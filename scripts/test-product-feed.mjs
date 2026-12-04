@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { buildFeedXml } from '../api/product-feed.xml.js';
 import productImageFallback from '../lib/product-image-fallbacks.js';
+
+const blogTemplate = readFileSync(new URL('../blog-post.html', import.meta.url), 'utf8');
+assert.match(blogTemplate, /<meta name="robots" content="noindex, follow">/,
+  'the legacy query-driven blog template must stay out of the index; canonical article pages use /blog/:slug');
 
 const rows = [
   {
