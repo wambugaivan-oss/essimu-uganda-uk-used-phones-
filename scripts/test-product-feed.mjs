@@ -139,7 +139,16 @@ const fallbackCases = [
   { brand: 'Xiaomi', model: 'Xiaomi 20,000mAh', category: 'Accessory', condition: 'Brand New' },
   { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '32GB', category: 'Accessory', condition: 'Brand New' },
   { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '64GB', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '512GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Kingston', model: 'Canvas Select microSD Card', storage: '32GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Kingston', model: 'Canvas Select microSD Card', storage: '64GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Kingston', model: 'Canvas Select microSD Card', storage: '128GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'EVO Plus microSD Card', storage: '64GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'EVO Plus microSD Card', storage: '128GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'EVO Plus microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Portable SSD T7', storage: '500GB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Portable SSD T7', storage: '1TB', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
