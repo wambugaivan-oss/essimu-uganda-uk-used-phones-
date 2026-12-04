@@ -284,7 +284,14 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Camon 30 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Kingston', model: 'Canvas Select microSD Card', storage: '128GB', category: 'Accessory', condition: 'Brand New' },
   { brand: 'SanDisk', model: 'Ultra microSD Card', storage: '512GB', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Seagate', model: 'Portable External Hard Drive', storage: '2TB', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Seagate', model: 'Portable External Hard Drive', storage: '2TB', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A26 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A25 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A54 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S23 Ultra Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 17 Air Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 8 Silicone Case', category: 'Accessory', condition: 'Brand New' }
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
