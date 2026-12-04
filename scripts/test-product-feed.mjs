@@ -471,6 +471,19 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy S26+ Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S25+ Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S26 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy Z Flip5 Hinge Protective Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Smart 8 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Smart 8 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Smart 8 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 Pro Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 Pro Max Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 Pro Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 Pro Max Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 14 Plus Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 15 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Plus Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
