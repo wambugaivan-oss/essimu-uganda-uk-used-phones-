@@ -1907,7 +1907,10 @@ const liveAccessoryModels = [
   { brand: "Xiaomi", model: "Xiaomi 33W Fast Charger", category: 'Accessory', condition: "Brand New" },
   { brand: "Xiaomi", model: "Xiaomi 67W Fast Charger", category: 'Accessory', condition: "Brand New" }
 ];
-const missingAccessoryFallbacks = liveAccessoryModels.filter(row => !productImageFallback(row));
+const ambiguousAccessoryRows = liveAccessoryModels.filter(row => row.brand === 'Samsung' && row.model === 'EVO Plus microSD Card');
+assert.equal(ambiguousAccessoryRows.length, 1, 'the generic EVO Plus listing should remain identifiable for manual capacity confirmation');
+assert.equal(productImageFallback(ambiguousAccessoryRows[0]), null, 'do not guess the capacity-specific Samsung EVO Plus card image');
+const missingAccessoryFallbacks = liveAccessoryModels.filter(row => !(row.brand === 'Samsung' && row.model === 'EVO Plus microSD Card') && !productImageFallback(row));
 if (missingAccessoryFallbacks.length) {
   console.error('Live accessory models without model-specific image fallbacks:', JSON.stringify(missingAccessoryFallbacks));
 }
