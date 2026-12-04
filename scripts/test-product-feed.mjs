@@ -547,6 +547,106 @@ const fallbackCases = [
   { brand: 'Universal', model: 'IPhone 14 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Spark 30 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 16 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22 Plus Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Infinix', model: 'Infinix 33W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Tecno', model: 'Tecno 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Tecno', model: 'Tecno 70W Ultra Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oppo', model: 'Oppo 33W SuperVOOC Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'itel', model: 'itel 10W Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'itel', model: 'itel 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 15W Adaptive Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 25W Car Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 15W Wireless Charger Pad', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Original USB-C Cable 1m', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Wireless Charger Duo', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A60 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A60 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Infinix', model: 'Infinix 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Tecno', model: 'Tecno 45W Fast Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oppo', model: 'Oppo 80W SuperVOOC Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'BeBe', model: 'Tab B52 Plus HD Kids Tablet', category: 'Tablet', condition: 'Brand New' },
+  { brand: 'LG', model: 'LG OLED C Series 55 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'LG', model: 'LG OLED C Series 65 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony Bravia Smart 55 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony Bravia Smart 65 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Ultra Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A35 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22+ Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24+ Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A60 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A70 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A90 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'A90 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25+ Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25+ Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 16 Pro Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24+ Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 40 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Lightning Flash Drive for iPhone', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Redmi Note 14 Pro+ Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A55 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell G15', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Inspiron 14', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Inspiron 15', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Inspiron 16', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Vostro 3400', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell XPS 13', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell XPS 15', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell XPS 17', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'HP', model: 'HP Envy 13', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'HP', model: 'HP Envy x360 (i7 12th Gen)', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'HP', model: 'HP Omen Transcend 16 (RTX 4080)', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'HP', model: 'HP Spectre x360 13', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'HP', model: 'HP Spectre x360 16', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M1', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M2', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M3', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Pro M4', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Asus', model: 'Asus ExpertBook B5', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Lenovo', model: 'Lenovo IdeaPad 3', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Lenovo', model: 'Lenovo IdeaPad Slim 5', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods 2nd Gen', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods 3rd Gen', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods 4 with ANC', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple AirPods Max (USB-C)', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Anker', model: 'Anker Soundcore Motion+', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Charge 5', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Flip 6', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL PartyBox 310', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL PartyBox 710', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Tour One', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Tune Buds', category: 'Audio', condition: 'Brand New' },
+  { brand: 'JBL', model: 'JBL Xtreme 3', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds FE', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds2', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds2 Pro', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Buds3 Pro', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony WF-1000XM5', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony WH-1000XM4', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony WH-1000XM5', category: 'Audio', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple SE 1st Gen', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple SE 2nd Gen', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 3 (38/42mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 6 (40/44mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Series 9 (41/45mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Ultra (49mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple Ultra 2 (49mm)', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 4', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Watch 4 Classic', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 5', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Watch 5 Pro', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 6', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch 7', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch Active 2', category: 'Smartwatch', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple 96W MacBook Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MagSafe Battery Pack', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Anker', model: 'Anker MagGo 10000mAh Magnetic Power Bank', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Oraimo', model: 'PowerCube 10W Wall Charger Kit', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung 10000mAh 25W Battery Pack', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Watch Charger', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Plus Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
@@ -580,5 +680,485 @@ assert.equal(productImageFallback({
 assert.equal(productImageFallback({
   brand: 'Dell', model: 'Dell Latitude 7420', category: 'Laptop', condition: 'Refurbished'
 }), null, 'unsupported condition labels must not receive a fallback');
+
+const activeLaptopModels = [
+  {
+    "brand": "Acer",
+    "model": "Acer Aspire 5 (i7 12th Gen)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Acer",
+    "model": "Acer Nitro 5 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Acer",
+    "model": "Acer Predator Helios Neo 16 (RTX 4060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Acer",
+    "model": "Acer Swift Go (i7 13th Gen)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M1",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M2",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Air M4",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro 16-inch M4 Max",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M1",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M1 Pro",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M2",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Apple",
+    "model": "Apple MacBook Pro M4",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ExpertBook B5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ROG Strix G16 (RTX 4070)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ROG Zephyrus Duo (RTX 4090)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus TUF Gaming F17 (RTX 4060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus VivoBook 15 OLED",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Asus",
+    "model": "Asus ZenBook 14 OLED",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Alienware M15 R4 (RTX 3070)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Alienware X16 (RTX 4080)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell G15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Inspiron 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Inspiron 15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Inspiron 16",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 5400",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 5420",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 5440",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 7420",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Latitude 7430",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Precision 3520",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Precision 5560",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Precision 5570",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Vostro 3400",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell Vostro 3530",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 13",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 13 Plus",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Dell",
+    "model": "Dell XPS 17",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Chromebook 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G10",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G7",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP EliteBook 840 G9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Envy 13",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Envy x360 (i7 12th Gen)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Omen 16 (RTX 3070)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Omen Transcend 16 (RTX 4080)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Pavilion 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Pavilion 15",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Pavilion Plus 14",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ProBook 440 G7",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ProBook 450 G9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Spectre x360 13",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Spectre x360 16",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP Victus 15 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ZBook 15 G5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "HP",
+    "model": "HP ZBook Fury G9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Huawei",
+    "model": "Huawei MateBook X Pro",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo IdeaPad 3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo IdeaPad Slim 5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo Legion 5 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo Legion Pro 7 (RTX 4080)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo ThinkPad T14 Gen 3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo ThinkPad T480",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo ThinkPad X1 Carbon Gen 9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Lenovo",
+    "model": "Lenovo Yoga 9i",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "LG",
+    "model": "LG Gram 17",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Book 3",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Laptop 5",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Laptop 7",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Laptop Studio 2 (RTX 4060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Pro 11",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Microsoft Surface Pro 9",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "MSI",
+    "model": "MSI Katana GF66 (RTX 3060)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "MSI",
+    "model": "MSI Raider GE78 (RTX 4090)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Razer",
+    "model": "Razer Blade 18 (RTX 4090)",
+    "category": "Laptop",
+    "condition": "Brand New"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Samsung Galaxy Book4 Pro",
+    "category": "Laptop",
+    "condition": "Brand New"
+  }
+];
+for (const row of activeLaptopModels) {
+  assert.ok(productImageFallback(row), `expected a laptop fallback for ${row.brand} ${row.model}`);
+}
 
 console.log('Merchant feed and shared product-image regression tests passed.');
