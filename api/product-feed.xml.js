@@ -19,15 +19,14 @@ import productImageFallback from '../lib/product-image-fallbacks.js';
 //   Scheduled fetch → URL: https://essimuuganda.site/api/product-feed.xml
 //   Fetch frequency: daily (or as needed)
 //
-// Scope: only products from the 9 phone brands that actually
-// have a live, Supabase-driven category page (Samsung, Apple,
-// Google Pixel, Oppo, Redmi/Xiaomi/Poco, Tecno, Infinix, itel,
-// Nokia). Laptops/TVs/audio/accessories/smartwatches still live
-// on the old static pages, not the database — a feed entry for
-// them would link to a page that doesn't actually show that
-// product, which is a real Merchant Center policy problem
-// (mismatched/broken landing page), not a small technicality.
-// They're intentionally excluded until that migration is done.
+// Scope: phone listings from the 9 supported phone brands
+// (Samsung, Apple, Google Pixel, Oppo, Redmi/Xiaomi/Poco,
+// Tecno, Infinix, itel, Nokia). The feed deliberately remains
+// phone-only: its brand-to-landing-page mapping and Google
+// product taxonomy are specifically configured for phones.
+// Other catalogue categories have their own database-driven
+// pages, but should only be added after their feed mappings,
+// category taxonomy, and image eligibility are verified.
 // ============================================================
 
 const SUPABASE_URL = 'https://ptlciktuhfmmbrgmowid.supabase.co';
@@ -127,7 +126,6 @@ function buildFeedXml(products) {
     <g:price>${p.price} UGX</g:price>
     <g:brand>${escapeXml(p.brand)}</g:brand>
     <g:condition>${conditionToFeedValue(p.condition)}</g:condition>
-    <g:identifier_exists>no</g:identifier_exists>
     <g:google_product_category>${GOOGLE_PRODUCT_CATEGORY_MOBILE_PHONES}</g:google_product_category>
   </item>`;
   }).join('\n');
