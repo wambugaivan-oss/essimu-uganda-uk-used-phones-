@@ -86,7 +86,7 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Camon 30 Pro Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S21 Ultra Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Spark 20 Pro Clear Case', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Universal', model: 'Note 40 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Note 40 Pro Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Redmi Note 13 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Pixel 8 Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A26 Silicone Case', category: 'Accessory', condition: 'Brand New' },
