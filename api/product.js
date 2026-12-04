@@ -233,7 +233,7 @@ function renderProductPage(p, siblings, related) {
     (siblings.length ? '<section class="pp-sec"><h2>Other versions of the ' + esc(p.model) + '</h2><div class="pp-grid">' + siblings.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Warranty, delivery and payment</h2><ul>' +
     '<li>3-month warranty on products, plus a 2-week guarantee, as set out on your receipt. <a href="/terms.html#warranty">Read the warranty</a>.</li>' +
-    '<li>Delivery in Kampala and nearby areas is free; delivery to other towns costs extra and is paid before dispatch. <a href="/terms.html#delivery">Delivery policy</a>.</li>' +
+    '<li>Free delivery in Kampala and nearby areas where available (up to around 2 hours after processing, depending on location). Outside Kampala, delivery costs extra and generally takes at least 1 day, or around 1.5 days for farther border areas. <a href="/terms.html#delivery">Delivery policy</a>.</li>' +
     '<li>Pay with cash, MTN Mobile Money, Airtel Money or bank transfer.</li>' +
     '<li>Swap your old phone or top up to upgrade — <a href="https://wa.me/256756922058?text=' + enc('Hello Essimu Uganda, I want to swap or top up for ' + display) + '" target="_blank" rel="noopener">ask about a swap</a>.</li>' +
     (p.category === 'Phone' || p.category === 'Laptop' ? '<li>Need it fixed later? We repair screens, batteries and more — see <a href="/repair.html">repairs</a>.</li>' : '') +
