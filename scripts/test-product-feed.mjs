@@ -443,6 +443,18 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Normal Tempered Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Privacy Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S21 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S21 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S21+ Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S21+ Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S21+ Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S23 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24+ Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26+ Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
