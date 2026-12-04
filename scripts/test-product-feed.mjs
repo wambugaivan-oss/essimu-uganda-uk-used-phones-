@@ -491,6 +491,14 @@ const fallbackCases = [
   { brand: 'Universal', model: 'iPhone 14 Pro Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Pro Max Magsafe Magnetic Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Pro Max Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Iphone 12 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Iphone 12 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Iphone 15 Plus Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Redmi 12 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 9 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 8 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Smart 8 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pova 6 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
