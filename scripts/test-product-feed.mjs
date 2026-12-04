@@ -43,6 +43,14 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Dell', model: 'Dell G15', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Inspiron 14', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Inspiron 15', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Inspiron 16', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Vostro 3400', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell XPS 13', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell XPS 15', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell XPS 17', category: 'Laptop', condition: 'Brand New' },
   { brand: 'HP', model: 'HP Envy 13', category: 'Laptop', condition: 'Brand New' },
   { brand: 'HP', model: 'HP Envy x360 (i7 12th Gen)', category: 'Laptop', condition: 'Brand New' },
   { brand: 'HP', model: 'HP Omen Transcend 16 (RTX 4080)', category: 'Laptop', condition: 'Brand New' },
