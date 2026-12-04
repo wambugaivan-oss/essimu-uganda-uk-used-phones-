@@ -43,6 +43,12 @@ assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
 const fallbackCases = [
+  { brand: 'Hisense', model: 'Hisense Smart TV 55 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Hisense', model: 'Hisense Smart TV 65 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'LG', model: 'LG OLED C Series 55 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'LG', model: 'LG OLED C Series 65 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony Bravia Smart 55 inch', category: 'TV', condition: 'Brand New' },
+  { brand: 'Sony', model: 'Sony Bravia Smart 65 inch', category: 'TV', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S26 Ultra Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S26 Ultra Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S25 Ultra Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
