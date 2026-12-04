@@ -278,6 +278,8 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy S25+ Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S25 Ultra Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S26 Ultra Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Lightning Flash Drive for iPhone', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Universal Travel Adapter', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Note 40 Pro Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Note 40 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Redmi 12 Clear Case', category: 'Accessory', condition: 'Brand New' },
