@@ -44,12 +44,12 @@ if (!token || !Number.isSafeInteger(productId) || productId < 1) {
   productEl.textContent = 'This review link is incomplete.';
   form.hidden = true;
 } else {
-  const {data,error} = await supabase.from('products').select('brand,model,storage,condition').eq('id',productId).maybeSingle();
+  const {data,error} = await supabase.rpc('get_essimu_review_product',{p_review_token:token,p_product_id:productId});
   if (error || !data) {
-    productEl.textContent = 'We could not find this product. Please contact Essimu Uganda for help.';
+    productEl.textContent = 'This purchase link could not be verified. Please contact Essimu Uganda for help.';
     form.hidden = true;
   } else {
-    productEl.textContent = [data.brand,data.model,data.storage,data.condition].filter(Boolean).join(' · ');
+    productEl.textContent = data;
   }
 }
 form.addEventListener('submit', async (event) => {
