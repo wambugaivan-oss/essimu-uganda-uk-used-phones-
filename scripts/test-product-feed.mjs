@@ -384,6 +384,19 @@ const fallbackCases = [
   { brand: 'Universal', model: 'iPhone 13 Pro Max Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 14 Pro Max Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26+ Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26+ Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26+ Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S26+ Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25 Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
