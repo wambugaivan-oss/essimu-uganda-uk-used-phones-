@@ -142,39 +142,69 @@ ${items}
 `;
 }
 
-// Node serverless handler (Vercel's default runtime for files under /api —
-// no framework, no extra dependencies, just the standard req/res shape).
-export default async function handler(req, res) {
-  try {
-    const url = `${SUPABASE_URL}/rest/v1/products?select=*&active=eq.true`;
-    const resp = await fetch(url, {
+// Keep the database query scoped to feed-eligible phones. Fetching every
+// active catalogue row first can exceed PostgREST's default 1,000-row cap,
+// silently dropping eligible phones from the Merchant Center feed.
+const FEED_PAGE_SIZE = 1000;
+
+function buildFeedPageUrl(offset) {
+  const params = new URLSearchParams();
+  params.set('select', '*');
+  params.set('active', 'eq.true');
+  params.set('category', 'eq.Phone');
+  params.set('condition', 'in.("Brand New","UK Used")');
+  params.set('brand', 'in.(' + Object.keys(BRAND_PAGE).map(brand => '"' + brand + '"').join(',') + ')');
+  params.set('stock', 'gt.0');
+  params.set('price', 'gt.0');
+  params.set('order', 'id.asc');
+  params.set('limit', String(FEED_PAGE_SIZE));
+  params.set('offset', String(offset));
+  return `${SUPABASE_URL}/rest/v1/products?${params.toString()}`;
+}
+
+async function fetchFeedProducts(fetchImpl = fetch) {
+  const products = [];
+  for (let offset = 0; ; offset += FEED_PAGE_SIZE) {
+    const resp = await fetchImpl(buildFeedPageUrl(offset), {
       headers: {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        Range: `${offset}-${offset + FEED_PAGE_SIZE - 1}`,
+        'Range-Unit': 'items',
       },
     });
 
     if (!resp.ok) {
-      // Deliberately NOT returning 200 with an empty feed here — that would
-      // look to Merchant Center like "the catalog is now empty" and could
-      // remove every already-approved listing during a transient outage.
-      // A non-200 tells Merchant Center's fetcher to treat this run as
-      // failed and keep whatever it last successfully ingested.
-      res.status(502).send('Upstream product data temporarily unavailable.');
-      return;
+      throw new Error(`Supabase product query failed: ${resp.status}`);
     }
 
-    const products = await resp.json();
+    const page = await resp.json();
+    if (!Array.isArray(page)) {
+      throw new Error('Supabase product query returned a non-list response');
+    }
+    products.push(...page);
+    if (page.length < FEED_PAGE_SIZE) break;
+  }
+  return products;
+}
+
+// Node serverless handler (Vercel's default runtime for files under /api —
+// no framework, no extra dependencies, just the standard req/res shape).
+export default async function handler(req, res) {
+  try {
+    const products = await fetchFeedProducts();
     const xml = buildFeedXml(products);
 
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=900, stale-while-revalidate=3600');
     res.status(200).send(xml);
   } catch (err) {
+    // Do not return an empty feed during an upstream outage: Merchant Center
+    // should keep its last successful ingestion rather than remove listings.
     console.error('product-feed.xml generation failed:', err);
     res.status(502).send('Feed generation failed.');
   }
 }
 
 // Exported for the standalone test suite (not used by Vercel itself).
-export { buildFeedXml, escapeXml, conditionToFeedValue, BRAND_PAGE };
+export { buildFeedXml, escapeXml, conditionToFeedValue, BRAND_PAGE, buildFeedPageUrl, fetchFeedProducts };
