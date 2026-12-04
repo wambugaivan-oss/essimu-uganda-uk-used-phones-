@@ -1230,9 +1230,6 @@ const liveDeviceFallbackCases = [
   { brand: "LG", model: "LG OLED C Series 65 inch", category: "TV", condition: 'Brand New' },
   { brand: "LG", model: "LG OLED G Series 77 inch", category: "TV", condition: 'Brand New' },
   { brand: "LG", model: "LG QNED80 65 inch", category: "TV", condition: 'Brand New' },
-  { brand: "LG", model: "LG Smart LED 43 inch", category: "TV", condition: 'Brand New' },
-  { brand: "LG", model: "LG Smart LED 55 inch", category: "TV", condition: 'Brand New' },
-  { brand: "LG", model: "LG Smart LED 65 inch", category: "TV", condition: 'Brand New' },
   { brand: "LG", model: "LG UHD UR Series 55 inch", category: "TV", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Crystal UHD DU8000 43 inch", category: "TV", condition: 'Brand New' },
   { brand: "Samsung", model: "Samsung Crystal UHD DU8000 55 inch", category: "TV", condition: 'Brand New' },
@@ -1260,5 +1257,8 @@ for (const row of liveDeviceFallbackCases) {
 assert.equal(productImageFallback({ brand: 'Oraimo', model: 'Oraimo Party Speaker', category: 'Audio', condition: 'Brand New' }), null);
 assert.equal(productImageFallback({ brand: 'Hisense', model: 'Hisense Smart TV 55 inch', category: 'TV', condition: 'Brand New' }), null);
 assert.equal(productImageFallback({ brand: 'Hisense', model: 'Hisense Smart TV 65 inch', category: 'TV', condition: 'Brand New' }), null);
+assert.equal(productImageFallback({ brand: 'LG', model: 'LG Smart LED 43 inch', category: 'TV', condition: 'Brand New' }), null);
+assert.equal(productImageFallback({ brand: 'LG', model: 'LG Smart LED 55 inch', category: 'TV', condition: 'Brand New' }), null);
+assert.equal(productImageFallback({ brand: 'LG', model: 'LG Smart LED 65 inch', category: 'TV', condition: 'Brand New' }), null);
 
 console.log('Merchant feed and shared product-image regression tests passed.');
