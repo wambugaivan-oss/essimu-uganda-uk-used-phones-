@@ -237,6 +237,8 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Pova 6 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Spark 30 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Samsung Galaxy Tab S9 Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S25+ Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Pova 6 Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Pova 6 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S21 Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
