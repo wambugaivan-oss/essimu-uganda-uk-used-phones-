@@ -415,6 +415,15 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Redmi Note 13 Pro Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Redmi Note 13 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Redmi Note 14 Pro + Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 8 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 8 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 8 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 10 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 10 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 10 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 12 Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 12 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Reno 12 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
