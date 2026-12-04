@@ -38,6 +38,7 @@ const xml = buildFeedXml(rows);
 assert.equal((xml.match(/<item>/g) || []).length, 2, 'only the two valid phone rows should be emitted');
 assert.match(xml, /<g:id>10001<\/g:id>/, 'known exact-model fallback should be included');
 assert.match(xml, /<g:image_link>https:\/\/fdn2\.gsmarena\.com\/vv\/bigpic\/samsung-galaxy-s7-edge\.jpg<\/g:image_link>/, 'Samsung fallback image should be exact-model');
+assert.doesNotMatch(xml, /<g:identifier_exists>no<\/g:identifier_exists>/, 'do not falsely claim branded phones lack product identifiers');
 assert.match(xml, /<title>Oppo Reno17 Pro<\/title>/, 'brand should not be duplicated in title');
 assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive invented imagery');
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
