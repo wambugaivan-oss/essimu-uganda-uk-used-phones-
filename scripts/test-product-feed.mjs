@@ -305,6 +305,14 @@ const fallbackCases = [
   { brand: 'Samsung', model: 'EVO Plus microSD Card', storage: '256GB', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Portable SSD T7', storage: '500GB', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Samsung', model: 'Portable SSD T7', storage: '1TB', category: 'Accessory', condition: 'Brand New' }
+  { brand: 'Universal', model: 'iPhone 11 Pro Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Max Leather Wallet Flip Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Max Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Max Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Pro Max Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
