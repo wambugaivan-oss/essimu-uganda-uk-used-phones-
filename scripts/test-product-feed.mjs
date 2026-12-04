@@ -11,9 +11,16 @@ const fallbackSource = readFileSync(new URL('../lib/product-image-fallbacks.js',
 const accessoryStart = fallbackSource.indexOf('const ACCESSORY_IMAGE_FALLBACKS = {');
 const accessoryEnd = fallbackSource.indexOf('\nconst AUDIO_IMAGE_FALLBACKS', accessoryStart);
 const accessorySection = fallbackSource.slice(accessoryStart, accessoryEnd);
-const accessoryKeys = [...accessorySection.matchAll(/^\s{4}'([^']+)':/gm)].map(match => match[1]);
-assert.equal(new Set(accessoryKeys).size, accessoryKeys.length,
-  'accessory fallback maps must not contain duplicate keys');
+const accessoryBrands = [...accessorySection.matchAll(/^\s{2}([a-z0-9_]+): \{/gm)];
+for (let i = 0; i < accessoryBrands.length; i++) {
+  const brand = accessoryBrands[i][1];
+  const sectionStart = accessoryBrands[i].index;
+  const sectionEnd = i + 1 < accessoryBrands.length ? accessoryBrands[i + 1].index : accessorySection.length;
+  const brandSection = accessorySection.slice(sectionStart, sectionEnd);
+  const keys = [...brandSection.matchAll(/^\s{4}'([^']+)':/gm)].map(match => match[1]);
+  assert.equal(new Set(keys).size, keys.length,
+    `accessory fallback map for ${brand} must not contain duplicate keys`);
+}
 
 const rows = [
   {
