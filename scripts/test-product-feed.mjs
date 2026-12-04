@@ -372,6 +372,13 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy Z Fold5 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy Z Fold6 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy Z Fold7 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 11 Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 mini Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 12 mini Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 mini Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 mini Camera Lens Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'iPhone 13 mini Privacy Tempered Glass', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
