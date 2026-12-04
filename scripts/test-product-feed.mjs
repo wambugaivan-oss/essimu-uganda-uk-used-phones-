@@ -455,6 +455,12 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Galaxy S25 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S26 Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy S26+ Hydrogel Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S22+ Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S23+ Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24+ Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy S24+ Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Samsung Galaxy Tab S9 Tempered Glass', category: 'Accessory', condition: 'Brand New' },
 ];
 for (const row of fallbackCases) {
   assert.ok(productImageFallback(row), `expected a model-specific fallback for ${row.model}`);
