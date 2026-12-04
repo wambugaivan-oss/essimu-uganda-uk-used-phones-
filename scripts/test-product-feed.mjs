@@ -286,7 +286,6 @@ const fallbackCases = [
   { brand: 'Universal', model: 'Reno 8 Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Reno 8 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Redmi Note 14 Pro+ Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
-  { brand: 'Universal', model: 'Normal Tempered Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 12 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 13 Pro Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
