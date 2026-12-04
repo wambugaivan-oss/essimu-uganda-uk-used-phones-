@@ -38,6 +38,10 @@
   ],
   "rewrites": [
     {
+      "source": "/crawl-index.html",
+      "destination": "/api/crawl-index"
+    },
+    {
       "source": "/lg/",
       "destination": "/lg.html"
     },
