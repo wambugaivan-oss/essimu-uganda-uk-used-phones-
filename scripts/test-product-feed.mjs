@@ -72,6 +72,7 @@ const fallbackCases = [
   { brand: 'Samsung', model: 'Samsung Wireless Charger Duo', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A60 Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Galaxy A70 Silicone Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Galaxy A90 Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Camon 20 Tempered Glass Screen Protector', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Infinix', model: 'Infinix 18W Fast Charger', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Tecno', model: 'Tecno 45W Fast Charger', category: 'Accessory', condition: 'Brand New' },
