@@ -159,4 +159,28 @@ assert.equal(productImageFallback({
   category: 'TV', condition: 'Brand New'
 }), null, 'generic TV models must not receive a guessed image');
 
+
+// Laptop fallbacks are model-specific too; keep both conditions covered.
+const laptopFallbackCases = [
+  { brand: 'Acer', model: 'Acer Aspire 5 (i7 12th Gen)', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Apple', model: 'Apple MacBook Air M4', category: 'Laptop', condition: 'UK Used' },
+  { brand: 'Asus', model: 'Asus TUF Gaming F17 (RTX 4060)', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Dell', model: 'Dell Latitude 7420', category: 'Laptop', condition: 'UK Used' },
+  { brand: 'Dell', model: 'Dell Precision 5570', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'HP', model: 'HP EliteBook 840 G10', category: 'Laptop', condition: 'UK Used' },
+  { brand: 'Lenovo', model: 'Lenovo ThinkPad T480', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Microsoft', model: 'Microsoft Surface Pro 11', category: 'Laptop', condition: 'UK Used' },
+  { brand: 'Razer', model: 'Razer Blade 18', category: 'Laptop', condition: 'Brand New' },
+  { brand: 'Samsung', model: 'Samsung Galaxy Book4 Pro', category: 'Laptop', condition: 'UK Used' }
+];
+for (const row of laptopFallbackCases) {
+  assert.ok(productImageFallback(row), `expected a model-specific laptop fallback for ${row.model}`);
+}
+assert.equal(productImageFallback({
+  brand: 'Dell', model: 'Dell Unknown Notebook 17', category: 'Laptop', condition: 'Brand New'
+}), null, 'unmapped laptop models must not receive a guessed image');
+assert.equal(productImageFallback({
+  brand: 'Dell', model: 'Dell Latitude 7420', category: 'Laptop', condition: 'Refurbished'
+}), null, 'unsupported condition labels must not receive a fallback');
+
 console.log('Merchant feed and shared product-image regression tests passed.');
