@@ -85,6 +85,7 @@ const fallbackCases = [
   { brand: 'Universal', model: 'iPhone 16 Pro Max Silicone Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'iPhone 16 Pro Max Clear Shockproof Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Universal', model: 'Redmi Note 14 Pro+ Clear Case', category: 'Accessory', condition: 'Brand New' },
+  { brand: 'Universal', model: 'Pixel 9 Pro Clear Case', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Apple', model: 'iPhone Premium Glass', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Oraimo', model: 'Oraimo 20,000mAh', category: 'Accessory', condition: 'Brand New' },
   { brand: 'Oraimo', model: 'Slim 5000mAh Power Bank', category: 'Accessory', condition: 'Brand New' },
