@@ -1098,8 +1098,8 @@ function renderProductCard(product, index = 99) {
   const emoji = CATEGORY_EMOJI[product.category] || BRAND_EMOJI[product.brand] || '📦';
   const imageSrc = productImage(product);
   const imageHtml = imageSrc
-    ? `<img src="${imageSrc}" alt="${productImageAlt(product)}" title="${product.brand} ${product.model} at Essimu Uganda" loading="${imageLoading}" fetchpriority="${imagePriority}" decoding="async" width="640" height="640" sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 25vw" style="width:100%;height:100%;object-fit:contain;">`
-    : `<span class="prod-img-placeholder">${emoji}</span>`;
+    ? `<button class="prod-image-open" type="button" data-product-preview="${product.id}" aria-label="View ${product.brand} ${product.model} details"><img src="${imageSrc}" alt="${productImageAlt(product)}" title="Tap to view product details" loading="${imageLoading}" fetchpriority="${imagePriority}" decoding="async" width="640" height="640" sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 25vw"></button>`
+    : `<button class="prod-image-open prod-image-placeholder-open" type="button" data-product-preview="${product.id}" aria-label="View ${product.brand} ${product.model} details"><span class="prod-img-placeholder">${emoji}</span></button>`;
   const outOfStock = product.stock === 0;
   // Stable per-product anchor id, e.g. id="product-10088". This is what makes
   // /samsung.html#product-10088 a genuinely unique, deep-linkable URL for this
@@ -1110,7 +1110,7 @@ function renderProductCard(product, index = 99) {
   return `
     <div class="prod-card"${anchorId}>
       <span class="prod-card-badge ${badgeClass}">${product.condition}${outOfStock ? ' · Sold Out' : ''}</span>
-      <div class="prod-img-wrap">${imageHtml}</div>
+      <div class="prod-img-wrap">${imageHtml}<span class="prod-image-hint">Tap to view</span></div>
       <div class="prod-body">
         <div class="prod-series">${product.brand}</div>
         <div class="prod-name">${productLink(product)}</div>
@@ -1146,6 +1146,112 @@ function highlightProductFromHash() {
   }, 2400);
 }
 
+// Quick product preview shared by all category/listing pages. The image itself
+// opens the same kind of product summary used on the homepage; tapping its
+// image again opens a full-screen image viewer.
+function escapePreview(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function ensureProductPreview() {
+  if (document.getElementById('essimu-product-preview')) return;
+  const style = document.createElement('style');
+  style.id = 'essimu-product-preview-styles';
+  style.textContent = `
+    .prod-image-open{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:150px;padding:0;border:0;background:transparent;cursor:pointer}
+    .prod-image-open img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .18s ease}
+    .prod-image-open:focus-visible{outline:3px solid var(--blue,#4388ed);outline-offset:3px}
+    .prod-img-wrap{position:relative}
+    .prod-image-hint{position:absolute;right:8px;bottom:8px;padding:5px 8px;border-radius:20px;background:rgba(0,0,0,.68);color:#fff;font-size:.65rem;font-weight:700;pointer-events:none}
+    .prod-image-open:hover img{transform:scale(1.025)}
+    .essimu-preview-backdrop{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}
+    .essimu-preview-backdrop.is-open{display:flex}
+    .essimu-preview-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(900px,96vw);max-height:90vh;overflow:auto;background:var(--bg2,#f7f7fa);color:var(--text,#171717);border:1px solid var(--border2,#ddd);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+    .essimu-preview-visual{min-height:360px;display:flex;align-items:center;justify-content:center;padding:22px;background:var(--bg3,#eee);cursor:zoom-in}
+    .essimu-preview-visual img{width:100%;height:100%;max-height:520px;object-fit:contain}
+    .essimu-preview-info{padding:30px 26px;overflow:auto}
+    .essimu-preview-brand{font-size:.68rem;letter-spacing:2px;font-weight:800;color:var(--blue,#4388ed);text-transform:uppercase}
+    .essimu-preview-title{font-size:1.5rem;line-height:1.2;margin:8px 0 12px}
+    .essimu-preview-price{font-size:1.8rem;font-weight:850;color:var(--blue,#4388ed);margin:10px 0}
+    .essimu-preview-condition{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--surface,#eee);font-size:.75rem;font-weight:700}
+    .essimu-preview-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+    .essimu-preview-spec{padding:10px;border:1px solid var(--border,#ddd);border-radius:9px;background:var(--surface,#fff);min-width:0}
+    .essimu-preview-label{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--text3,#777);font-weight:800}
+    .essimu-preview-value{font-size:.82rem;font-weight:650;overflow-wrap:anywhere;margin-top:3px}
+    .essimu-preview-actions{display:grid;gap:9px}
+    .essimu-preview-actions a{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750}
+    .essimu-preview-wa{background:#20c768;color:white}
+    .essimu-preview-details{border:1px solid var(--border2,#ccc);color:var(--text,#222)}
+    .essimu-preview-close{position:absolute;z-index:2;top:12px;right:12px;width:34px;height:34px;border:1px solid var(--border2,#ccc);border-radius:50%;background:var(--bg2,#fff);color:var(--text,#222);font-size:20px;cursor:pointer}
+    .essimu-image-zoom{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.94);padding:16px}
+    .essimu-image-zoom.is-open{display:flex}
+    .essimu-image-zoom img{width:100%;height:100%;object-fit:contain}
+    .essimu-image-zoom button{position:absolute;top:16px;right:16px;border:1px solid #777;border-radius:30px;background:#222;color:white;padding:9px 14px}
+    @media(max-width:650px){.essimu-preview-backdrop{padding:10px}.essimu-preview-card{grid-template-columns:1fr;max-height:92vh;width:min(560px,96vw)}.essimu-preview-visual{min-height:210px;height:30vh;padding:12px}.essimu-preview-visual img{max-height:30vh}.essimu-preview-info{padding:18px}.essimu-preview-title{font-size:1.25rem}.essimu-preview-price{font-size:1.55rem}}
+  `;
+  document.head.appendChild(style);
+  const backdrop = document.createElement('div');
+  backdrop.id = 'essimu-product-preview';
+  backdrop.className = 'essimu-preview-backdrop';
+  backdrop.innerHTML = '<section class="essimu-preview-card" role="dialog" aria-modal="true" aria-label="Product preview"><button class="essimu-preview-close" type="button" aria-label="Close">×</button><button class="essimu-preview-visual" type="button" aria-label="Enlarge product image"><img alt=""></button><div class="essimu-preview-info"><div class="essimu-preview-brand"></div><h2 class="essimu-preview-title"></h2><span class="essimu-preview-condition"></span><div class="essimu-preview-price"></div><div class="essimu-preview-specs"></div><div class="essimu-preview-actions"></div></div></section>';
+  document.body.appendChild(backdrop);
+  const zoom = document.createElement('div');
+  zoom.id = 'essimu-product-image-zoom';
+  zoom.className = 'essimu-image-zoom';
+  zoom.innerHTML = '<button type="button">Close ✕</button><img alt="Enlarged product image">';
+  document.body.appendChild(zoom);
+
+  let activeProduct = null;
+  function closePreview(){backdrop.classList.remove('is-open');document.body.style.overflow='';}
+  function openZoom(){
+    const img=zoom.querySelector('img');
+    const source=backdrop.querySelector('.essimu-preview-visual img').src;
+    if(!source)return;
+    img.src=source;img.alt=backdrop.querySelector('.essimu-preview-visual img').alt;
+    zoom.classList.add('is-open');
+  }
+  function openPreview(product){
+    activeProduct=product;
+    const img=backdrop.querySelector('.essimu-preview-visual img');
+    const visual=backdrop.querySelector('.essimu-preview-visual');
+    const source=productImage(product);
+    img.src=source||'';img.alt=productImageAlt(product);
+    visual.style.display=source?'flex':'none';
+    backdrop.querySelector('.essimu-preview-brand').textContent=product.brand||'Essimu Uganda';
+    backdrop.querySelector('.essimu-preview-title').textContent=[product.brand,product.model].filter(Boolean).join(' ');
+    backdrop.querySelector('.essimu-preview-condition').textContent=product.condition||'Condition to be confirmed';
+    backdrop.querySelector('.essimu-preview-price').textContent=fmtPriceRange(product);
+    const specs=[
+      ['Storage',product.storage],['RAM',product.ram],['Colour',product.colour],
+      ['Series',product.series],['Details',product.specs],['Availability',Number(product.stock)>0?'In stock':'Out of stock']
+    ].filter(x=>x[1]!==null&&x[1]!==undefined&&String(x[1]).trim()!=='');
+    backdrop.querySelector('.essimu-preview-specs').innerHTML=specs.map(x=>'<div class="essimu-preview-spec"><div class="essimu-preview-label">'+escapePreview(x[0])+'</div><div class="essimu-preview-value">'+escapePreview(x[1])+'</div></div>').join('');
+    const detailsPath=window.EssimuCatalogue&&window.EssimuCatalogue.productPath
+      ? window.EssimuCatalogue.productPath({title:[product.brand,product.model].filter(Boolean).join(' '),storage:product.storage||'',cond:product.condition||'',id:product.id})
+      : '#product-'+product.id;
+    const sold=Number(product.stock)===0;
+    const wa=buildWhatsAppLink(product);
+    backdrop.querySelector('.essimu-preview-actions').innerHTML=
+      '<a class="essimu-preview-wa" href="'+escapePreview(wa)+'" target="_blank" rel="noopener" '+(sold?'aria-disabled="true" style="opacity:.5;pointer-events:none"':'')+'>'+(sold?'Sold Out':'Order on WhatsApp')+'</a>'+
+      '<a class="essimu-preview-details" href="'+escapePreview(detailsPath)+'">Full details and photos →</a>';
+    backdrop.classList.add('is-open');document.body.style.overflow='hidden';
+  }
+  backdrop.addEventListener('click',event=>{
+    if(event.target===backdrop||event.target.closest('.essimu-preview-close'))closePreview();
+    else if(event.target.closest('.essimu-preview-visual'))openZoom();
+  });
+  zoom.addEventListener('click',event=>{if(event.target===zoom||event.target.tagName==='BUTTON')zoom.classList.remove('is-open');});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){zoom.classList.remove('is-open');closePreview();}});
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-product-preview]');
+    if(!trigger)return;
+    const product=(window.__essimuListingProducts||[]).find(p=>String(p.id)===String(trigger.getAttribute('data-product-preview')));
+    if(product)openPreview(product);
+  });
+}
+
 // Renders a full grid into the given container element.
 export function renderProductGrid(containerEl, products) {
   if (!containerEl) return;
@@ -1154,6 +1260,8 @@ export function renderProductGrid(containerEl, products) {
     return;
   }
   containerEl.innerHTML = products.map((product, index) => renderProductCard(product, index)).join('');
+  window.__essimuListingProducts = products;
+  ensureProductPreview();
   highlightProductFromHash();
 }
 
