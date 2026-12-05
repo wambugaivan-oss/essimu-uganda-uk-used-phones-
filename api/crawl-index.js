@@ -78,8 +78,10 @@ function landing(products, repairs, blogs) {
   const body = '<main><h1>Explore the Essimu Uganda website</h1>' +
     '<p>Browse our complete product catalogue, repair price pages and published guides. Every link below is a normal HTML link to a live page.</p>' +
     '<div class="grid">' + groups.map(g => '<section><h2>' + esc(g[1]) + '</h2><p>' + g[2] + ' pages</p><p class="muted">' + esc(g[3]) + '</p><p><a href="/crawl-index.html?type=' + g[0] + '&amp;page=1">Browse ' + esc(g[1].toLowerCase()) + ' →</a></p></section>').join('') +
-    '</div><h2>Shop and services</h2><ul><li><a href="/samsung.html">Samsung phones</a></li><li><a href="/iphone.html">iPhones</a></li><li><a href="/accessories.html">Accessories</a></li><li><a href="/laptops.html">Laptops</a></li><li><a href="/repair.html">Repair price guide</a></li><li><a href="/blog.html">Blog home</a></li></ul></main>';
-  return shell('Website directory', 'A crawlable directory of all Essimu Uganda product, repair and blog pages.', SITE + '/crawl-index.html', body);
+    '</div><h2>Shop and services</h2><ul><li><a href="/samsung.html">Samsung phones</a></li><li><a href="/iphone.html">iPhones</a></li><li><a href="/accessories.html">Accessories</a></li><li><a href="/laptops.html">Laptops</a></li><li><a href="/repair.html">Repair price guide</a></li><li><a href="/blog.html">Blog home</a></li></ul>' +
+    '<section><h2>About this catalogue</h2><p>Esimu Uganda is a Kampala-based phone and technology shop. The catalogue includes brand-new and UK-used smartphones, laptops, tablets, TVs, smartwatches, audio products and accessories. Product pages show the model details, condition and listed price recorded for each item. Stock can change, so customers should confirm the exact unit and current availability before ordering.</p>' +
+    '<p>Repair directories organise screen, battery, charging and other service prices by brand and model. The blog contains practical phone and laptop buying guides, device-care advice and information for customers in Uganda. Use the product or service page to check details, then contact Essimu Uganda through WhatsApp or by phone if you need a current quote.</p></section></main>';
+  return shell('Website directory', 'Browse Essimu Uganda product listings, phone and gadget repair prices, and practical buying guides for customers in Kampala and across Uganda.', SITE + '/crawl-index.html', body);
 }
 
 async function handler(req, res) {
