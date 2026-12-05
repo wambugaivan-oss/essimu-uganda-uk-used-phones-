@@ -121,6 +121,21 @@ async function getJson(path) {
   return response.json();
 }
 
+function seoArticleTitle(post) {
+  const preferred = {
+    'best-budget-phones-kampala': 'Best Budget Phones in Kampala | Essimu',
+    'spot-genuine-uk-used-phone': 'How to Spot a Genuine UK Used Phone | Essimu',
+    'uk-used-vs-brand-new': 'UK Used vs Brand New Phones in Uganda | Essimu'
+  };
+  if (preferred[post.slug]) return preferred[post.slug];
+  const suffix = ' | Essimu';
+  const maxBase = 60 - suffix.length;
+  const raw = String(post.title || '').trim();
+  if (raw.length <= maxBase) return raw + suffix;
+  const shortened = raw.slice(0, maxBase).replace(/\\s+\\S*$/, '').trim();
+  return (shortened || raw.slice(0, maxBase)) + suffix;
+}
+
 function articlePage(post, related) {
   const url = SITE + '/blog/' + post.slug;
   const [g1, g2] = colours(post.tag);
@@ -170,7 +185,7 @@ function articlePage(post, related) {
     'var cur=null;l.forEach(function(x){var h=document.getElementById(x.getAttribute("href").slice(1));if(h&&h.getBoundingClientRect().top<140)cur=x;x.classList.remove("on")});if(cur)cur.classList.add("on")}' +
     'addEventListener("scroll",f,{passive:true});f()})();</script>';
 
-  return layout({ title: post.title + ' | Essimu Uganda Blog', description, canonical: url, robots: 'index, follow', ogType: 'article',
+  return layout({ title: seoArticleTitle(post), description, canonical: url, robots: 'index, follow', ogType: 'article',
     body: html, schema: { '@context': 'https://schema.org', '@graph': graph }, extraStyle: EXTRA });
 }
 
