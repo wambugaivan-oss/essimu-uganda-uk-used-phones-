@@ -56,16 +56,20 @@ function conditionUrl(p) {
 }
 
 function pageTitle(p) {
-  // Accessories are all sold new, so "Brand New" would only add noise to their titles.
+  // Keep the product identity and condition while staying within a concise search title.
   const detail = [p.title, p.storage, p.category === 'Accessory' ? '' : p.cond].filter(Boolean).join(' ');
-  return detail + ' Price in Uganda | Essimu Uganda';
+  const suffix = ' Price Uganda | Essimu';
+  const maxBase = 60 - suffix.length;
+  const shortened = detail.length > maxBase
+    ? detail.slice(0, maxBase).replace(/\s+\S*$/, '').trim()
+    : detail;
+  return (shortened || detail.slice(0, maxBase)) + suffix;
 }
 
 function metaDescription(p) {
   const what = [p.title, p.storage].filter(Boolean).join(' ') + (p.cond ? ' (' + p.cond + ')' : '');
   const price = p.priceMax ? 'from ' + formatUGX(p.price) : formatUGX(p.price);
-  return 'Buy ' + what + ' in Kampala, Uganda — ' + price + '. Contact Essimu Uganda to confirm current stock, ' +
-    'the exact unit details, included items and applicable warranty before ordering. WhatsApp 0756 922 058.';
+  return 'Buy ' + what + ' in Uganda, ' + price + '. Confirm stock, unit details and warranty with Essimu on WhatsApp: 0756 922 058.';
 }
 
 function productSummary(p) {
