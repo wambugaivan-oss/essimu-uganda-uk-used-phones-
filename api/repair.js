@@ -140,7 +140,7 @@ function modelPage(m) {
     '<section class="pp-sec"><div class="pp-links"><a href="' + hubPath(m.brand) + '">All ' + esc(brandLabel) + ' repairs</a><a href="/repair.html">Full repair price guide</a><a href="/uk-used.html">UK used phones</a><a href="/brand-new.html">Brand new phones</a></div></section>\n</main>';
 
   return layout({
-    title: m.name + ' Repair Price in Uganda — ' + (screen ? 'Screen from ' + fmt(screen.pr) : 'Price List') + ' | Essimu Uganda',
+    title: m.name.replace(/^Samsung Galaxy /i, 'Galaxy ').replace(/^Google Pixel /i, 'Pixel ') + ' Repair Prices Uganda | Essimu',
     description: m.name + ' repair in Kampala: ' + (screen ? 'screen replacement from ' + fmt(screen.pr) + ', ' : '') + parts.length +
       ' repairs priced. Free diagnosis, 3-month repair warranty. Book on WhatsApp 0756 922 058.',
     canonical: url, robots: 'index, follow', ogType: 'website', body, schema, extraStyle: EXTRA_STYLE
@@ -164,8 +164,8 @@ function hubPage(brand) {
     '<section class="pp-sec"><div class="pp-links"><a href="/repair.html">Full repair price guide</a></div></section>\n</main>';
   const schema = { '@context': 'https://schema.org', '@graph': [crumbsSchema(crumbs, url)] };
   return layout({
-    title: title + ' Repair Prices in Uganda — ' + list.length + ' Models | Essimu Uganda',
-    description: title + ' repair prices in Kampala for ' + list.length + ' models: screens, batteries, charging ports and more. Free diagnosis and 3-month repair warranty at Essimu Uganda.',
+    title: title + ' Repair Prices Uganda | Essimu',
+    description: title + ' repair prices in Kampala for ' + list.length + ' models. Screen, battery and charging-port repairs with a 3-month warranty at Essimu Uganda.',
     canonical: url, robots: 'index, follow', ogType: 'website', body, schema, extraStyle: EXTRA_STYLE
   });
 }
@@ -199,7 +199,7 @@ function summaryPage(type) {
     provider: { '@type': 'Store', name: 'Essimu Uganda', url: SITE + '/', telephone: '+256756922058' }, areaServed: { '@type': 'City', name: 'Kampala' } };
   return layout({
     title: title + ' Repair Prices in Uganda | Essimu Uganda',
-    description: title + ' repair in Kampala: ' + list.slice(0, 4).map(r => r.name.toLowerCase()).join(', ') + ' and more, with price ranges. Free diagnosis and 3-month repair warranty at Essimu Uganda.',
+    description: title + ' repair prices in Kampala: screens, batteries, charging ports and more. Free diagnosis and a 3-month repair warranty at Essimu Uganda.',
     canonical: url, robots: 'index, follow', ogType: 'website', body,
     schema: { '@context': 'https://schema.org', '@graph': [service, crumbsSchema(crumbs, url)] }, extraStyle: EXTRA_STYLE });
 }

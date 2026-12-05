@@ -17,6 +17,7 @@
 
 // Side-effect import: defines window.EssimuCatalogue (product page addresses).
 import './catalogue.js';
+import { supabase } from './supabase.js';
 
 const WHATSAPP_NUMBER = '256756922058';
 
@@ -1098,8 +1099,8 @@ function renderProductCard(product, index = 99) {
   const emoji = CATEGORY_EMOJI[product.category] || BRAND_EMOJI[product.brand] || '📦';
   const imageSrc = productImage(product);
   const imageHtml = imageSrc
-    ? `<img src="${imageSrc}" alt="${productImageAlt(product)}" title="${product.brand} ${product.model} at Essimu Uganda" loading="${imageLoading}" fetchpriority="${imagePriority}" decoding="async" width="640" height="640" sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 25vw" style="width:100%;height:100%;object-fit:contain;">`
-    : `<span class="prod-img-placeholder">${emoji}</span>`;
+    ? `<button class="prod-image-open" type="button" data-product-preview="${product.id}" aria-label="View ${product.brand} ${product.model} details"><img src="${imageSrc}" alt="${productImageAlt(product)}" title="Tap to view product details" loading="${imageLoading}" fetchpriority="${imagePriority}" decoding="async" width="640" height="640" sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 25vw"></button>`
+    : `<button class="prod-image-open prod-image-placeholder-open" type="button" data-product-preview="${product.id}" aria-label="View ${product.brand} ${product.model} details"><span class="prod-img-placeholder">${emoji}</span></button>`;
   const outOfStock = product.stock === 0;
   // Stable per-product anchor id, e.g. id="product-10088". This is what makes
   // /samsung.html#product-10088 a genuinely unique, deep-linkable URL for this
@@ -1110,7 +1111,7 @@ function renderProductCard(product, index = 99) {
   return `
     <div class="prod-card"${anchorId}>
       <span class="prod-card-badge ${badgeClass}">${product.condition}${outOfStock ? ' · Sold Out' : ''}</span>
-      <div class="prod-img-wrap">${imageHtml}</div>
+      <div class="prod-img-wrap">${imageHtml}<span class="prod-image-hint">Tap to view</span></div>
       <div class="prod-body">
         <div class="prod-series">${product.brand}</div>
         <div class="prod-name">${productLink(product)}</div>
@@ -1146,6 +1147,182 @@ function highlightProductFromHash() {
   }, 2400);
 }
 
+// Quick product preview shared by all category/listing pages. The image itself
+// opens the same kind of product summary used on the homepage; tapping its
+// image again opens a full-screen image viewer.
+function escapePreview(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function ensureProductPreview() {
+  if (document.getElementById('essimu-product-preview')) return;
+  const style = document.createElement('style');
+  style.id = 'essimu-product-preview-styles';
+  style.textContent = `
+    .prod-image-open{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:150px;padding:0;border:0;background:transparent;cursor:pointer}
+    .prod-image-open img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .18s ease}
+    .prod-image-open:focus-visible{outline:3px solid var(--blue,#4388ed);outline-offset:3px}
+    .prod-img-wrap{position:relative}
+    .prod-image-hint{position:absolute;right:8px;bottom:8px;padding:5px 8px;border-radius:20px;background:rgba(0,0,0,.68);color:#fff;font-size:.65rem;font-weight:700;pointer-events:none}
+    .prod-image-open:hover img{transform:scale(1.025)}
+    .essimu-preview-backdrop{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}
+    .essimu-preview-backdrop.is-open{display:flex}
+    .essimu-preview-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(900px,96vw);max-height:90vh;overflow:auto;background:var(--bg2,#f7f7fa);color:var(--text,#171717);border:1px solid var(--border2,#ddd);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+    .essimu-preview-visual{min-height:360px;display:flex;align-items:center;justify-content:center;padding:22px;background:var(--bg3,#eee);cursor:zoom-in}
+    .essimu-preview-visual img{width:100%;height:100%;max-height:520px;object-fit:contain}
+    .essimu-preview-info{padding:30px 26px;overflow:auto}
+    .essimu-preview-brand{font-size:.68rem;letter-spacing:2px;font-weight:800;color:var(--blue,#4388ed);text-transform:uppercase}
+    .essimu-preview-title{font-size:1.5rem;line-height:1.2;margin:8px 0 12px}
+    .essimu-preview-price{font-size:1.8rem;font-weight:850;color:var(--blue,#4388ed);margin:10px 0}
+    .essimu-preview-condition{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--surface,#eee);font-size:.75rem;font-weight:700}
+    .essimu-preview-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+    .essimu-preview-spec{padding:10px;border:1px solid var(--border,#ddd);border-radius:9px;background:var(--surface,#fff);min-width:0}
+    .essimu-preview-label{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--text3,#777);font-weight:800}
+    .essimu-preview-value{font-size:.82rem;font-weight:650;overflow-wrap:anywhere;margin-top:3px}
+    .essimu-feedback{margin:18px 0 16px;padding:14px;border:1px solid var(--border2,#ddd);border-radius:12px;background:var(--surface,#fff)}
+    .essimu-feedback-heading{font-weight:800;margin-bottom:4px}
+    .essimu-feedback-summary{font-size:.78rem;color:var(--text3,#777);margin-bottom:10px}
+    .essimu-feedback-stars{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    .essimu-feedback-star{border:0;background:transparent;color:#b7b7bf;font-size:1.8rem;line-height:1;padding:2px;cursor:pointer}
+    .essimu-feedback-star.is-selected{color:#e5a000}
+    .essimu-feedback-star:focus-visible{outline:2px solid var(--blue,#4388ed);border-radius:5px}
+    .essimu-feedback-label{font-size:.8rem;font-weight:750;min-height:1.2em}
+    .essimu-feedback input,.essimu-feedback textarea{display:block;width:100%;margin-top:9px;padding:10px;border:1px solid var(--border2,#ccc);border-radius:8px;background:var(--bg2,#fff);color:inherit;font:inherit;font-size:.85rem}
+    .essimu-feedback textarea{min-height:68px;resize:vertical}
+    .essimu-feedback-submit{width:100%;margin-top:10px;padding:11px;border:0;border-radius:8px;background:var(--blue,#3478e5);color:white;font-weight:800}
+    .essimu-feedback-note,.essimu-feedback-status{font-size:.72rem;color:var(--text3,#777);margin-top:8px}
+    .essimu-feedback-status{font-weight:700}
+    .essimu-preview-actions{display:grid;gap:9px}
+    .essimu-preview-actions a{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750}
+    .essimu-preview-wa{background:#20c768;color:white}
+    .essimu-preview-details{border:1px solid var(--border2,#ccc);color:var(--text,#222)}
+    .essimu-preview-close{position:absolute;z-index:2;top:12px;right:12px;width:34px;height:34px;border:1px solid var(--border2,#ccc);border-radius:50%;background:var(--bg2,#fff);color:var(--text,#222);font-size:20px;cursor:pointer}
+    .essimu-image-zoom{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.94);padding:16px}
+    .essimu-image-zoom.is-open{display:flex}
+    .essimu-image-zoom img{width:100%;height:100%;object-fit:contain}
+    .essimu-image-zoom button{position:absolute;top:16px;right:16px;border:1px solid #777;border-radius:30px;background:#222;color:white;padding:9px 14px}
+    @media(max-width:650px){.essimu-preview-backdrop{padding:10px}.essimu-preview-card{grid-template-columns:1fr;max-height:92vh;width:min(560px,96vw)}.essimu-preview-visual{min-height:210px;height:30vh;padding:12px}.essimu-preview-visual img{max-height:30vh}.essimu-preview-info{padding:18px}.essimu-preview-title{font-size:1.25rem}.essimu-preview-price{font-size:1.55rem}}
+  `;
+  document.head.appendChild(style);
+  const backdrop = document.createElement('div');
+  backdrop.id = 'essimu-product-preview';
+  backdrop.className = 'essimu-preview-backdrop';
+  backdrop.innerHTML = '<section class="essimu-preview-card" role="dialog" aria-modal="true" aria-label="Product preview"><button class="essimu-preview-close" type="button" aria-label="Close">×</button><button class="essimu-preview-visual" type="button" aria-label="Enlarge product image"><img alt=""></button><div class="essimu-preview-info"><div class="essimu-preview-brand"></div><h2 class="essimu-preview-title"></h2><span class="essimu-preview-condition"></span><div class="essimu-preview-price"></div><div class="essimu-preview-specs"></div><section class="essimu-feedback" aria-label="Rate this product"><div class="essimu-feedback-heading">Rate this product</div><div class="essimu-feedback-summary" data-feedback-summary>Loading customer ratings…</div><div class="essimu-feedback-stars" role="group" aria-label="Choose a rating"><button type="button" class="essimu-feedback-star" data-rating="1" aria-label="1 star">★</button><button type="button" class="essimu-feedback-star" data-rating="2" aria-label="2 stars">★</button><button type="button" class="essimu-feedback-star" data-rating="3" aria-label="3 stars">★</button><button type="button" class="essimu-feedback-star" data-rating="4" aria-label="4 stars">★</button><button type="button" class="essimu-feedback-star" data-rating="5" aria-label="5 stars">★</button></div><div class="essimu-feedback-label" data-feedback-label>Tap a star to rate</div><input type="text" maxlength="80" data-feedback-name placeholder="Your name (optional)"><textarea maxlength="2000" data-feedback-text placeholder="Write a comment (optional)"></textarea><button type="button" class="essimu-feedback-submit" data-feedback-submit>Send rating</button><div class="essimu-feedback-note">You can rate this product even if you have not purchased it. General ratings are not marked as verified purchases.</div><div class="essimu-feedback-status" role="status" data-feedback-status></div></section><div class="essimu-preview-actions"></div></div></section>';
+  document.body.appendChild(backdrop);
+  const zoom = document.createElement('div');
+  zoom.id = 'essimu-product-image-zoom';
+  zoom.className = 'essimu-image-zoom';
+  zoom.innerHTML = '<button type="button">Close ✕</button><img alt="Enlarged product image">';
+  document.body.appendChild(zoom);
+
+  let activeProduct = null;
+  function closePreview(){backdrop.classList.remove('is-open');document.body.style.overflow='';}
+  function openZoom(){
+    const img=zoom.querySelector('img');
+    const source=backdrop.querySelector('.essimu-preview-visual img').src;
+    if(!source)return;
+    img.src=source;img.alt=backdrop.querySelector('.essimu-preview-visual img').alt;
+    zoom.classList.add('is-open');
+  }
+  function openPreview(product){
+    activeProduct=product;
+    const img=backdrop.querySelector('.essimu-preview-visual img');
+    const visual=backdrop.querySelector('.essimu-preview-visual');
+    const source=productImage(product);
+    img.src=source||'';img.alt=productImageAlt(product);
+    visual.style.display=source?'flex':'none';
+    backdrop.querySelector('.essimu-preview-brand').textContent=product.brand||'Essimu Uganda';
+    backdrop.querySelector('.essimu-preview-title').textContent=[product.brand,product.model].filter(Boolean).join(' ');
+    backdrop.querySelector('.essimu-preview-condition').textContent=product.condition||'Condition to be confirmed';
+    backdrop.querySelector('.essimu-preview-price').textContent=fmtPriceRange(product);
+    const specs=[
+      ['Storage',product.storage],['RAM',product.ram],['Colour',product.colour],
+      ['Series',product.series],['Details',product.specs],['Availability',Number(product.stock)>0?'In stock':'Out of stock']
+    ].filter(x=>x[1]!==null&&x[1]!==undefined&&String(x[1]).trim()!=='');
+    backdrop.querySelector('.essimu-preview-specs').innerHTML=specs.map(x=>'<div class="essimu-preview-spec"><div class="essimu-preview-label">'+escapePreview(x[0])+'</div><div class="essimu-preview-value">'+escapePreview(x[1])+'</div></div>').join('');
+    const detailsPath=window.EssimuCatalogue&&window.EssimuCatalogue.productPath
+      ? window.EssimuCatalogue.productPath({title:[product.brand,product.model].filter(Boolean).join(' '),storage:product.storage||'',cond:product.condition||'',id:product.id})
+      : '#product-'+product.id;
+    const sold=Number(product.stock)===0;
+    const wa=buildWhatsAppLink(product);
+    backdrop.querySelector('.essimu-preview-actions').innerHTML=
+      '<a class="essimu-preview-wa" href="'+escapePreview(wa)+'" target="_blank" rel="noopener" '+(sold?'aria-disabled="true" style="opacity:.5;pointer-events:none"':'')+'>'+(sold?'Sold Out':'Order on WhatsApp')+'</a>'+
+      '<a class="essimu-preview-details" href="'+escapePreview(detailsPath)+'">Full details and photos →</a>';
+    backdrop.querySelectorAll('[data-rating]').forEach(b=>{b.classList.remove('is-selected');b.setAttribute('aria-pressed','false');});
+    backdrop.dataset.productId=String(product.id);
+    backdrop.dataset.selectedRating='';
+    backdrop.querySelector('[data-feedback-label]').textContent='Tap a star to rate';
+    backdrop.querySelector('[data-feedback-status]').textContent='';
+    backdrop.querySelector('[data-feedback-name]').value='';
+    backdrop.querySelector('[data-feedback-text]').value='';
+    backdrop.querySelector('[data-feedback-submit]').disabled=false;
+    backdrop.querySelector('[data-feedback-submit]').textContent='Send rating';
+    loadProductFeedback(product.id);
+    backdrop.classList.add('is-open');document.body.style.overflow='hidden';
+  }
+  const ratingLabels={1:'Not for me',2:'Fair',3:'Good',4:'Very good',5:'Loved it'};
+  async function loadProductFeedback(productId){
+    const summary=backdrop.querySelector('[data-feedback-summary]');
+    try{
+      const {data,error}=await supabase.from('product_reviews').select('rating').eq('product_id',productId).eq('status','approved').limit(200);
+      if(error)throw error;
+      if(!data||!data.length){summary.textContent='No ratings yet. Be the first to share your opinion.';return;}
+      const avg=data.reduce((sum,r)=>sum+Number(r.rating||0),0)/data.length;
+      summary.textContent=avg.toFixed(1)+' / 5 · '+data.length+' approved rating'+(data.length===1?'':'s');
+    }catch(error){summary.textContent='Share your rating with Essimu Uganda.';}
+  }
+  backdrop.addEventListener('click',async event=>{
+    const star=event.target.closest('[data-rating]');
+    if(star){
+      const rating=Number(star.dataset.rating);
+      backdrop.dataset.selectedRating=String(rating);
+      backdrop.querySelectorAll('[data-rating]').forEach(b=>{
+        const selected=Number(b.dataset.rating)<=rating;
+        b.classList.toggle('is-selected',selected);
+        b.setAttribute('aria-pressed',selected?'true':'false');
+      });
+      backdrop.querySelector('[data-feedback-label]').textContent=ratingLabels[rating];
+      return;
+    }
+    const submit=event.target.closest('[data-feedback-submit]');
+    if(submit){
+      const productId=Number(backdrop.dataset.productId);
+      const rating=Number(backdrop.dataset.selectedRating);
+      const status=backdrop.querySelector('[data-feedback-status]');
+      if(!rating){status.textContent='Please choose a star rating first.';return;}
+      submit.disabled=true;submit.textContent='Sending…';status.textContent='';
+      const {error}=await supabase.rpc('submit_essimu_public_product_feedback',{
+        p_product_id:productId,
+        p_reviewer_name:backdrop.querySelector('[data-feedback-name]').value.trim(),
+        p_rating:rating,
+        p_review_text:backdrop.querySelector('[data-feedback-text]').value.trim()
+      });
+      submit.disabled=false;submit.textContent='Send rating';
+      if(error){status.textContent=error.message||'Could not send your rating. Please try again.';return;}
+      status.textContent='Thank you! Your rating has been received and will appear after approval.';
+      backdrop.querySelectorAll('[data-rating]').forEach(b=>{b.classList.remove('is-selected');b.setAttribute('aria-pressed','false');});
+      backdrop.dataset.selectedRating='';
+      backdrop.querySelector('[data-feedback-label]').textContent='Tap a star to rate';
+      backdrop.querySelector('[data-feedback-name]').value='';
+      backdrop.querySelector('[data-feedback-text]').value='';
+    }
+  });
+  backdrop.addEventListener('click',event=>{
+    if(event.target===backdrop||event.target.closest('.essimu-preview-close'))closePreview();
+    else if(event.target.closest('.essimu-preview-visual'))openZoom();
+  });
+  zoom.addEventListener('click',event=>{if(event.target===zoom||event.target.tagName==='BUTTON')zoom.classList.remove('is-open');});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){zoom.classList.remove('is-open');closePreview();}});
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-product-preview]');
+    if(!trigger)return;
+    const product=(window.__essimuListingProducts||[]).find(p=>String(p.id)===String(trigger.getAttribute('data-product-preview')));
+    if(product)openPreview(product);
+  });
+}
+
 // Renders a full grid into the given container element.
 export function renderProductGrid(containerEl, products) {
   if (!containerEl) return;
@@ -1154,6 +1331,8 @@ export function renderProductGrid(containerEl, products) {
     return;
   }
   containerEl.innerHTML = products.map((product, index) => renderProductCard(product, index)).join('');
+  window.__essimuListingProducts = products;
+  ensureProductPreview();
   highlightProductFromHash();
 }
 

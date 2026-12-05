@@ -122,6 +122,8 @@ tbody tr:hover{background:var(--surface2);}
       <button class="tab-btn active" data-tab="products">Products</button>
       <button class="tab-btn" data-tab="blog">Blog</button>
       <button class="tab-btn" data-tab="requests">Swaps &amp; Top-Ups <span id="reqNewCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
+      <button class="tab-btn" data-tab="sales">Sales</button>
+      <button class="tab-btn" data-tab="reviews">Product Reviews</button>
     </div>
 
     <!-- ============ PRODUCTS TAB ============ -->
@@ -157,6 +159,41 @@ tbody tr:hover{background:var(--surface2);}
       <div id="blogTableWrap">
         <div class="loading">Loading posts…</div>
       </div>
+    </div>
+
+    <!-- ============ SALES TAB ============ -->
+    <div class="tab-panel" id="tab-sales">
+      <div class="req-card">
+        <h2 style="margin-bottom:12px;">Record a completed sale</h2>
+        <div class="form-row">
+          <input id="saleCustomer" placeholder="Customer name (optional)">
+          <input id="saleWhatsApp" placeholder="WhatsApp number (optional)">
+        </div>
+        <div class="form-row">
+          <select id="saleChannel"><option value="walk_in">Walk-in</option><option value="whatsapp">WhatsApp</option><option value="website">Website</option></select>
+          <select id="salePayment"><option value="">Payment method (optional)</option><option value="cash">Cash</option><option value="mtn_momo">MTN Mobile Money</option><option value="airtel_money">Airtel Money</option><option value="bank_transfer">Bank transfer</option><option value="card">Card</option><option value="other">Other</option></select>
+        </div>
+        <div id="saleItemRows"></div>
+        <div class="toolbar" style="margin:12px 0 0;">
+          <button class="btn-outline" type="button" id="addSaleItemBtn">+ Add another product</button>
+          <button class="btn-green" type="button" id="saveSaleBtn">Record sale &amp; reduce stock</button>
+        </div>
+        <textarea id="saleNotes" rows="2" placeholder="Optional sale notes"></textarea>
+        <div id="saleFeedback" class="field-hint" style="margin-top:10px;"></div>
+      </div>
+      <div class="toolbar">
+        <strong>Recent sales</strong><button class="btn-outline" id="salesRefreshBtn">Refresh</button>
+      </div>
+      <div id="salesWrap"><div class="loading">Loading sales…</div></div>
+    </div>
+
+    <!-- ============ PRODUCT REVIEWS TAB ============ -->
+    <div class="tab-panel" id="tab-reviews">
+      <div class="toolbar">
+        <select id="reviewStatusFilter"><option value="pending">Pending approval</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="">All reviews</option></select>
+        <button class="btn-outline" id="reviewsRefreshBtn">Refresh</button>
+      </div>
+      <div id="reviewsWrap"><div class="loading">Loading reviews…</div></div>
     </div>
 
     <!-- ============ SWAP & TOP-UP REQUESTS TAB ============ -->
@@ -868,6 +905,101 @@ window.deletePost = async (id) => {
   if (error) { alert('Error: ' + error.message); return; }
   loadPosts();
 };
+
+
+/* ============================================================
+   SALES + VERIFIED PRODUCT REVIEWS
+   Sale creation runs in one database transaction. The database
+   validates stock, records line items and decrements inventory.
+   ============================================================ */
+const saleItemRows = document.getElementById('saleItemRows');
+function addSaleItemRow() {
+  const row = document.createElement('div');
+  row.className = 'form-row sale-item-row';
+  const opts = ALL_PRODUCTS.filter(p => p.active).map(p =>
+    '<option value="' + reqEsc(p.id) + '" data-price="' + reqEsc(p.price) + '">' +
+    reqEsc(p.brand + ' ' + p.model + (p.storage ? ' ' + p.storage : '') + ' · stock ' + p.stock) + '</option>'
+  ).join('');
+  row.innerHTML = '<select class="sale-product"><option value="">Choose product…</option>' + opts + '</select>' +
+    '<input class="sale-qty" type="number" min="1" max="100" value="1" placeholder="Qty">' +
+    '<input class="sale-price" type="number" min="0" value="" placeholder="Actual unit price (UGX)">' +
+    '<button type="button" class="btn-red sale-remove">×</button>';
+  row.querySelector('.sale-product').addEventListener('change', e => {
+    const opt=e.target.selectedOptions[0];
+    row.querySelector('.sale-price').value=opt && opt.dataset.price ? opt.dataset.price : '';
+  });
+  row.querySelector('.sale-remove').addEventListener('click',()=>{if(saleItemRows.children.length>1)row.remove();});
+  saleItemRows.appendChild(row);
+}
+function initSaleRows(){saleItemRows.innerHTML='';addSaleItemRow();}
+document.getElementById('addSaleItemBtn').addEventListener('click',addSaleItemRow);
+document.getElementById('saveSaleBtn').addEventListener('click',async()=>{
+  const feedback=document.getElementById('saleFeedback');
+  const rows=[...saleItemRows.querySelectorAll('.sale-item-row')];
+  const items=rows.map(row=>({
+    product_id:row.querySelector('.sale-product').value,
+    quantity:row.querySelector('.sale-qty').value,
+    unit_price_ugx:row.querySelector('.sale-price').value
+  }));
+  if(items.some(x=>!x.product_id||!x.quantity||x.unit_price_ugx==='')){feedback.textContent='Choose a product, quantity and actual selling price for every line.';return;}
+  const btn=document.getElementById('saveSaleBtn');btn.disabled=true;feedback.textContent='Saving sale and updating stock…';
+  const {data,error}=await supabase.rpc('create_essimu_sale',{
+    p_customer_name:document.getElementById('saleCustomer').value.trim()||null,
+    p_customer_whatsapp:document.getElementById('saleWhatsApp').value.trim()||null,
+    p_channel:document.getElementById('saleChannel').value,
+    p_payment_method:document.getElementById('salePayment').value||null,
+    p_items:items,
+    p_notes:document.getElementById('saleNotes').value.trim()||null
+  });
+  btn.disabled=false;
+  if(error){feedback.textContent='Sale not recorded: '+error.message;return;}
+  feedback.textContent='Sale recorded · '+data.receipt_number+' · UGX '+Number(data.total_ugx).toLocaleString('en-UG')+'. Stock has been reduced.';
+  document.getElementById('saleCustomer').value='';
+  document.getElementById('saleWhatsApp').value='';
+  document.getElementById('saleNotes').value='';
+  initSaleRows();await loadProducts();await loadSales();
+});
+async function loadSales(){
+  const wrap=document.getElementById('salesWrap');wrap.innerHTML='<div class="loading">Loading sales…</div>';
+  const {data,error}=await supabase.from('sales').select('id,receipt_number,customer_name,customer_whatsapp,channel,payment_method,status,total_ugx,created_at,review_token,sale_items(id,product_id,product_name,quantity,unit_price_ugx)').order('created_at',{ascending:false}).limit(100);
+  if(error){wrap.innerHTML='<div class="loading">Could not load sales: '+reqEsc(error.message)+'</div>';return;}
+  if(!data.length){wrap.innerHTML='<div class="loading">No sales recorded yet.</div>';return;}
+  wrap.innerHTML='<table><thead><tr><th>Receipt / Date</th><th>Customer / Channel</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
+    data.map(s=>{
+      const items=(s.sale_items||[]).map(i=>reqEsc(i.product_name)+' × '+i.quantity).join('<br>');
+      const links=(s.sale_items||[]).map(i=>({id:i.product_id,name:i.product_name,url:location.origin+'/review.html?token='+encodeURIComponent(s.review_token)+'&product='+encodeURIComponent(i.product_id)}));
+      const msg='Thank you for purchasing from Essimu Uganda. Please share your feedback about your product: '+links.map(x=>x.url).join(' | ');
+      const rawPhone=String(s.customer_whatsapp||'').replace(/[^0-9]/g,'');
+      const waPhone=rawPhone.startsWith('256')?rawPhone:rawPhone.startsWith('0')?'256'+rawPhone.slice(1):rawPhone;
+      const wa=s.customer_whatsapp?'<a href="https://wa.me/'+waPhone+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send review link</a>':'<span style="color:var(--text3)">Add customer WhatsApp to send link</span>';
+      return '<tr><td data-label="Receipt">'+reqEsc(s.receipt_number)+'<br><small>'+new Date(s.created_at).toLocaleString('en-GB')+'</small></td><td data-label="Customer">'+reqEsc(s.customer_name||'—')+'<br>'+reqEsc(s.channel)+'</td><td data-label="Items">'+items+'<br>'+wa+'</td><td data-label="Total">UGX '+Number(s.total_ugx).toLocaleString('en-UG')+'</td><td data-label="Status">'+reqEsc(s.status)+'</td><td data-label="Actions">'+(s.status==='completed'?'<button class="btn-red" onclick="window.cancelEssimuSale(\''+s.id+'\')">Cancel &amp; restore stock</button>':'—')+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+window.cancelEssimuSale=async(id)=>{
+  if(!confirm('Cancel this sale and return its quantities to stock?'))return;
+  const {error}=await supabase.rpc('cancel_essimu_sale',{p_sale_id:id});
+  if(error){alert('Could not cancel sale: '+error.message);return;}
+  await loadSales();await loadProducts();
+};
+async function loadReviews(){
+  const wrap=document.getElementById('reviewsWrap');wrap.innerHTML='<div class="loading">Loading reviews…</div>';
+  let q=supabase.from('product_reviews').select('id,product_id,reviewer_name,rating,review_text,verified_purchase,status,created_at,products(brand,model)').order('created_at',{ascending:false}).limit(200);
+  const st=document.getElementById('reviewStatusFilter').value;if(st)q=q.eq('status',st);
+  const {data,error}=await q;
+  if(error){wrap.innerHTML='<div class="loading">Could not load reviews: '+reqEsc(error.message)+'</div>';return;}
+  if(!data.length){wrap.innerHTML='<div class="loading">No reviews in this filter.</div>';return;}
+  wrap.innerHTML=data.map(r=>'<div class="req-card"><div class="req-top"><strong>'+reqEsc((r.products?.brand||'')+' '+(r.products?.model||''))+'</strong><span class="pill '+(r.status==='approved'?'pill-new':r.status==='rejected'?'pill-inactive':'pill-used')+'">'+reqEsc(r.status)+'</span><span class="req-date">'+new Date(r.created_at).toLocaleString('en-GB')+'</span></div><p>'+reqEsc(r.reviewer_name)+' · '+('★'.repeat(r.rating))+' · '+(r.verified_purchase?'Verified purchase':'General feedback — not a verified purchase')+'</p>'+(r.review_text?'<p style="margin:10px 0">'+reqEsc(r.review_text)+'</p>':'<p style="margin:10px 0;color:var(--text3)">Star rating only — no written comment.</p>')+'<div class="row-actions">'+(r.status!=='approved'?'<button class="btn-green" onclick="window.moderateEssimuReview(\''+r.id+'\',\'approved\')">Approve</button>':'')+(r.status!=='rejected'?'<button class="btn-red" onclick="window.moderateEssimuReview(\''+r.id+'\',\'rejected\')">Reject</button>':'')+'</div></div>').join('');
+}
+window.moderateEssimuReview=async(id,status)=>{
+  const {data:{user}}=await supabase.auth.getUser();
+  const {error}=await supabase.from('product_reviews').update({status,moderated_at:new Date().toISOString(),moderated_by:user?.id||null}).eq('id',id);
+  if(error){alert('Could not update review: '+error.message);return;}loadReviews();
+};
+document.getElementById('salesRefreshBtn').addEventListener('click',loadSales);
+document.getElementById('reviewsRefreshBtn').addEventListener('click',loadReviews);
+document.getElementById('reviewStatusFilter').addEventListener('change',loadReviews);
+document.querySelector('[data-tab="sales"]').addEventListener('click',()=>{initSaleRows();loadSales();});
+document.querySelector('[data-tab="reviews"]').addEventListener('click',loadReviews);
 
 // ---------- INIT ----------
 checkSession();

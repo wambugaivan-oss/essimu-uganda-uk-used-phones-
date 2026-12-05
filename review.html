@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Share your product review | Essimu Uganda</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--surface:#1e1e24;--line:#34343d;--text:#f2f2f5;--muted:#a0a0ad;--gold:#e9b949;--blue:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+main{width:min(100%,520px);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--gold);font-size:.8rem;text-transform:uppercase}
+h1{font-size:1.65rem;line-height:1.2;margin:10px 0}
+p{color:var(--muted)}label{display:block;font-size:.85rem;margin:16px 0 6px;color:var(--muted)}
+input,textarea,select{width:100%;background:#292930;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text);font:inherit}
+textarea{min-height:130px;resize:vertical}
+button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;font-size:1rem}
+button:disabled{opacity:.6}#feedback{margin-top:14px;font-size:.9rem}#product{font-weight:700;color:var(--text)}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Essimu Uganda</div>
+  <h1>How was your purchase?</h1>
+  <p id="intro">Your feedback helps other customers make informed decisions.</p>
+  <p id="product">Checking your purchase…</p>
+  <form id="reviewForm">
+    <label for="name">Your name</label><input id="name" maxlength="80" required minlength="2" autocomplete="name">
+    <label for="rating">Your rating</label>
+    <select id="rating" required><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select>
+    <label for="review">Your review</label><textarea id="review" required minlength="5" maxlength="2000" placeholder="Tell us about the product and your experience…"></textarea>
+    <button id="submit" type="submit">Submit review</button>
+  </form>
+  <div id="feedback" role="status"></div>
+</main>
+<script type="module">
+import { supabase } from './assets/js/supabase.js';
+const params = new URLSearchParams(location.search);
+const token = params.get('token');
+const productId = Number(params.get('product'));
+const productEl = document.getElementById('product');
+const form = document.getElementById('reviewForm');
+const feedback = document.getElementById('feedback');
+if (!token || !Number.isSafeInteger(productId) || productId < 1) {
+  productEl.textContent = 'Your personal review link is missing. Please open the review link sent to you by Essimu Uganda after your purchase, or contact us on WhatsApp at 0756 922 058 and we will resend it.';
+  document.getElementById('intro').textContent = 'Product reviews are available to customers with a completed purchase. Each review link is unique to the product you bought.';
+  form.hidden = true;
+} else {
+  const {data,error} = await supabase.rpc('get_essimu_review_product',{p_review_token:token,p_product_id:productId});
+  if (error || !data) {
+    productEl.textContent = 'This purchase link could not be verified. Please contact Essimu Uganda for help.';
+    form.hidden = true;
+  } else {
+    productEl.textContent = data;
+  }
+}
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!token || !productId) return;
+  const button=document.getElementById('submit');
+  button.disabled=true;button.textContent='Submitting…';feedback.textContent='';
+  const {error}=await supabase.rpc('submit_essimu_product_review',{
+    p_review_token:token,
+    p_product_id:productId,
+    p_reviewer_name:document.getElementById('name').value.trim(),
+    p_rating:Number(document.getElementById('rating').value),
+    p_review_text:document.getElementById('review').value.trim()
+  });
+  button.disabled=false;button.textContent='Submit review';
+  if(error){feedback.textContent=error.message;return;}
+  form.hidden=true;
+  feedback.textContent='Thank you. Your verified-purchase review has been received and will appear after our team approves it.';
+});
+</script>
+</body>
+</html>

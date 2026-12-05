@@ -42,7 +42,7 @@ const EXTRA = `
 .bl-article a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .bl-article img{border-radius:14px;margin:22px 0;width:100%;height:auto}.bl-feature-image{margin:0 0 26px;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:var(--surface2)}.bl-feature-image img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
 .takeaways{background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(34,197,94,.1));border:1px solid var(--border2);border-radius:16px;padding:20px 22px;margin:8px 0 28px}
-.takeaways h3{margin:0 0 10px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.takeaways h2{margin:0 0 10px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
 .takeaways ul{margin:0}
 .callout{border-radius:14px;padding:16px 18px;margin:22px 0;border:1px solid var(--border2);border-left-width:5px;background:var(--surface);color:var(--text2)}
 .callout p:last-child{margin-bottom:0}.callout strong:first-child{color:var(--text)}
@@ -59,7 +59,7 @@ table.cmp tr:last-child td{border-bottom:0}table.cmp td:first-child{color:var(--
 .faq p{padding:14px 18px 2px;margin:0 0 12px}
 .bl-side{position:sticky;top:90px;display:grid;gap:16px}
 .bl-card{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:18px}
-.bl-card h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:10px}
+.bl-card h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:10px}
 .bl-toc{list-style:none;display:grid;gap:4px;padding:0;margin:0}
 .bl-toc a{display:block;padding:6px 10px;border-radius:8px;font-size:.88rem;color:var(--text2);border-left:2px solid transparent}
 .bl-toc a:hover,.bl-toc a.on{background:var(--surface2);color:var(--text);border-left-color:var(--blue)}
@@ -121,6 +121,21 @@ async function getJson(path) {
   return response.json();
 }
 
+function seoArticleTitle(post) {
+  const preferred = {
+    'best-budget-phones-kampala': 'Best Budget Phones in Kampala | Essimu',
+    'spot-genuine-uk-used-phone': 'How to Spot a Genuine UK Used Phone | Essimu',
+    'uk-used-vs-brand-new': 'UK Used vs Brand New Phones in Uganda | Essimu'
+  };
+  if (preferred[post.slug]) return preferred[post.slug];
+  const suffix = ' | Essimu';
+  const maxBase = 60 - suffix.length;
+  const raw = String(post.title || '').trim();
+  if (raw.length <= maxBase) return raw + suffix;
+  const shortened = raw.slice(0, maxBase).replace(/\s+\S*$/, '').trim();
+  return (shortened || raw.slice(0, maxBase)) + suffix;
+}
+
 function articlePage(post, related) {
   const url = SITE + '/blog/' + post.slug;
   const [g1, g2] = colours(post.tag);
@@ -145,7 +160,7 @@ function articlePage(post, related) {
   if (questions.length) graph.push({ '@type': 'FAQPage', mainEntity: questions.map(q => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) });
 
   const tocHtml = toc.length >= 3
-    ? '<div class="bl-card bl-toc-card"><h4>In this article</h4><ul class="bl-toc">' + toc.map(t => '<li><a href="#' + t.id + '">' + esc(t.text) + '</a></li>').join('') + '</ul></div>' : '';
+    ? '<div class="bl-card bl-toc-card"><h3>In this article</h3><ul class="bl-toc">' + toc.map(t => '<li><a href="#' + t.id + '">' + esc(t.text) + '</a></li>').join('') + '</ul></div>' : '';
 
   const html =
     '<div class="bl-progress" id="blProgress" aria-hidden="true"></div>\n<main class="bl">\n' +
@@ -161,8 +176,8 @@ function articlePage(post, related) {
     (related.length ? '<section class="bl-related"><h2>Keep reading</h2><div class="bl-rel-grid">' + related.map(r =>
       '<a class="bl-rel" href="/blog/' + esc(r.slug) + '"><small>' + esc(r.tag || 'Guide') + '</small><b>' + esc(r.title) + '</b></a>').join('') + '</div></section>\n' : '') +
     '</article>\n<aside class="bl-side">\n' + tocHtml +
-    '<div class="bl-card"><h4>Talk to us</h4><a class="bl-wa" href="https://wa.me/256756922058?text=' + encodeURIComponent('Hello Essimu Uganda, I have a question') + '" target="_blank" rel="noopener">' + WA_ICON + 'WhatsApp 0756 922 058</a></div>\n' +
-    '<div class="bl-card"><h4>Share this article</h4><div class="bl-share"><a href="https://wa.me/?text=' + shareText + '" target="_blank" rel="noopener">WhatsApp</a>' +
+    '<div class="bl-card"><h3>Talk to us</h3><a class="bl-wa" href="https://wa.me/256756922058?text=' + encodeURIComponent('Hello Essimu Uganda, I have a question') + '" target="_blank" rel="noopener">' + WA_ICON + 'WhatsApp 0756 922 058</a></div>\n' +
+    '<div class="bl-card"><h3>Share this article</h3><div class="bl-share"><a href="https://wa.me/?text=' + shareText + '" target="_blank" rel="noopener">WhatsApp</a>' +
     '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '" target="_blank" rel="noopener">Facebook</a></div></div>\n' +
     '</aside>\n</div>\n</main>\n' +
     '<script>(function(){var b=document.getElementById("blProgress"),a=document.querySelector(".bl-article"),l=document.querySelectorAll(".bl-toc a");' +
@@ -170,7 +185,7 @@ function articlePage(post, related) {
     'var cur=null;l.forEach(function(x){var h=document.getElementById(x.getAttribute("href").slice(1));if(h&&h.getBoundingClientRect().top<140)cur=x;x.classList.remove("on")});if(cur)cur.classList.add("on")}' +
     'addEventListener("scroll",f,{passive:true});f()})();</script>';
 
-  return layout({ title: post.title + ' | Essimu Uganda Blog', description, canonical: url, robots: 'index, follow', ogType: 'article',
+  return layout({ title: seoArticleTitle(post), description, canonical: url, robots: 'index, follow', ogType: 'article',
     body: html, schema: { '@context': 'https://schema.org', '@graph': graph }, extraStyle: EXTRA });
 }
 

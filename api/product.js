@@ -29,6 +29,20 @@ async function query(params) {
   return response.json();
 }
 
+async function queryReviews(productId) {
+  const params = new URLSearchParams({ select: 'reviewer_name,rating,review_text,verified_purchase,created_at', product_id: 'eq.' + productId, status: 'eq.approved', order: 'created_at.desc', limit: '30' });
+  const response = await fetch(SUPABASE_URL + '/rest/v1/product_reviews?' + params.toString(), { headers: { apikey: PUBLISHABLE_KEY, Authorization: 'Bearer ' + PUBLISHABLE_KEY } });
+  if (!response.ok) throw new Error('Review query failed: ' + response.status);
+  return response.json();
+}
+
+function renderReviews(reviews) {
+  if (!reviews || !reviews.length) return '<section class="pp-sec"><h2>Customer ratings &amp; reviews</h2><p>No ratings yet. Anyone interested in this product can share a star rating from the product preview. Verified purchases are identified separately.</p></section>';
+  const avg = reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length;
+  return '<section class="pp-sec" id="product-reviews"><h2>Customer reviews</h2><p class="pp-review-summary"><strong>' + avg.toFixed(1) + ' / 5</strong> · ' + reviews.length + ' approved review' + (reviews.length === 1 ? '' : 's') + '</p>' +
+    reviews.map(r => '<article class="pp-review"><div class="pp-review-top"><strong>' + esc(r.reviewer_name) + '</strong><span>' + '★'.repeat(Number(r.rating)) + '☆'.repeat(5 - Number(r.rating)) + '</span></div>' + (r.review_text ? '<p>' + esc(r.review_text) + '</p>' : '<p class="pp-review-rating-only">Star rating submitted without a written comment.</p>') + '<small>' + (r.verified_purchase ? 'Verified purchase' : 'General customer feedback') + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</small></article>').join('') + '</section>';
+}
+
 const enc = encodeURIComponent;
 
 function jsonLd(data) {
@@ -42,16 +56,20 @@ function conditionUrl(p) {
 }
 
 function pageTitle(p) {
-  // Accessories are all sold new, so "Brand New" would only add noise to their titles.
+  // Keep the product identity and condition while staying within a concise search title.
   const detail = [p.title, p.storage, p.category === 'Accessory' ? '' : p.cond].filter(Boolean).join(' ');
-  return detail + ' Price in Uganda | Essimu Uganda';
+  const suffix = ' Price in Uganda | Essimu';
+  const maxBase = 60 - suffix.length;
+  const shortened = detail.length > maxBase
+    ? detail.slice(0, maxBase).replace(/\s+\S*$/, '').trim()
+    : detail;
+  return (shortened || detail.slice(0, maxBase)) + suffix;
 }
 
 function metaDescription(p) {
   const what = [p.title, p.storage].filter(Boolean).join(' ') + (p.cond ? ' (' + p.cond + ')' : '');
   const price = p.priceMax ? 'from ' + formatUGX(p.price) : formatUGX(p.price);
-  return 'Buy ' + what + ' in Kampala, Uganda — ' + price + '. Contact Essimu Uganda to confirm current stock, ' +
-    'the exact unit details, included items and applicable warranty before ordering. WhatsApp 0756 922 058.';
+  return 'Buy ' + what + ' in Uganda, ' + price + '. Confirm stock, unit details and warranty with Essimu on WhatsApp: 0756 922 058.';
 }
 
 function productSummary(p) {
@@ -80,7 +98,7 @@ function categoryCrumb(p) {
   return { name: category.label, path: category.page };
 }
 
-function structuredData(p, url, crumb) {
+function structuredData(p, url, crumb, reviews) {
   const availability = p.soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
   const seller = { '@type': 'Organization', name: 'Essimu Uganda', url: SITE_URL + '/' };
   const condition = conditionUrl(p);
@@ -104,6 +122,7 @@ function structuredData(p, url, crumb) {
   // Include any real product image available to the page, including the
   // model-specific catalogue fallback. Never invent a product image URL.
   if (p.image) product.image = p.image;
+  if (reviews && reviews.length) product.aggregateRating = { '@type': 'AggregateRating', ratingValue: (reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / reviews.length).toFixed(1), reviewCount: String(reviews.length), bestRating: '5', worstRating: '1' };
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: crumb.name, path: crumb.path },
@@ -122,8 +141,11 @@ function photoHtml(p) {
   if (!p.image) {
     return '<div class="pp-photo-fallback" role="img" aria-label="' + esc(p.title) + '"><span>' + esc(p.icon) + '</span><b>' + esc(p.title) + '</b></div>';
   }
-  return '<img src="' + esc(p.image) + '" alt="' + esc(p.title + ' ' + (p.storage || '') + ' ' + p.cond).replace(/\s+/g, ' ') +
-    '" width="480" height="480" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">';
+  const alt = esc(p.title + ' ' + (p.storage || '') + ' ' + p.cond).replace(/\s+/g, ' ');
+  return '<button class="pp-photo-open" type="button" aria-label="Enlarge product photo" aria-haspopup="dialog" aria-controls="pp-image-dialog">' +
+    '<img src="' + esc(p.image) + '" alt="' + alt +
+    '" width="800" height="800" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">' +
+    '<span class="pp-photo-hint">Tap to enlarge <span aria-hidden="true">↗</span></span></button>';
 }
 
 function relatedCard(p) {
@@ -134,6 +156,7 @@ function relatedCard(p) {
 }
 
 const STYLE = `
+.pp-review-summary{color:var(--text2);margin:8px 0 14px}.pp-review-summary strong{color:var(--gold);font-size:1.1rem}.pp-review{padding:14px 0;border-top:1px solid var(--border)}.pp-review-top{display:flex;justify-content:space-between;gap:12px}.pp-review-top span{color:var(--gold);letter-spacing:1px}.pp-review p{margin:8px 0;color:var(--text2)}.pp-review small{font-size:.72rem;color:var(--text3)}
 :root{--bg:#0d0d0f;--bg2:#131316;--bg3:#1a1a1f;--surface:#1e1e24;--surface2:#26262d;--border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);--text:#f0f0f4;--text2:#a0a0b0;--text3:#6a6a7a;--blue:#3b82f6;--blue2:#2563eb;--green:#22c55e;--gold:#f59e0b;--red:#ef4444;--radius:14px;--radius-sm:8px;--font-body:'DM Sans',system-ui,sans-serif;--font-display:'Syne','DM Sans',system-ui,sans-serif}
 html[data-theme=light]{--bg:#f8f8fc;--bg2:#f0f0f6;--bg3:#e8e8f0;--surface:#fff;--surface2:#f4f4f8;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.14);--text:#0d0d1a;--text2:#444458;--text3:#6b6b7b}
 *{margin:0;padding:0;box-sizing:border-box}html{font-size:16px}
@@ -144,7 +167,17 @@ main.pp{max-width:1100px;margin:0 auto;padding:92px 5% 56px}
 .pp-crumbs li+li::before{content:"›";margin-right:6px;color:var(--text3)}.pp-crumbs a{color:var(--blue)}
 .pp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 .pp-photo{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pp-photo img{width:100%;height:100%;object-fit:contain;padding:20px}
+.pp-photo-open{position:relative;width:100%;height:100%;min-height:220px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0;color:inherit}
+.pp-photo-open img{width:100%;height:100%;max-height:560px;object-fit:contain;padding:20px;transition:transform .2s ease}
+.pp-photo-open:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pp-photo-hint{position:absolute;right:12px;bottom:12px;padding:7px 10px;border-radius:100px;background:rgba(0,0,0,.72);color:#fff;font-size:.75rem;font-weight:700}
+.pp-image-dialog{width:min(96vw,1100px);max-width:none;max-height:96vh;margin:auto;padding:14px;background:#101014;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;overflow:hidden}
+.pp-image-dialog::backdrop{background:rgba(0,0,0,.88)}
+.pp-image-dialog img{display:block;width:100%;height:calc(96vh - 90px);object-fit:contain}
+.pp-image-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:.85rem}
+.pp-image-close{border:1px solid rgba(255,255,255,.3);border-radius:8px;background:#26262d;color:#fff;padding:8px 12px;font-weight:700}
+.pp-photo-open:hover .pp-photo-hint{background:var(--blue)}
+@media(max-width:760px){.pp-image-dialog{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:12px}.pp-image-dialog img{height:calc(100dvh - 74px);padding-bottom:env(safe-area-inset-bottom)}}
 .pp-photo-fallback{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;text-align:center;color:var(--text2)}.pp-photo-fallback span{font-size:4.5rem}
 .pp-brand{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 h1{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
@@ -193,11 +226,11 @@ function layout({ title, description, canonical, robots, body, schema, ogType, o
     WA_ICON.replace('width="18" height="18"', '') + '</a>\n</body>\n</html>\n';
 }
 
-function renderProductPage(p, siblings, related) {
+function renderProductPage(p, siblings, related, reviews) {
   const url = SITE_URL + Catalogue.productPath(p);
   const crumb = categoryCrumb(p);
   const isUsed = p.cond === 'UK Used';
-  const rows = [['Brand', p.brand], ['Model', p.model]]
+  const rows = [['Category', p.category], ['Brand', p.brand], ['Model', p.model]]
     .concat(p.cond ? [['Condition', p.cond]] : [])
     .concat(Catalogue.specsList(p).filter(r => r[0] !== 'Series' || r[1]))
     .concat([['Availability', p.soldOut ? 'Sold out — ask us when it is back' : 'In stock']]);
@@ -216,7 +249,7 @@ function renderProductPage(p, siblings, related) {
     '<main class="pp">\n' +
     '<nav class="pp-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="' + crumb.path + '">' + esc(crumb.name) + '</a></li><li aria-current="page">' + esc(p.title) + '</li></ol></nav>\n' +
     '<div class="pp-top">\n<div class="pp-photo">' + photoHtml(p) + '</div>\n<div>\n' +
-    '<div class="pp-brand">' + esc(p.brand) + '</div>\n<h1>' + esc(display) + ' — ' + esc(p.cond) + '</h1>\n' +
+    '<div class="pp-brand">' + esc(p.brand) + '</div>\n<h1>' + esc(display) + (p.cond ? ' — ' + esc(p.cond) : '') + '</h1>\n' +
     '<div class="pp-badges"><span class="pp-badge ' + badgeClass + '">' + (p.soldOut ? 'Sold out' : esc(p.cond)) + '</span>' +
     (p.hotDeal ? '<span class="pp-badge out">Hot deal</span>' : '') + '</div>\n' +
     '<div class="pp-price">' + (p.priceMax ? '<small>From</small>' : '') + esc(formatUGX(p.price)) + '</div>\n' +
@@ -230,10 +263,11 @@ function renderProductPage(p, siblings, related) {
     '</div>\n</div>\n' +
     '<section class="pp-sec"><h2>About this ' + esc(p.category === 'Phone' ? 'phone' : 'product') + '</h2><p>' + esc(productSummary(p)) + '</p></section>\n' +
     (p.cond ? '<section class="pp-sec"><h2>Condition</h2><p>' + conditionText + '</p></section>\n' : '') +
+    renderReviews(reviews) +
     (siblings.length ? '<section class="pp-sec"><h2>Other versions of the ' + esc(p.model) + '</h2><div class="pp-grid">' + siblings.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Warranty, delivery and payment</h2><ul>' +
     '<li>3-month warranty on products, plus a 2-week guarantee, as set out on your receipt. <a href="/terms.html#warranty">Read the warranty</a>.</li>' +
-    '<li>Delivery in Kampala and nearby areas is free; delivery to other towns costs extra and is paid before dispatch. <a href="/terms.html#delivery">Delivery policy</a>.</li>' +
+    '<li>Free delivery in Kampala and nearby areas where available (up to around 2 hours after processing, depending on location). Outside Kampala, delivery costs extra and generally takes at least 1 day, or around 1.5 days for farther border areas. <a href="/terms.html#delivery">Delivery policy</a>.</li>' +
     '<li>Pay with cash, MTN Mobile Money, Airtel Money or bank transfer.</li>' +
     '<li>Swap your old phone or top up to upgrade — <a href="https://wa.me/256756922058?text=' + enc('Hello Essimu Uganda, I want to swap or top up for ' + display) + '" target="_blank" rel="noopener">ask about a swap</a>.</li>' +
     (p.category === 'Phone' || p.category === 'Laptop' ? '<li>Need it fixed later? We repair screens, batteries and more — see <a href="/repair.html">repairs</a>.</li>' : '') +
@@ -241,11 +275,12 @@ function renderProductPage(p, siblings, related) {
     '<section class="pp-sec"><h2>Visit Essimu Uganda</h2><p>' + esc(SHOP_ADDRESS) + '. Open every day, 8:00 AM – 8:00 PM. WhatsApp and calls: 0756 922 058.</p></section>\n' +
     (related.length ? '<section class="pp-sec"><h2>More ' + esc(p.category === 'Phone' ? p.brand + ' phones' : crumb.name.toLowerCase()) + '</h2><div class="pp-grid">' + related.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Keep browsing</h2><div class="pp-links"><a href="' + crumb.path + '">All ' + esc(crumb.name) + '</a><a href="/uk-used.html">UK used phones</a><a href="/brand-new.html">Brand new phones</a><a href="/samsung.html">Samsung</a><a href="/iphone.html">iPhone</a><a href="/repair.html">Repairs</a></div></section>\n' +
-    '</main>';
+    '</main>' +
+    (p.image ? '<dialog class="pp-image-dialog" id="pp-image-dialog" aria-label="Enlarged product photo"><div class="pp-image-dialog-head"><span>' + esc(display) + '</span><button class="pp-image-close" type="button" data-close-image>Close ✕</button></div><img src="' + esc(p.image) + '" alt="' + esc(display + ' product photo') + '" width="1200" height="1200"></dialog><script>(function(){var d=document.getElementById("pp-image-dialog");var b=document.querySelector(".pp-photo-open");var x=d&&d.querySelector("[data-close-image]");if(!d||!b||!x||typeof d.showModal!=="function")return;b.addEventListener("click",function(){d.showModal();});x.addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>' : '');
 
   return layout({
     title: pageTitle(p), description: metaDescription(p), canonical: url, robots: 'index, follow',
-    ogImage: p.image, body, schema: structuredData(p, url, crumb)
+    ogImage: p.image, body, schema: structuredData(p, url, crumb, reviews)
   });
 }
 
@@ -286,7 +321,9 @@ async function handler(req, res) {
       '&category=eq.' + enc(product.category) + '&active=eq.true&order=id.asc&limit=300');
     const peers = sameBrand.map(Catalogue.toProduct).filter(x => x && x.id !== product.id && Catalogue.hasOwnPage(x));
     const siblings = peers.filter(x => x.model === product.model).slice(0, 6);
-    send(res, 200, renderProductPage(product, siblings, pickRelated(product, sameBrand)),
+    let reviews = [];
+    try { reviews = await queryReviews(product.id); } catch (reviewError) { console.error('product reviews unavailable:', reviewError); }
+    send(res, 200, renderProductPage(product, siblings, pickRelated(product, sameBrand), reviews),
       'public, s-maxage=300, stale-while-revalidate=3600');
   } catch (error) {
     console.error('product page failed:', error);
