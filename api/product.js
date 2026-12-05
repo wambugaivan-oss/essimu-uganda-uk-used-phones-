@@ -226,7 +226,7 @@ function renderProductPage(p, siblings, related, reviews) {
   const url = SITE_URL + Catalogue.productPath(p);
   const crumb = categoryCrumb(p);
   const isUsed = p.cond === 'UK Used';
-  const rows = [['Brand', p.brand], ['Model', p.model]]
+  const rows = [['Category', p.category], ['Brand', p.brand], ['Model', p.model]]
     .concat(p.cond ? [['Condition', p.cond]] : [])
     .concat(Catalogue.specsList(p).filter(r => r[0] !== 'Series' || r[1]))
     .concat([['Availability', p.soldOut ? 'Sold out — ask us when it is back' : 'In stock']]);
@@ -245,7 +245,7 @@ function renderProductPage(p, siblings, related, reviews) {
     '<main class="pp">\n' +
     '<nav class="pp-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="' + crumb.path + '">' + esc(crumb.name) + '</a></li><li aria-current="page">' + esc(p.title) + '</li></ol></nav>\n' +
     '<div class="pp-top">\n<div class="pp-photo">' + photoHtml(p) + '</div>\n<div>\n' +
-    '<div class="pp-brand">' + esc(p.brand) + '</div>\n<h1>' + esc(display) + ' — ' + esc(p.cond) + '</h1>\n' +
+    '<div class="pp-brand">' + esc(p.brand) + '</div>\n<h1>' + esc(display) + (p.cond ? ' — ' + esc(p.cond) : '') + '</h1>\n' +
     '<div class="pp-badges"><span class="pp-badge ' + badgeClass + '">' + (p.soldOut ? 'Sold out' : esc(p.cond)) + '</span>' +
     (p.hotDeal ? '<span class="pp-badge out">Hot deal</span>' : '') + '</div>\n' +
     '<div class="pp-price">' + (p.priceMax ? '<small>From</small>' : '') + esc(formatUGX(p.price)) + '</div>\n' +
