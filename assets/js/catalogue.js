@@ -535,12 +535,12 @@
 
   const PAGE_CATEGORIES = ['Phone', 'Tablet', 'Laptop', 'Smartwatch', 'Audio', 'TV', 'Accessory'];
 
-  // A product gets its own page only when there is real information to
-  // put on it (a price plus at least one confirmed detail). Everything
-  // else stays on the listing pages, so there are no thin or empty pages.
+  // Every active, priced catalogue item in a supported category gets
+  // the same product-detail experience. Missing optional specifications
+  // remain undisplayed rather than being guessed or fabricated.
   function hasOwnPage(p) {
     return PAGE_CATEGORIES.indexOf(p.category) !== -1 && p.price > 0 &&
-      !!(p.storage || p.ram || p.colour || p.description || (p.specsNote && p.specsNote !== p.series));
+      !!(p.brand && p.model);
   }
 
   // e.g. /product/samsung-galaxy-s23-ultra-256gb-uk-used-4/
