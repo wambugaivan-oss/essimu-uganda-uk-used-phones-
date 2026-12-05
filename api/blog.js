@@ -132,7 +132,7 @@ function seoArticleTitle(post) {
   const maxBase = 60 - suffix.length;
   const raw = String(post.title || '').trim();
   if (raw.length <= maxBase) return raw + suffix;
-  const shortened = raw.slice(0, maxBase).replace(/\\s+\\S*$/, '').trim();
+  const shortened = raw.slice(0, maxBase).replace(/\s+\S*$/, '').trim();
   return (shortened || raw.slice(0, maxBase)) + suffix;
 }
 
