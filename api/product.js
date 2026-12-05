@@ -58,7 +58,7 @@ function conditionUrl(p) {
 function pageTitle(p) {
   // Keep the product identity and condition while staying within a concise search title.
   const detail = [p.title, p.storage, p.category === 'Accessory' ? '' : p.cond].filter(Boolean).join(' ');
-  const suffix = ' Price Uganda | Essimu';
+  const suffix = ' Price in Uganda | Essimu';
   const maxBase = 60 - suffix.length;
   const shortened = detail.length > maxBase
     ? detail.slice(0, maxBase).replace(/\s+\S*$/, '').trim()
