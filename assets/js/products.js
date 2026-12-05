@@ -17,6 +17,7 @@
 
 // Side-effect import: defines window.EssimuCatalogue (product page addresses).
 import './catalogue.js';
+import { supabase } from './supabase.js';
 
 const WHATSAPP_NUMBER = '256756922058';
 
@@ -1180,6 +1181,19 @@ function ensureProductPreview() {
     .essimu-preview-spec{padding:10px;border:1px solid var(--border,#ddd);border-radius:9px;background:var(--surface,#fff);min-width:0}
     .essimu-preview-label{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--text3,#777);font-weight:800}
     .essimu-preview-value{font-size:.82rem;font-weight:650;overflow-wrap:anywhere;margin-top:3px}
+    .essimu-feedback{margin:18px 0 16px;padding:14px;border:1px solid var(--border2,#ddd);border-radius:12px;background:var(--surface,#fff)}
+    .essimu-feedback-heading{font-weight:800;margin-bottom:4px}
+    .essimu-feedback-summary{font-size:.78rem;color:var(--text3,#777);margin-bottom:10px}
+    .essimu-feedback-stars{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    .essimu-feedback-star{border:0;background:transparent;color:#b7b7bf;font-size:1.8rem;line-height:1;padding:2px;cursor:pointer}
+    .essimu-feedback-star.is-selected{color:#e5a000}
+    .essimu-feedback-star:focus-visible{outline:2px solid var(--blue,#4388ed);border-radius:5px}
+    .essimu-feedback-label{font-size:.8rem;font-weight:750;min-height:1.2em}
+    .essimu-feedback input,.essimu-feedback textarea{display:block;width:100%;margin-top:9px;padding:10px;border:1px solid var(--border2,#ccc);border-radius:8px;background:var(--bg2,#fff);color:inherit;font:inherit;font-size:.85rem}
+    .essimu-feedback textarea{min-height:68px;resize:vertical}
+    .essimu-feedback-submit{width:100%;margin-top:10px;padding:11px;border:0;border-radius:8px;background:var(--blue,#3478e5);color:white;font-weight:800}
+    .essimu-feedback-note,.essimu-feedback-status{font-size:.72rem;color:var(--text3,#777);margin-top:8px}
+    .essimu-feedback-status{font-weight:700}
     .essimu-preview-actions{display:grid;gap:9px}
     .essimu-preview-actions a{display:block;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:750}
     .essimu-preview-wa{background:#20c768;color:white}
@@ -1195,7 +1209,7 @@ function ensureProductPreview() {
   const backdrop = document.createElement('div');
   backdrop.id = 'essimu-product-preview';
   backdrop.className = 'essimu-preview-backdrop';
-  backdrop.innerHTML = '<section class="essimu-preview-card" role="dialog" aria-modal="true" aria-label="Product preview"><button class="essimu-preview-close" type="button" aria-label="Close">×</button><button class="essimu-preview-visual" type="button" aria-label="Enlarge product image"><img alt=""></button><div class="essimu-preview-info"><div class="essimu-preview-brand"></div><h2 class="essimu-preview-title"></h2><span class="essimu-preview-condition"></span><div class="essimu-preview-price"></div><div class="essimu-preview-specs"></div><div class="essimu-preview-actions"></div></div></section>';
+  backdrop.innerHTML = '<section class="essimu-preview-card" role="dialog" aria-modal="true" aria-label="Product preview"><button class="essimu-preview-close" type="button" aria-label="Close">×</button><button class="essimu-preview-visual" type="button" aria-label="Enlarge product image"><img alt=""></button><div class="essimu-preview-info"><div class="essimu-preview-brand"></div><h2 class="essimu-preview-title"></h2><span class="essimu-preview-condition"></span><div class="essimu-preview-price"></div><div class="essimu-preview-specs"></div><section class="essimu-feedback" aria-label="Rate this product"><div class="essimu-feedback-heading">Rate this product</div><div class="essimu-feedback-summary" data-feedback-summary>Loading customer ratings…</div><div class="essimu-feedback-stars" role="group" aria-label="Choose a rating"><button type="button" class="essimu-feedback-star" data-rating="1" aria-label="1 star">★</button><button type="button" class="essimu-feedback-star" data-rating="2" aria-label="2 stars">★</button><button type="button" class="essimu-feedback-star" data-rating="3" aria-label="3 stars">★</button><button type="button" class="essimu-feedback-star" data-rating="4" aria-label="4 stars">★</button><button type="button" class="essimu-feedback-star" data-rating="5" aria-label="5 stars">★</button></div><div class="essimu-feedback-label" data-feedback-label>Tap a star to rate</div><input type="text" maxlength="80" data-feedback-name placeholder="Your name (optional)"><textarea maxlength="2000" data-feedback-text placeholder="Write a comment (optional)"></textarea><button type="button" class="essimu-feedback-submit" data-feedback-submit>Send rating</button><div class="essimu-feedback-note">You can rate this product even if you have not purchased it. General ratings are not marked as verified purchases.</div><div class="essimu-feedback-status" role="status" data-feedback-status></div></section><div class="essimu-preview-actions"></div></div></section>';
   document.body.appendChild(backdrop);
   const zoom = document.createElement('div');
   zoom.id = 'essimu-product-image-zoom';
@@ -1236,8 +1250,65 @@ function ensureProductPreview() {
     backdrop.querySelector('.essimu-preview-actions').innerHTML=
       '<a class="essimu-preview-wa" href="'+escapePreview(wa)+'" target="_blank" rel="noopener" '+(sold?'aria-disabled="true" style="opacity:.5;pointer-events:none"':'')+'>'+(sold?'Sold Out':'Order on WhatsApp')+'</a>'+
       '<a class="essimu-preview-details" href="'+escapePreview(detailsPath)+'">Full details and photos →</a>';
+    backdrop.querySelectorAll('[data-rating]').forEach(b=>{b.classList.remove('is-selected');b.setAttribute('aria-pressed','false');});
+    backdrop.dataset.productId=String(product.id);
+    backdrop.dataset.selectedRating='';
+    backdrop.querySelector('[data-feedback-label]').textContent='Tap a star to rate';
+    backdrop.querySelector('[data-feedback-status]').textContent='';
+    backdrop.querySelector('[data-feedback-name]').value='';
+    backdrop.querySelector('[data-feedback-text]').value='';
+    backdrop.querySelector('[data-feedback-submit]').disabled=false;
+    backdrop.querySelector('[data-feedback-submit]').textContent='Send rating';
+    loadProductFeedback(product.id);
     backdrop.classList.add('is-open');document.body.style.overflow='hidden';
   }
+  const ratingLabels={1:'Not for me',2:'Fair',3:'Good',4:'Very good',5:'Loved it'};
+  async function loadProductFeedback(productId){
+    const summary=backdrop.querySelector('[data-feedback-summary]');
+    try{
+      const {data,error}=await supabase.from('product_reviews').select('rating').eq('product_id',productId).eq('status','approved').limit(200);
+      if(error)throw error;
+      if(!data||!data.length){summary.textContent='No ratings yet. Be the first to share your opinion.';return;}
+      const avg=data.reduce((sum,r)=>sum+Number(r.rating||0),0)/data.length;
+      summary.textContent=avg.toFixed(1)+' / 5 · '+data.length+' approved rating'+(data.length===1?'':'s');
+    }catch(error){summary.textContent='Share your rating with Essimu Uganda.';}
+  }
+  backdrop.addEventListener('click',async event=>{
+    const star=event.target.closest('[data-rating]');
+    if(star){
+      const rating=Number(star.dataset.rating);
+      backdrop.dataset.selectedRating=String(rating);
+      backdrop.querySelectorAll('[data-rating]').forEach(b=>{
+        const selected=Number(b.dataset.rating)<=rating;
+        b.classList.toggle('is-selected',selected);
+        b.setAttribute('aria-pressed',selected?'true':'false');
+      });
+      backdrop.querySelector('[data-feedback-label]').textContent=ratingLabels[rating];
+      return;
+    }
+    const submit=event.target.closest('[data-feedback-submit]');
+    if(submit){
+      const productId=Number(backdrop.dataset.productId);
+      const rating=Number(backdrop.dataset.selectedRating);
+      const status=backdrop.querySelector('[data-feedback-status]');
+      if(!rating){status.textContent='Please choose a star rating first.';return;}
+      submit.disabled=true;submit.textContent='Sending…';status.textContent='';
+      const {error}=await supabase.rpc('submit_essimu_public_product_feedback',{
+        p_product_id:productId,
+        p_reviewer_name:backdrop.querySelector('[data-feedback-name]').value.trim(),
+        p_rating:rating,
+        p_review_text:backdrop.querySelector('[data-feedback-text]').value.trim()
+      });
+      submit.disabled=false;submit.textContent='Send rating';
+      if(error){status.textContent=error.message||'Could not send your rating. Please try again.';return;}
+      status.textContent='Thank you! Your rating has been received and will appear after approval.';
+      backdrop.querySelectorAll('[data-rating]').forEach(b=>{b.classList.remove('is-selected');b.setAttribute('aria-pressed','false');});
+      backdrop.dataset.selectedRating='';
+      backdrop.querySelector('[data-feedback-label]').textContent='Tap a star to rate';
+      backdrop.querySelector('[data-feedback-name]').value='';
+      backdrop.querySelector('[data-feedback-text]').value='';
+    }
+  });
   backdrop.addEventListener('click',event=>{
     if(event.target===backdrop||event.target.closest('.essimu-preview-close'))closePreview();
     else if(event.target.closest('.essimu-preview-visual'))openZoom();
