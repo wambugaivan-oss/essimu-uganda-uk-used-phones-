@@ -146,6 +146,23 @@
 })();
 
 // ------------------------------------------------------------
+// Esimu conversion tracking. This shared shell is used by public
+// pages; admin.html does not load it and remains excluded.
+// ------------------------------------------------------------
+(function () {
+  function loadEssimuTracking() {
+    if (window.__essimuConversionScriptAdded) return;
+    window.__essimuConversionScriptAdded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = '/assets/js/conversion-tracking.js';
+    (document.head || document.documentElement).appendChild(script);
+  }
+  if (document.readyState === 'complete') loadEssimuTracking();
+  else window.addEventListener('load', loadEssimuTracking, { once: true });
+})();
+
+// ------------------------------------------------------------
 // Metricool website tracking (analytics). Loaded after the page
 // has finished loading so it never slows the first view.
 // Runs on every public page because they all load this file;
