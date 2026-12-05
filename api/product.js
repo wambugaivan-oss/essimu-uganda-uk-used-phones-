@@ -137,8 +137,11 @@ function photoHtml(p) {
   if (!p.image) {
     return '<div class="pp-photo-fallback" role="img" aria-label="' + esc(p.title) + '"><span>' + esc(p.icon) + '</span><b>' + esc(p.title) + '</b></div>';
   }
-  return '<img src="' + esc(p.image) + '" alt="' + esc(p.title + ' ' + (p.storage || '') + ' ' + p.cond).replace(/\s+/g, ' ') +
-    '" width="480" height="480" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">';
+  const alt = esc(p.title + ' ' + (p.storage || '') + ' ' + p.cond).replace(/\s+/g, ' ');
+  return '<button class="pp-photo-open" type="button" aria-label="Enlarge product photo" aria-haspopup="dialog" aria-controls="pp-image-dialog">' +
+    '<img src="' + esc(p.image) + '" alt="' + alt +
+    '" width="800" height="800" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">' +
+    '<span class="pp-photo-hint">Tap to enlarge <span aria-hidden="true">↗</span></span></button>';
 }
 
 function relatedCard(p) {
@@ -160,7 +163,17 @@ main.pp{max-width:1100px;margin:0 auto;padding:92px 5% 56px}
 .pp-crumbs li+li::before{content:"›";margin-right:6px;color:var(--text3)}.pp-crumbs a{color:var(--blue)}
 .pp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 .pp-photo{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pp-photo img{width:100%;height:100%;object-fit:contain;padding:20px}
+.pp-photo-open{position:relative;width:100%;height:100%;min-height:220px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0;color:inherit}
+.pp-photo-open img{width:100%;height:100%;max-height:560px;object-fit:contain;padding:20px;transition:transform .2s ease}
+.pp-photo-open:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pp-photo-hint{position:absolute;right:12px;bottom:12px;padding:7px 10px;border-radius:100px;background:rgba(0,0,0,.72);color:#fff;font-size:.75rem;font-weight:700}
+.pp-image-dialog{width:min(96vw,1100px);max-width:none;max-height:96vh;margin:auto;padding:14px;background:#101014;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;overflow:hidden}
+.pp-image-dialog::backdrop{background:rgba(0,0,0,.88)}
+.pp-image-dialog img{display:block;width:100%;height:calc(96vh - 90px);object-fit:contain}
+.pp-image-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:.85rem}
+.pp-image-close{border:1px solid rgba(255,255,255,.3);border-radius:8px;background:#26262d;color:#fff;padding:8px 12px;font-weight:700}
+.pp-photo-open:hover .pp-photo-hint{background:var(--blue)}
+@media(max-width:760px){.pp-image-dialog{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:12px}.pp-image-dialog img{height:calc(100dvh - 74px);padding-bottom:env(safe-area-inset-bottom)}}
 .pp-photo-fallback{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;text-align:center;color:var(--text2)}.pp-photo-fallback span{font-size:4.5rem}
 .pp-brand{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 h1{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
@@ -258,7 +271,8 @@ function renderProductPage(p, siblings, related, reviews) {
     '<section class="pp-sec"><h2>Visit Essimu Uganda</h2><p>' + esc(SHOP_ADDRESS) + '. Open every day, 8:00 AM – 8:00 PM. WhatsApp and calls: 0756 922 058.</p></section>\n' +
     (related.length ? '<section class="pp-sec"><h2>More ' + esc(p.category === 'Phone' ? p.brand + ' phones' : crumb.name.toLowerCase()) + '</h2><div class="pp-grid">' + related.map(relatedCard).join('') + '</div></section>\n' : '') +
     '<section class="pp-sec"><h2>Keep browsing</h2><div class="pp-links"><a href="' + crumb.path + '">All ' + esc(crumb.name) + '</a><a href="/uk-used.html">UK used phones</a><a href="/brand-new.html">Brand new phones</a><a href="/samsung.html">Samsung</a><a href="/iphone.html">iPhone</a><a href="/repair.html">Repairs</a></div></section>\n' +
-    '</main>';
+    '</main>' +
+    (p.image ? '<dialog class="pp-image-dialog" id="pp-image-dialog" aria-label="Enlarged product photo"><div class="pp-image-dialog-head"><span>' + esc(display) + '</span><button class="pp-image-close" type="button" data-close-image>Close ✕</button></div><img src="' + esc(p.image) + '" alt="' + esc(display + ' product photo') + '" width="1200" height="1200"></dialog><script>(function(){var d=document.getElementById("pp-image-dialog");var b=document.querySelector(".pp-photo-open");var x=d&&d.querySelector("[data-close-image]");if(!d||!b||!x||typeof d.showModal!=="function")return;b.addEventListener("click",function(){d.showModal();});x.addEventListener("click",function(){d.close();});d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>' : '');
 
   return layout({
     title: pageTitle(p), description: metaDescription(p), canonical: url, robots: 'index, follow',
