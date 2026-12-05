@@ -37,10 +37,10 @@ async function queryReviews(productId) {
 }
 
 function renderReviews(reviews) {
-  if (!reviews || !reviews.length) return '<section class="pp-sec"><h2>Customer reviews</h2><p>No product reviews yet. Verified customers can share feedback using the review link provided after purchase.</p></section>';
+  if (!reviews || !reviews.length) return '<section class="pp-sec"><h2>Customer ratings &amp; reviews</h2><p>No ratings yet. Anyone interested in this product can share a star rating from the product preview. Verified purchases are identified separately.</p></section>';
   const avg = reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length;
   return '<section class="pp-sec" id="product-reviews"><h2>Customer reviews</h2><p class="pp-review-summary"><strong>' + avg.toFixed(1) + ' / 5</strong> · ' + reviews.length + ' approved review' + (reviews.length === 1 ? '' : 's') + '</p>' +
-    reviews.map(r => '<article class="pp-review"><div class="pp-review-top"><strong>' + esc(r.reviewer_name) + '</strong><span>' + '★'.repeat(Number(r.rating)) + '☆'.repeat(5 - Number(r.rating)) + '</span></div><p>' + esc(r.review_text) + '</p><small>' + (r.verified_purchase ? 'Verified purchase' : 'Customer review') + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</small></article>').join('') + '</section>';
+    reviews.map(r => '<article class="pp-review"><div class="pp-review-top"><strong>' + esc(r.reviewer_name) + '</strong><span>' + '★'.repeat(Number(r.rating)) + '☆'.repeat(5 - Number(r.rating)) + '</span></div>' + (r.review_text ? '<p>' + esc(r.review_text) + '</p>' : '<p class="pp-review-rating-only">Star rating submitted without a written comment.</p>') + '<small>' + (r.verified_purchase ? 'Verified purchase' : 'General customer feedback') + ' · ' + new Date(r.created_at).toLocaleDateString('en-GB') + '</small></article>').join('') + '</section>';
 }
 
 const enc = encodeURIComponent;
