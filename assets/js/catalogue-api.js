@@ -64,7 +64,7 @@ function buildQuery(filters, offset) {
 // Supports the same filters as the former Supabase-client implementation.
 // All pages are fetched in 1,000-row batches so broad catalogues are complete.
 export async function fetchProducts(filters = {}) {
-  const { skipCache, ...queryFilters } = filters;
+  const { skipCache, throwOnError, ...queryFilters } = filters;
   const cacheKey = CACHE_PREFIX + JSON.stringify(queryFilters);
 
   if (!skipCache) {
@@ -99,6 +99,7 @@ export async function fetchProducts(filters = {}) {
     return rows;
   } catch (error) {
     console.error('Error fetching products:', error);
+    if (throwOnError) throw error;
     return [];
   }
 }
