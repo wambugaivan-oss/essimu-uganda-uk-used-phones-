@@ -112,6 +112,18 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 @media(max-width:600px){.footer-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:420px){.footer-grid{grid-template-columns:1fr;}}
 </style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Are Apple Watch and Samsung Galaxy Watch models available at Essimu Uganda?","acceptedAnswer":{"@type":"Answer","text":"Check the live smartwatch catalogue or contact Essimu Uganda to confirm current models and availability."}},
+    {"@type":"Question","name":"Does Essimu Uganda list brand-new and UK-used smartwatches?","acceptedAnswer":{"@type":"Answer","text":"The smartwatch catalogue supports brand-new and UK-used conditions. Check each listing and confirm the device details before ordering."}},
+    {"@type":"Question","name":"Can I confirm smartwatch compatibility before buying?","acceptedAnswer":{"@type":"Answer","text":"Share your phone model and the smartwatch you are considering with Essimu Uganda so the team can help check compatibility."}},
+    {"@type":"Question","name":"How can I check current smartwatch prices and stock in Uganda?","acceptedAnswer":{"@type":"Answer","text":"Contact Essimu Uganda for the latest price and availability because stock and prices can change."}}
+  ]
+}
+</script>
 <link rel="stylesheet" href="/assets/css/site-shell.css">
 </head>
 <body>
@@ -176,6 +188,20 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 <div class="breadcrumb"><a href="/">Home</a> / Smartwatches</div>
 <h1>Smartwatches in <em>Uganda</em></h1>
 <p>Apple Watch and Samsung Galaxy Watch — brand new and UK used, tested and priced fairly at Essimu Uganda.</p>
+</section>
+
+<section class="section" aria-labelledby="smartwatch-guide-title" style="padding-top:8px;padding-bottom:28px;">
+  <div style="max-width:900px;">
+    <h2 id="smartwatch-guide-title" style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:12px;">Shop Apple Watch and Samsung Galaxy Watch in Uganda</h2>
+    <p style="color:var(--text2);line-height:1.75;margin-bottom:12px;">Explore smartwatch options from Essimu Uganda in Kampala. Listings shown below are drawn from our current catalogue and may include brand-new and UK-used devices. Availability, model, condition and price can change, so confirm the exact watch and its current details with our team before making payment.</p>
+    <p style="color:var(--text2);line-height:1.75;margin-bottom:12px;">When comparing a smartwatch, check its model and size, condition, battery performance, included accessories, compatibility with your phone and the features you need. For a UK-used watch, ask our team to confirm the specific device's condition and what is included in the package.</p>
+    <h3 style="font-family:var(--font-display);font-size:1.05rem;margin:18px 0 8px;">Smartwatch buying questions</h3>
+    <p style="color:var(--text2);line-height:1.7;margin-bottom:8px;"><strong>Are Apple Watch and Samsung Galaxy Watch models available?</strong><br>Check the live catalogue below or contact Essimu Uganda on WhatsApp to confirm current models and availability.</p>
+    <p style="color:var(--text2);line-height:1.7;margin-bottom:8px;"><strong>Do you sell brand-new and UK-used smartwatches?</strong><br>Our catalogue supports both conditions. The condition of each available device is shown on its listing; confirm the details before ordering.</p>
+    <p style="color:var(--text2);line-height:1.7;margin-bottom:8px;"><strong>Can I confirm compatibility before buying?</strong><br>Yes. Share your phone model and the smartwatch you are considering so our team can help you check compatibility.</p>
+    <p style="color:var(--text2);line-height:1.7;"><strong>How do I check today's price and stock?</strong><br>Prices and stock can change. Contact our team for the latest price and availability before payment.</p>
+    <p style="margin-top:14px;"><a href="https://wa.me/256756922058?text=Hello%2C%20please%20share%20current%20smartwatch%20models%2C%20prices%20and%20availability." style="color:var(--blue);font-weight:700;">Ask Essimu Uganda about smartwatch availability →</a></p>
+  </div>
 </section>
 
 <section class="section">
@@ -301,9 +327,21 @@ function applyFiltersAndRender(){
 
 async function init(){
   grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);">Loading Smartwatches…</div>';
-  ALL_PRODUCTS = await fetchProducts({ category: 'Smartwatch' });
-  cntAll.textContent = ALL_PRODUCTS.length;
-  applyFiltersAndRender();
+  try {
+    ALL_PRODUCTS = await fetchProducts({ category: 'Smartwatch', throwOnError: true });
+    cntAll.textContent = ALL_PRODUCTS.length;
+    if (!ALL_PRODUCTS.length) {
+      countEl.textContent = 'No smartwatch listings are currently available.';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px 18px;color:var(--text2);"><h2 style="font-size:1.05rem;margin-bottom:8px;color:var(--text);">No smartwatch listings right now</h2><p>Our online catalogue has no active smartwatch listings at the moment. Contact us to check availability or ask about upcoming stock.</p><p style="margin-top:16px;"><a href="https://wa.me/256756922058?text=Hello%2C%20do%20you%20have%20any%20smartwatches%20available%3F" style="color:var(--blue);font-weight:700;">Check availability on WhatsApp →</a></p></div>';
+      return;
+    }
+    applyFiltersAndRender();
+  } catch (error) {
+    console.error('Unable to load smartwatch listings:', error);
+    cntAll.textContent = '—';
+    countEl.textContent = 'Smartwatch listings could not be loaded.';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px 18px;color:var(--text2);"><h2 style="font-size:1.05rem;margin-bottom:8px;color:var(--text);">Catalogue temporarily unavailable</h2><p>Please try again shortly or contact our team to confirm smartwatch availability.</p><p style="margin-top:16px;"><a href="https://wa.me/256756922058?text=Hello%2C%20I%20need%20help%20checking%20smartwatch%20availability." style="color:var(--blue);font-weight:700;">Contact us on WhatsApp →</a></p></div>';
+  }
 }
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
