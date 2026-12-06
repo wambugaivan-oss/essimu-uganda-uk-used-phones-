@@ -57,18 +57,31 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!token || !productId) return;
   const button=document.getElementById('submit');
-  button.disabled=true;button.textContent='Submitting…';feedback.textContent='';
-  const {error}=await supabase.rpc('submit_essimu_product_review',{
-    p_review_token:token,
-    p_product_id:productId,
-    p_reviewer_name:document.getElementById('name').value.trim(),
-    p_rating:Number(document.getElementById('rating').value),
-    p_review_text:document.getElementById('review').value.trim()
-  });
-  button.disabled=false;button.textContent='Submit review';
-  if(error){feedback.textContent=error.message;return;}
-  form.hidden=true;
-  feedback.textContent='Thank you. Your verified-purchase review has been received and will appear after our team approves it.';
+  button.disabled=true;
+  button.textContent='Submitting…';
+  feedback.textContent='';
+  try {
+    const {error}=await supabase.rpc('submit_essimu_product_review',{
+      p_review_token:token,
+      p_product_id:productId,
+      p_reviewer_name:document.getElementById('name').value.trim(),
+      p_rating:Number(document.getElementById('rating').value),
+      p_review_text:document.getElementById('review').value.trim()
+    });
+    if(error) {
+      feedback.textContent='We could not submit your review. Please try again, or contact Essimu Uganda on WhatsApp at 0756 922 058.';
+      console.error('Verified product review submission failed:', error);
+      return;
+    }
+    form.hidden=true;
+    feedback.textContent='Thank you. Your verified-purchase review has been received and will appear after our team approves it.';
+  } catch (error) {
+    console.error('Verified product review request failed:', error);
+    feedback.textContent='A connection problem prevented your review from being submitted. Please check your internet connection and try again.';
+  } finally {
+    button.disabled=false;
+    button.textContent='Submit review';
+  }
 });
 </script>
 </body>
