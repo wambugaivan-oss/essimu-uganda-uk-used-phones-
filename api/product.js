@@ -132,7 +132,37 @@ function structuredData(p, url, crumb, reviews) {
   // Include any real product image available to the page, including the
   // model-specific catalogue fallback. Never invent a product image URL.
   if (p.image) product.image = p.image;
-  if (reviews && reviews.length) product.aggregateRating = { '@type': 'AggregateRating', ratingValue: (reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / reviews.length).toFixed(1), reviewCount: String(reviews.length), bestRating: '5', worstRating: '1' };
+  // Only approved, genuine customer feedback is eligible for review markup.
+  // Keep individual reviews and the aggregate score consistent with the same set.
+  const validReviews = (reviews || []).filter(r => {
+    const rating = Number(r.rating);
+    return Number.isFinite(rating) && rating >= 1 && rating <= 5 &&
+      r.reviewer_name && r.created_at;
+  });
+  if (validReviews.length) {
+    product.review = validReviews.map(r => {
+      const review = {
+        '@type': 'Review',
+        author: { '@type': 'Person', name: r.reviewer_name },
+        datePublished: new Date(r.created_at).toISOString(),
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: String(Number(r.rating)),
+          bestRating: '5',
+          worstRating: '1'
+        }
+      };
+      if (r.review_text) review.reviewBody = r.review_text;
+      return review;
+    });
+    product.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: (validReviews.reduce((sum, r) => sum + Number(r.rating), 0) / validReviews.length).toFixed(1),
+      reviewCount: String(validReviews.length),
+      bestRating: '5',
+      worstRating: '1'
+    };
+  }
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: crumb.name, path: crumb.path },
