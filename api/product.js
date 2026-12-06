@@ -108,6 +108,16 @@ function structuredData(p, url, crumb, reviews) {
     : { '@type': 'Offer', priceCurrency: 'UGX', price: String(p.price),
         availability, url, seller };
   if (condition) offer.itemCondition = condition;
+  // Link each product offer to the store-wide policies published on the Terms page.
+  // Change-of-mind returns are not accepted; qualifying faults are handled under
+  // the two-week guarantee and product warranty described on that page.
+  offer.hasMerchantReturnPolicy = { '@id': SITE_URL + '/terms.html#merchant-return-policy' };
+  // Reuse the published delivery service: Kampala delivery is free where available;
+  // delivery elsewhere in Uganda is quoted by location, not assigned a false flat fee.
+  offer.shippingDetails = {
+    '@type': 'OfferShippingDetails',
+    hasShippingService: { '@id': SITE_URL + '/terms.html#shipping-service' }
+  };
   const product = {
     '@type': 'Product',
     '@id': url + '#product',
