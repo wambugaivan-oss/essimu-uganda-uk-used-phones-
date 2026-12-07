@@ -33,7 +33,7 @@ const EXTRA_CSS = `
 
 const SCRIPT = `<script type="module">
 import { fetchProducts } from './assets/js/catalogue-api.js';
-import { renderProductGrid, injectProductSchema } from './assets/js/products.js';
+import { renderProductGrid, injectProductItemListSchema } from './assets/js/products.js';
 
 const KIDS = __KIDS__;
 const grid = document.getElementById('productsGrid');
@@ -92,7 +92,7 @@ async function init(){
     option.value = brand; option.textContent = brand;
     brandSelect.appendChild(option);
   });
-  if (ALL_PRODUCTS.length) injectProductSchema(ALL_PRODUCTS, document.querySelector('link[rel="canonical"]').href);
+  if (ALL_PRODUCTS.length) injectProductItemListSchema(ALL_PRODUCTS, document.querySelector('link[rel="canonical"]').href);
   applyFiltersAndRender();
 }
 
