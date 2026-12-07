@@ -1388,11 +1388,21 @@ function productUrl(product, basePageUrl) {
   return base;
 }
 
+function productSchemaName(product) {
+  const brand = String(product && product.brand || '').trim();
+  const model = String(product && product.model || '').trim();
+  if (!brand) return model;
+  if (!model) return brand;
+  if (brand.toLowerCase() === 'google pixel' && /^pixel\\b/i.test(model)) return 'Google ' + model;
+  if (model.toLowerCase().startsWith(brand.toLowerCase() + ' ')) return model;
+  return brand + ' ' + model;
+}
+
 function productToSchema(product, pageUrl) {
   const url = productUrl(product, pageUrl);
   const node = {
     '@type': 'Product',
-    name: `${product.brand} ${product.model}`.trim(),
+    name: productSchemaName(product),
     url,
     image: productImage(product),
     description: specsLine(product) || `${product.brand} ${product.model} (${product.condition}) — available at Essimu Uganda, William Street, Kampala.`,
@@ -1425,6 +1435,52 @@ function productToSchema(product, pageUrl) {
 // array that got rendered into cards. Injects a single <script
 // type="application/ld+json"> into <head> — it does not touch the
 // existing static Store/BreadcrumbList block already in the page.
+// Catalogue pages describe collections of products, not one purchasable product.
+// Use ItemList links to the individual product detail URLs so Google does not
+// interpret every card on a listing page as a separate merchant listing.
+export function injectProductItemListSchema(products, pageUrl) {
+  if (!Array.isArray(products) || !products.length) return;
+
+  const page = pageUrl || document.querySelector('link[rel="canonical"]')?.href || location.href;
+  const catalogue = globalThis.EssimuCatalogue;
+  if (!catalogue || typeof catalogue.productPath !== 'function') return;
+
+  const items = products
+    .filter(p => p && p.id !== undefined && p.id !== null && p.price != null && p.stock !== 0)
+    .map(p => {
+      const path = catalogue.productPath(p);
+      if (!path) return null;
+      return {
+        '@type': 'ListItem',
+        position: 0,
+        name: productSchemaName(p),
+        url: new URL(path, location.origin).href
+      };
+    })
+    .filter(Boolean);
+
+  if (!items.length) return;
+  items.forEach((item, index) => { item.position = index + 1; });
+
+  const existing = document.getElementById('product-schema-jsonld');
+  if (existing) existing.remove();
+
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.id = 'product-schema-jsonld';
+  script.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': page.split('#')[0] + '#catalogue-list',
+    url: page.split('#')[0],
+    numberOfItems: items.length,
+    itemListElement: items
+  });
+  document.head.appendChild(script);
+
+  return { total: products.length, listed: items.length };
+}
+
 export function injectProductSchema(products, pageUrl) {
   if (!Array.isArray(products) || !products.length) return;
 
