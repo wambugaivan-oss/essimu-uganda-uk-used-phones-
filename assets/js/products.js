@@ -1443,17 +1443,19 @@ export function injectProductItemListSchema(products, pageUrl) {
 
   const page = pageUrl || document.querySelector('link[rel="canonical"]')?.href || location.href;
   const catalogue = globalThis.EssimuCatalogue;
-  if (!catalogue || typeof catalogue.productPath !== 'function') return;
+  if (!catalogue || typeof catalogue.toProduct !== 'function' ||
+      typeof catalogue.productPath !== 'function' ||
+      typeof catalogue.hasOwnPage !== 'function') return;
 
   const items = products
-    .filter(p => p && p.id !== undefined && p.id !== null && p.price != null && p.stock !== 0)
-    .map(p => {
-      const path = catalogue.productPath(p);
+    .map(row => {
+      const product = catalogue.toProduct(row);
+      if (!product || !catalogue.hasOwnPage(product)) return null;
+      const path = catalogue.productPath(product);
       if (!path) return null;
       return {
         '@type': 'ListItem',
         position: 0,
-        name: productSchemaName(p),
         url: new URL(path, location.origin).href
       };
     })
