@@ -129,6 +129,17 @@
   }
   .brand-toggle a.active{border-color:var(--gold);color:var(--gold);}
 
+
+  .phone-search{margin:0 0 22px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;}
+  .phone-search label{display:block;color:var(--gold-soft);font-size:14px;font-weight:700;margin-bottom:9px;}
+  .phone-search .search-wrap{position:relative;}
+  .phone-search input{width:100%;padding:14px 46px 14px 15px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:15px;outline:none;}
+  .phone-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.12);}
+  .phone-search .search-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--text-dim);pointer-events:none;font-size:18px;}
+  .phone-search .search-hint{color:var(--text-dim);font-size:12.5px;margin:8px 0 0;}
+  .phone-search .search-status{color:var(--gold-soft);font-size:13px;margin:9px 0 0;min-height:19px;}
+  .no-search-results{display:none;margin:12px 0;padding:18px;border:1px dashed var(--line);border-radius:9px;color:var(--text-dim);text-align:center;}
+
   .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;}
   table{width:100%;border-collapse:collapse;min-width:560px;}
   thead th{
@@ -316,6 +327,17 @@
   <div class="wrap" style="padding:0;">
     <h2>Weekly Installment Prices</h2>
     <p class="sub">First deposit and weekly payment for each model. Prices in Uganda Shillings (UGX).</p>
+
+    <div class="phone-search">
+      <label for="installmentPhoneSearch">Find your phone</label>
+      <div class="search-wrap">
+        <input id="installmentPhoneSearch" type="search" placeholder="Search iPhone 15 Pro, Galaxy S24 Ultra, Pixel 9..." autocomplete="off" aria-describedby="installmentSearchHint installmentSearchStatus">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+      </div>
+      <p class="search-hint" id="installmentSearchHint">Type any phone model to find its first deposit and weekly payment.</p>
+      <p class="search-status" id="installmentSearchStatus" aria-live="polite"></p>
+    </div>
+    <p class="no-search-results" id="installmentNoResults">No matching phone found. Try another model name, or contact us on WhatsApp.</p>
 
     <div class="brand-toggle">
       <a href="#samsung-plans" class="active">Samsung</a>
@@ -529,6 +551,40 @@
   <a class="call" href="tel:+256756922058">Call</a>
   <a class="wa" href="https://wa.me/256756922058?text=Hello%2C%20I%20want%20to%20buy%20a%20phone%20on%20weekly%20installments">WhatsApp Us</a>
 </div>
+
+
+<script>
+(function(){
+  const input=document.getElementById('installmentPhoneSearch');
+  const status=document.getElementById('installmentSearchStatus');
+  const empty=document.getElementById('installmentNoResults');
+  const pricing=document.getElementById('pricing');
+  if(!input||!pricing)return;
+  const groups=Array.from(pricing.querySelectorAll('.table-scroll')).map(box=>({box,heading:box.previousElementSibling,rows:Array.from(box.querySelectorAll('tbody tr'))}));
+  function searchPhones(){
+    const query=input.value.trim().toLowerCase().replace(/\\s+/g,' ');
+    let matches=0;
+    groups.forEach(group=>{
+      let groupMatches=0;
+      group.rows.forEach(row=>{
+        const model=(row.querySelector('td.model')?.textContent||'').toLowerCase();
+        const brand=group.heading?.textContent?.toLowerCase()||'';
+        const searchable=(brand+' '+model).replace(/\\s+/g,' ');
+        const found=!query||searchable.includes(query)||model.replace(/galaxy z? fold/g,'fold').includes(query);
+        row.hidden=!found;
+        if(found){matches++;groupMatches++;}
+      });
+      group.box.hidden=!!query&&!groupMatches;
+      if(group.heading&&group.heading.tagName==='H3')group.heading.hidden=!!query&&!groupMatches;
+    });
+    empty.style.display=query&&matches===0?'block':'none';
+    status.textContent=query?(matches?matches+' matching phone'+(matches===1?'':'s')+' found.':'No matching models.'):'Search across all available installment phones.';
+  }
+  input.addEventListener('input',searchPhones);
+  input.addEventListener('keydown',event=>{if(event.key==='Escape'){input.value='';searchPhones();}});
+  searchPhones();
+})();
+</script>
 
 </body>
 </html>
