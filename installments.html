@@ -569,7 +569,7 @@
       group.rows.forEach(row=>{
         const model=(row.querySelector('td.model')?.textContent||'').toLowerCase();
         const brand=group.heading?.textContent?.toLowerCase()||'';
-        const searchable=(brand+' '+model).replace(/\\s+/g,' ');
+        const aliases=brand.includes('galaxy')?' samsung galaxy':brand.includes('pixel')?' google pixel':brand.includes('iphone')?' apple iphone':'';\n        const searchable=(brand+' '+model+aliases).replace(/\\s+/g,' ');
         const found=!query||searchable.includes(query)||model.replace(/galaxy z? fold/g,'fold').includes(query);
         row.hidden=!found;
         if(found){matches++;groupMatches++;}
