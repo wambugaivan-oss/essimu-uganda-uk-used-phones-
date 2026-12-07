@@ -300,7 +300,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 6% 
 // database, simply repurposed as the "show on Hot Deals" switch.
 // ============================================================
 import { fetchProducts } from './assets/js/catalogue-api.js';
-import { PROMO_DISCOUNT_PERCENT, promoPrice, fmtUGX, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, injectProductSchema, highlightProductFromHash } from './assets/js/products.js';
+import { PROMO_DISCOUNT_PERCENT, promoPrice, fmtUGX, buildWhatsAppLink, discountPercent, specsLine, BRAND_EMOJI, CATEGORY_EMOJI, injectProductItemListSchema, highlightProductFromHash } from './assets/js/products.js';
 
 const contentEl = document.getElementById('dealsContent');
 const countEl = document.getElementById('resultsCount');
@@ -413,7 +413,7 @@ async function init() {
     .sort((a, b) => brandRank(a.brand) - brandRank(b.brand) || String(a.brand).localeCompare(b.brand) || b.price - a.price);
   const others = rows.filter(p => p.category !== 'Phone' && p.featured);
   ALL_DEALS = phones.concat(others);
-  injectProductSchema(ALL_DEALS.slice(0, 30), document.querySelector('link[rel="canonical"]').href);
+  injectProductItemListSchema(ALL_DEALS.slice(0, 30), document.querySelector('link[rel="canonical"]').href);
   render();
 }
 
