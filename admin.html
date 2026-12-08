@@ -114,6 +114,78 @@ tbody tr:hover{background:var(--surface2);}
   tbody td{display:flex;justify-content:space-between;border:none;padding:4px 0;}
   tbody td:before{content:attr(data-label);color:var(--text3);font-size:.7rem;}
 }
+
+/* ESSIMU admin responsive refinement */
+#adminScreen{min-width:0}
+header{gap:12px;flex-wrap:wrap}
+main{width:min(100% - 40px,1440px);max-width:1440px}
+.tabs{min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:var(--surface2) transparent}
+.tab-btn{flex:0 0 auto;min-height:44px;margin-right:8px;padding:10px 12px}
+.toolbar{min-width:0}
+.toolbar input,.toolbar select{min-width:min(180px,100%)}
+#tableWrap,#blogTableWrap,#salesWrap,#reviewsWrap,#reqWrap{min-width:0;max-width:100%;overflow-x:auto}
+#tableWrap table,#blogTableWrap table,#salesWrap table,#reviewsWrap table,#reqWrap table{min-width:680px}
+.form-row>*{min-width:0;max-width:100%}
+.modal-overlay{padding:16px}
+.modal{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+.chat-inbox{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.chat-list,.chat-thread{min-width:0}
+button,input,select{min-height:40px}
+@media(max-width:900px){
+  main{width:100%;padding:16px 18px 48px}
+  header{padding:12px 18px}
+  .chat-inbox{grid-template-columns:minmax(0,1fr)}
+  .chat-list-items{max-height:220px}
+  .chat-messages{min-height:220px}
+}
+@media(max-width:700px){
+  header{align-items:flex-start}
+  header>div{width:100%;justify-content:space-between;gap:8px!important}
+  header .stats{font-size:.72rem}
+  main{padding:12px 12px 36px}
+  .tabs{gap:4px;margin:0 -12px 16px;padding:0 12px}
+  .tab-btn{font-size:.78rem;padding:9px 10px;margin-right:0}
+  .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  .toolbar input,.toolbar select{width:100%;min-width:0;grid-column:span 1}
+  .toolbar input:first-child{grid-column:1/-1}
+  .toolbar button{width:100%;min-height:44px;white-space:normal}
+  .req-card{padding:12px}
+  .req-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .form-row label{grid-column:1}
+  .checkbox-row{flex-direction:column;gap:10px}
+  .form-actions{position:sticky;bottom:-1px;background:var(--surface);padding:12px 0 2px;z-index:2}
+  .form-actions button{flex:1;min-height:44px}
+  .modal-overlay{padding:8px;align-items:flex-end}
+  .modal,.modal.modal-wide{width:100%;max-width:none;margin:0;max-height:94dvh;border-radius:14px 14px 8px 8px;padding:18px 14px}
+  .chat-inbox{gap:10px}
+  .chat-list-items{max-height:190px}
+  .chat-thread-head{flex-wrap:wrap}
+  .chat-messages{padding:10px;min-height:190px;max-height:42dvh}
+  .chat-bubble{max-width:94%}
+  .chat-reply{padding:10px}
+  .chat-reply textarea{min-height:64px}
+  .row-actions{flex-wrap:wrap;justify-content:flex-end}
+  .row-actions button{min-height:40px}
+  table,thead,tbody,tr{display:block}
+  thead{display:none}
+  tbody tr{padding:12px 10px;border-top:1px solid var(--border)}
+  tbody td{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border:0;padding:6px 0;text-align:right;overflow-wrap:anywhere}
+  tbody td:before{content:attr(data-label);flex:0 0 34%;text-align:left;color:var(--text3);font-size:.68rem;text-transform:uppercase;letter-spacing:.03em}
+  tbody td>*{min-width:0}
+}
+@media(max-width:380px){
+  .toolbar{grid-template-columns:minmax(0,1fr)}
+  .toolbar input:first-child{grid-column:1}
+  .req-grid{grid-template-columns:minmax(0,1fr)}
+  header h1{font-size:1rem}
+  header>div{flex-wrap:wrap}
+}
+@media(min-width:1200px){
+  main{padding-top:24px}
+  .tabs{gap:12px}
+}
+
 </style>
 </head>
 <body>
@@ -247,8 +319,7 @@ tbody tr:hover{background:var(--surface2);}
           <form id="chatReplyForm" class="chat-reply">
             <textarea id="chatReplyText" maxlength="2000" placeholder="Write a reply…" required disabled></textarea>
             <div style="display:flex;justify-content:flex-end;"><button class="btn-primary" id="chatSendBtn" type="submit" disabled>Send reply</button></div>
-          </form>
-        </section>
+          </form>        </section>
       </div>
     </div>
   </main>
@@ -498,7 +569,6 @@ reqWrap.addEventListener('change', async (ev) => {
 document.getElementById('reqTypeFilter').addEventListener('change', renderRequests);
 document.getElementById('reqStatusFilter').addEventListener('change', renderRequests);
 document.getElementById('reqRefreshBtn').addEventListener('click', loadRequests);
-
 // ---------- TABS ----------
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -747,8 +817,7 @@ function renderBlogTable() {
   let list = ALL_POSTS.filter(p => {
     if (search && !p.title.toLowerCase().includes(search)) return false;
     if (statusF === 'published' && !p.published) return false;
-    if (statusF === 'draft' && p.published) return false;
-    return true;
+    if (statusF === 'draft' && p.published) return false;    return true;
   });
 
   if (list.length === 0) {
@@ -997,8 +1066,7 @@ document.getElementById('saveSaleBtn').addEventListener('click',async()=>{
     p_payment_method:document.getElementById('salePayment').value||null,
     p_items:items,
     p_notes:document.getElementById('saleNotes').value.trim()||null
-  });
-  btn.disabled=false;
+  });  btn.disabled=false;
   if(error){feedback.textContent='Sale not recorded: '+error.message;return;}
   feedback.textContent='Sale recorded · '+data.receipt_number+' · UGX '+Number(data.total_ugx).toLocaleString('en-UG')+'. Stock has been reduced.';
   document.getElementById('saleCustomer').value='';
@@ -1114,10 +1182,13 @@ document.getElementById('chatCloseBtn').addEventListener('click',async()=>{
   if(error){chatSetStatus('Could not close conversation: '+error.message,true);return;}
   await loadChatSessions();chatSetStatus('Conversation closed.');
 });
-setInterval(()=>{
+let chatRefreshInFlight=false;
+setInterval(async()=>{
   const panel=document.getElementById('tab-chats');
-  if(document.visibilityState==='visible' && panel && panel.classList.contains('active')) loadChatSessions();
-},15000);
+  if(chatRefreshInFlight || document.visibilityState!=='visible' || !panel || !panel.classList.contains('active')) return;
+  chatRefreshInFlight=true;
+  try { await loadChatSessions(); } finally { chatRefreshInFlight=false; }
+},30000);
 document.getElementById('chatReplyForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!ACTIVE_CHAT_ID)return;
   const input=document.getElementById('chatReplyText');const message=input.value.trim();if(!message)return;
