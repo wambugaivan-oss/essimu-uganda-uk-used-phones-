@@ -1114,6 +1114,10 @@ document.getElementById('chatCloseBtn').addEventListener('click',async()=>{
   if(error){chatSetStatus('Could not close conversation: '+error.message,true);return;}
   await loadChatSessions();chatSetStatus('Conversation closed.');
 });
+setInterval(()=>{
+  const panel=document.getElementById('tab-chats');
+  if(document.visibilityState==='visible' && panel && panel.classList.contains('active')) loadChatSessions();
+},15000);
 document.getElementById('chatReplyForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!ACTIVE_CHAT_ID)return;
   const input=document.getElementById('chatReplyText');const message=input.value.trim();if(!message)return;
