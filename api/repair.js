@@ -205,17 +205,17 @@ function hubPage(brand) {
   const body = '<main class="pp">' + crumbsHtml(crumbs) +
     '<div class="pp-brand">' + esc(title) + ' repair guide</div><h1>' + esc(title) + ' Repair Prices in Kampala</h1>' +
     '<p class="pp-note">Browse repair prices using the same category tabs, model selector and live search as our full Repair Price Guide. Choose a repair and book it directly on WhatsApp.</p>' +
-    '<div class="pp-actions"><a class="pp-btn wa" href="' + esc(waLink(title, 'repair enquiry', 0)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Ask on WhatsApp</a><a class="pp-btn" href="/repair.html">Full repair price guide</a></div>' +
+    '<div class="pp-actions"><a class="pp-btn wa" href="' + 'https://wa.me/256756922058?text=Hello%20Essimu%20Uganda%2C%20I%20need%20a%20repair%20quote' + '" target="_blank" rel="noopener">' + WA_ICON + 'Ask on WhatsApp</a><a class="pp-btn" href="/repair.html">Full repair price guide</a></div>' +
     '<section class="pp-sec"><div class="tab-bar" id="rpTabBar" aria-label="Repair categories">' + tabs + '</div>' +
     '<div class="control-row"><select class="model-select" id="rpModelSelect" aria-label="Select device model"><option value="all">All Models</option></select>' +
     '<input class="search-input" id="rpSearchInput" type="search" placeholder="Search a part e.g. screen, battery, charging port..." aria-label="Search repair parts"></div>' +
     '<div class="results-count" id="rpResultsCount">' + initial.length + ' repair options found</div>' +
     '<div id="rpTableWrap"><div class="repair-table-wrap"><table><thead><tr><th>Model / Part</th><th>Category</th><th>Est. Duration</th><th>Price</th><th></th></tr></thead><tbody>' + initial.map(rowHtml).join('') + '</tbody></table></div></div>' +
     '<div role="navigation" aria-label="Other repair price guides" class="rp-hub-links"><h2>Repair prices by device</h2><div class="pp-links">' +
-    CATEGORIES.map(c => '<a href="' + hubPath(c.slug) + '">' + esc(c.label) + '</a>').join('') +
+    CATEGORIES.filter(c => brands.has(c.slug) || SUMMARY_TYPES.indexOf(c.slug) !== -1).map(c => '<a href="' + hubPath(c.slug) + '">' + esc(c.label) + '</a>').join('') +
     '</div></div></section>' +
     '<section class="pp-sec"><h2>Repair information</h2><ul><li>Prices and estimated times come from the same shared catalogue as the full repair price guide.</li><li>Every qualifying repair includes a 3-month warranty on the part replaced and repair done, subject to the <a href="/terms.html#repair-warranty">repair warranty terms</a>.</li><li>We confirm the exact quote and part availability after diagnosis.</li></ul></section></main>' +
-    '<script src="/assets/js/repair-data.js"><\\/script><script>(function(){' +
+    '<script src="/assets/js/repair-data.js"><\/script><script>(function(){' +
     'var tabs=document.getElementById("rpTabBar"),model=document.getElementById("rpModelSelect"),search=document.getElementById("rpSearchInput"),wrap=document.getElementById("rpTableWrap"),count=document.getElementById("rpResultsCount");' +
     'var activeCat=' + JSON.stringify(brand) + ',activeModel="all",term="";' +
     'var visuals={"phone-screen":[0,0],"phone-battery":[1,0],"phone-charging-port":[2,0],"phone-camera":[3,0],"phone-speaker":[0,1],"phone-motherboard":[1,1],"phone-back-glass":[2,1],"phone-flex-cable":[3,1],"laptop-screen":[0,2],"laptop-battery":[1,2],"laptop-keyboard":[2,2],"laptop-cooling-fan":[3,2],"ssd":[0,3],"ram":[1,3],"tv-panel":[2,3],"power-board":[3,3]};' +
@@ -227,7 +227,7 @@ function hubPage(brand) {
     'function render(){var list=PARTS.filter(function(p){return p.s===activeCat;});if(activeModel!=="all")list=list.filter(function(p){return p.m===activeModel;});if(term){var t=term.toLowerCase();list=list.filter(function(p){return (p.p+" "+p.m+" "+p.c).toLowerCase().indexOf(t)!==-1;});}count.textContent=list.length+" repair options found";if(!list.length){wrap.innerHTML="<div class=\\\"no-data-msg\\\">We do not have listed pricing for this category yet — <a href=\\\"https://wa.me/256756922058?text=Hello%2C%20I%20need%20a%20repair%20quote\\\" target=\\\"_blank\\\">WhatsApp us for a free quote</a>.</div>";return;}wrap.innerHTML="<div class=\\\"repair-table-wrap\\\"><table><thead><tr><th>Model / Part</th><th>Category</th><th>Est. Duration</th><th>Price</th><th></th></tr></thead><tbody>"+list.map(function(p){return "<tr><td data-label=\\\"Part\\\"><div class=\\\"part-cell\\\"><span class=\\\"part-visual\\\" role=\\\"img\\\" aria-label=\\\""+esc(p.p)+" component illustration\\\" style=\\\"background-position:"+pos(p)+"\\\"></span><span class=\\\"part-copy\\\"><span class=\\\"part-name\\\">"+esc(p.p)+"</span><span class=\\\"part-model\\\">"+esc(p.m)+"</span></span></div></td><td data-label=\\\"Category\\\">"+esc(p.c)+"</td><td data-label=\\\"Duration\\\" class=\\\"col-dur\\\">"+esc(p.d)+"</td><td data-label=\\\"Price\\\" class=\\\"part-price\\\">"+esc(fmt(p.pr))+"</td><td data-label=\\\"Booking\\\"><a class=\\\"part-wa\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\" href=\\\""+esc(wa(p.m,p.p,p.pr))+"\\\">Book</a></td></tr>";}).join("")+"</tbody></table></div>";}' +
     'tabs.addEventListener("click",function(e){var b=e.target.closest(".tab-btn");if(!b)return;tabs.querySelectorAll(".tab-btn").forEach(function(x){x.classList.remove("active");});b.classList.add("active");activeCat=b.getAttribute("data-slug");search.value="";term="";populate();render();});' +
     'model.addEventListener("change",function(){activeModel=model.value;render();});search.addEventListener("input",function(){term=search.value;render();});populate();' +
-    '})();<\\/script>';
+    '})();<\/script>';
   const schema = { '@context': 'https://schema.org', '@graph': [crumbsSchema(crumbs, url)] };
   return layout({
     title: title + ' Repair Prices Uganda | Essimu',
