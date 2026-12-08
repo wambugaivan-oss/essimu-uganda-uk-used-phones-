@@ -130,7 +130,7 @@ function modelPage(m) {
     '<a class="pp-btn" href="tel:+256756922058">Call 0756 922 058</a></div>\n' +
     '<section class="pp-sec rp-image-section"><h2>Repair reference image</h2><div class="rp-image-slot" role="img" aria-label="Image space reserved for ' + esc(m.name) + ' repair parts"><span>Image coming soon</span></div><p class="rp-image-caption">A reference image for this device and its repair components will be added here.</p></section>\n' +
     '<section class="pp-sec"><h2>' + esc(m.name) + ' repair price list</h2><div class="rp-wrap"><table class="rp-table"><thead><tr><th>Repair</th><th>Type</th><th>Price</th><th>Time</th></tr></thead><tbody>' +
-    parts.map((p, i) => '<tr id="repair-' + i + '"><td>' + esc(p.p) + '</td><td>' + esc(p.c) + '</td><td class="price">' + esc(fmt(p.pr)) + '</td><td class="time">' + esc(p.d) + '</td></tr>').join('') +
+    parts.map(p => '<tr id="repair-' + m.parts.indexOf(p) + '"><td>' + esc(p.p) + '</td><td>' + esc(p.c) + '</td><td class="price">' + esc(fmt(p.pr)) + '</td><td class="time">' + esc(p.d) + '</td></tr>').join('') +
     '</tbody></table></div></section>\n' +
     '<section class="pp-sec"><h2>What to expect</h2><ul>' +
     '<li>Free diagnosis: send a photo or describe the fault on WhatsApp and we will quote you.</li>' +
