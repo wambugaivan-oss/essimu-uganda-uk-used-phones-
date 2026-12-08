@@ -70,6 +70,28 @@ tbody tr:hover{background:var(--surface2);}
 .row-actions{display:flex;gap:6px;}
 .row-actions button{padding:5px 10px;font-size:.75rem;}
 
+
+/* Website chat inbox */
+.chat-inbox{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:14px;min-height:420px}
+.chat-list,.chat-thread{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.chat-list-head,.chat-thread-head{padding:12px 14px;background:var(--surface2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat-list-items{max-height:620px;overflow:auto}
+.chat-item{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-bottom:1px solid var(--border);border-radius:0;padding:13px 14px}
+.chat-item.active,.chat-item:hover{background:var(--surface2)}
+.chat-item strong{display:block;font-size:.88rem;margin-bottom:4px}
+.chat-item small{display:block;color:var(--text3);font-size:.72rem;margin-top:4px}
+.chat-preview{font-size:.78rem;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-status{font-size:.65rem;text-transform:uppercase;color:var(--green);font-weight:700}
+.chat-messages{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:440px;min-height:300px;overflow:auto}
+.chat-bubble{max-width:88%;padding:10px 12px;border-radius:10px;background:var(--surface2);font-size:.84rem;line-height:1.5;overflow-wrap:anywhere}
+.chat-bubble.admin{align-self:flex-end;background:rgba(59,130,246,.2)}
+.chat-bubble.assistant{align-self:flex-start;background:rgba(34,197,94,.12)}
+.chat-bubble small{display:block;color:var(--text3);font-size:.65rem;margin-top:5px}
+.chat-reply{border-top:1px solid var(--border);padding:12px;display:grid;gap:8px}
+.chat-reply textarea{min-height:76px}
+.chat-empty{padding:32px 18px;text-align:center;color:var(--text3);font-size:.85rem}
+@media(max-width:760px){.chat-inbox{grid-template-columns:1fr}.chat-list-items{max-height:250px}.chat-messages{min-height:220px;max-height:360px}}
+
 /* Modal */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;}
 .modal-overlay.open{display:flex;}
@@ -124,6 +146,7 @@ tbody tr:hover{background:var(--surface2);}
       <button class="tab-btn" data-tab="requests">Swaps &amp; Top-Ups <span id="reqNewCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
       <button class="tab-btn" data-tab="sales">Sales</button>
       <button class="tab-btn" data-tab="reviews">Product Reviews</button>
+      <button class="tab-btn" data-tab="chats">Customer Chats <span id="chatNewCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
     </div>
 
     <!-- ============ PRODUCTS TAB ============ -->
@@ -204,6 +227,29 @@ tbody tr:hover{background:var(--surface2);}
         <button class="btn-outline" id="reqRefreshBtn">Refresh</button>
       </div>
       <div id="reqWrap"><div class="loading">Loading requests…</div></div>
+    </div>
+
+    <!-- ============ CUSTOMER CHATS TAB ============ -->
+    <div class="tab-panel" id="tab-chats">
+      <div class="toolbar">
+        <strong>Website customer conversations</strong>
+        <button class="btn-outline" id="chatRefreshBtn" type="button">Refresh inbox</button>
+      </div>
+      <div id="chatInboxStatus" class="field-hint">Messages saved by the ESSIMU website chat appear here.</div>
+      <div class="chat-inbox">
+        <section class="chat-list">
+          <div class="chat-list-head"><strong>Conversations</strong><span id="chatListCount" class="field-hint"></span></div>
+          <div id="chatListItems" class="chat-list-items"><div class="loading">Open this tab to load conversations…</div></div>
+        </section>
+        <section class="chat-thread">
+          <div class="chat-thread-head"><strong id="chatThreadTitle">Select a conversation</strong><button class="btn-outline" id="chatCloseBtn" type="button" disabled>Close chat</button></div>
+          <div id="chatMessages" class="chat-messages"><div class="chat-empty">Choose a customer on the left to read their messages.</div></div>
+          <form id="chatReplyForm" class="chat-reply">
+            <textarea id="chatReplyText" maxlength="2000" placeholder="Write a reply…" required disabled></textarea>
+            <div style="display:flex;justify-content:flex-end;"><button class="btn-primary" id="chatSendBtn" type="submit" disabled>Send reply</button></div>
+          </form>
+        </section>
+      </div>
     </div>
   </main>
 </div>
@@ -460,6 +506,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'chats') loadChatSessions();
   });
 });
 
@@ -1000,6 +1047,82 @@ document.getElementById('reviewsRefreshBtn').addEventListener('click',loadReview
 document.getElementById('reviewStatusFilter').addEventListener('change',loadReviews);
 document.querySelector('[data-tab="sales"]').addEventListener('click',()=>{initSaleRows();loadSales();});
 document.querySelector('[data-tab="reviews"]').addEventListener('click',loadReviews);
+
+
+/* ============================================================
+   WEBSITE CUSTOMER CHAT INBOX
+   Reads and replies to website_chat_* records using the
+   signed-in owner account and the table's owner-only RLS rules.
+   ============================================================ */
+let ALL_CHAT_SESSIONS = [];
+let ACTIVE_CHAT_ID = null;
+let CHAT_MESSAGES = [];
+
+function chatDate(value) {
+  if (!value) return '';
+  return new Date(value).toLocaleString('en-GB', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function chatSetStatus(message, isError=false) {
+  const el=document.getElementById('chatInboxStatus');
+  el.textContent=message;
+  el.style.color=isError?'var(--red)':'var(--text3)';
+}
+async function loadChatSessions() {
+  const list=document.getElementById('chatListItems');
+  list.innerHTML='<div class="loading">Loading conversations…</div>';
+  const {data,error}=await supabase.from('website_chat_sessions').select('*').order('last_message_at',{ascending:false}).limit(100);
+  if(error){list.innerHTML='<div class="chat-empty">Could not load chats: '+reqEsc(error.message)+'</div>';chatSetStatus('Inbox access failed. Check the chat-table permissions.',true);return;}
+  ALL_CHAT_SESSIONS=data||[];
+  const openCount=ALL_CHAT_SESSIONS.filter(s=>s.status==='open').length;
+  const badge=document.getElementById('chatNewCount');
+  badge.textContent=openCount;badge.style.display=openCount?'inline-block':'none';
+  document.getElementById('chatListCount').textContent=ALL_CHAT_SESSIONS.length+' total';
+  if(!ALL_CHAT_SESSIONS.length){list.innerHTML='<div class="chat-empty">No website conversations yet. New customer messages will appear here.</div>';document.getElementById('chatMessages').innerHTML='<div class="chat-empty">No conversation selected.</div>';return;}
+  const {data:messages,error:msgError}=await supabase.from('website_chat_messages').select('session_id,sender,message,created_at').in('session_id',ALL_CHAT_SESSIONS.map(s=>s.id)).order('created_at',{ascending:false}).limit(500);
+  if(msgError){list.innerHTML='<div class="chat-empty">Could not load message previews: '+reqEsc(msgError.message)+'</div>';chatSetStatus('Could not read chat messages.',true);return;}
+  const latest={};(messages||[]).forEach(m=>{if(!latest[m.session_id])latest[m.session_id]=m;});
+  list.innerHTML=ALL_CHAT_SESSIONS.map(s=>{
+    const m=latest[s.id];const name=s.customer_name||'Website visitor';
+    return '<button type="button" class="chat-item '+(ACTIVE_CHAT_ID===s.id?'active':'')+'" data-chat-id="'+reqEsc(s.id)+'"><strong>'+reqEsc(name)+'</strong><div class="chat-preview">'+reqEsc(m?m.message:'No messages yet')+'</div><small>'+reqEsc(s.customer_phone||'No phone shared')+' · '+reqEsc(chatDate(s.last_message_at||s.created_at))+'</small><small><span class="chat-status">'+reqEsc(s.status)+'</span></small></button>';
+  }).join('');
+  chatSetStatus('Inbox is connected. New messages are loaded from Supabase.');
+  if(ACTIVE_CHAT_ID && ALL_CHAT_SESSIONS.some(s=>s.id===ACTIVE_CHAT_ID)) await openChat(ACTIVE_CHAT_ID);
+  else {ACTIVE_CHAT_ID=null;document.getElementById('chatThreadTitle').textContent='Select a conversation';}
+}
+async function openChat(id) {
+  ACTIVE_CHAT_ID=id;
+  const s=ALL_CHAT_SESSIONS.find(x=>x.id===id);if(!s)return;
+  document.querySelectorAll('.chat-item').forEach(el=>el.classList.toggle('active',el.dataset.chatId===id));
+  document.getElementById('chatThreadTitle').textContent=(s.customer_name||'Website visitor')+(s.customer_phone?' · '+s.customer_phone:'');
+  const {data,error}=await supabase.from('website_chat_messages').select('*').eq('session_id',id).order('created_at',{ascending:true}).limit(500);
+  const box=document.getElementById('chatMessages');
+  if(error){box.innerHTML='<div class="chat-empty">Could not load messages: '+reqEsc(error.message)+'</div>';return;}
+  CHAT_MESSAGES=data||[];
+  box.innerHTML=CHAT_MESSAGES.length?CHAT_MESSAGES.map(m=>'<div class="chat-bubble '+(m.sender==='admin'?'admin':m.sender==='assistant'?'assistant':'')+'">'+reqEsc(m.message).replace(/\n/g,'<br>')+'<small>'+reqEsc(m.sender)+' · '+reqEsc(chatDate(m.created_at))+'</small></div>').join(''):'<div class="chat-empty">No messages in this conversation yet.</div>';
+  box.scrollTop=box.scrollHeight;
+  document.getElementById('chatReplyText').disabled=false;
+  document.getElementById('chatSendBtn').disabled=false;
+  document.getElementById('chatCloseBtn').disabled=s.status==='closed';
+}
+document.getElementById('chatListItems').addEventListener('click',e=>{
+  const item=e.target.closest('[data-chat-id]');if(item)openChat(item.dataset.chatId);
+});
+document.getElementById('chatRefreshBtn').addEventListener('click',loadChatSessions);
+document.getElementById('chatCloseBtn').addEventListener('click',async()=>{
+  if(!ACTIVE_CHAT_ID)return;
+  const {error}=await supabase.from('website_chat_sessions').update({status:'closed'}).eq('id',ACTIVE_CHAT_ID);
+  if(error){chatSetStatus('Could not close conversation: '+error.message,true);return;}
+  await loadChatSessions();chatSetStatus('Conversation closed.');
+});
+document.getElementById('chatReplyForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!ACTIVE_CHAT_ID)return;
+  const input=document.getElementById('chatReplyText');const message=input.value.trim();if(!message)return;
+  const send=document.getElementById('chatSendBtn');send.disabled=true;send.textContent='Sending…';
+  const {error}=await supabase.from('website_chat_messages').insert({session_id:ACTIVE_CHAT_ID,sender:'admin',message});
+  if(error){chatSetStatus('Reply was not sent: '+error.message,true);send.disabled=false;send.textContent='Send reply';return;}
+  await supabase.from('website_chat_sessions').update({status:'contacted',last_message_at:new Date().toISOString()}).eq('id',ACTIVE_CHAT_ID);
+  input.value='';send.disabled=false;send.textContent='Send reply';await loadChatSessions();await openChat(ACTIVE_CHAT_ID);
+});
 
 // ---------- INIT ----------
 checkSession();
