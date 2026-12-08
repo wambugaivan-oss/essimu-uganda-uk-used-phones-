@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/foldable-phone-repairs/",
+      "destination": "/foldable-phone-repairs",
+      "permanent": true
+    },
+    {
       "source": "/lg",
       "destination": "/lg/",
       "permanent": true
@@ -37,6 +42,18 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/foldable-repairs-sitemap.xml",
+      "destination": "/api/foldable-repairs-sitemap"
+    },
+    {
+      "source": "/foldable-phone-repairs/:slug",
+      "destination": "/api/foldable-repairs?slug=:slug"
+    },
+    {
+      "source": "/foldable-phone-repairs",
+      "destination": "/api/foldable-repairs"
+    },
     {
       "source": "/crawl-index.html",
       "destination": "/api/crawl-index"
