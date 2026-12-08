@@ -8,3 +8,4 @@ Sitemap: https://essimuuganda.site/sitemap.xml
 Sitemap: https://essimuuganda.site/product-sitemap.xml
 Sitemap: https://essimuuganda.site/repair-sitemap.xml
 Sitemap: https://essimuuganda.site/blog-sitemap.xml
+Sitemap: https://essimuuganda.site/foldable-repairs-sitemap.xml
