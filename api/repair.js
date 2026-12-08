@@ -191,8 +191,8 @@ function hubPage(brand) {
     else if (/back glass|housing|back cover|controller shell/.test(name)) key = 'phone-back-glass';
     else if (/keyboard|trackpad/.test(name)) key = 'laptop-keyboard';
     else if (/cooling|fan/.test(name)) key = 'laptop-cooling-fan';
-    else if (/\\bssd\\b/.test(name)) key = 'ssd';
-    else if (/\\bram\\b|memory stick/.test(name)) key = 'ram';
+    else if (/ssd/.test(name)) key = 'ssd';
+    else if (/ram|memory stick/.test(name)) key = 'ram';
     else if (/power supply|power adapter|charger|cmos|pcb|circuit board/.test(name)) key = 'power-board';
     else if (/motherboard|logic board|graphics card/.test(name)) key = (p.s === 'desktops' || p.s === 'tvs') ? 'power-board' : 'phone-motherboard';
     const positions = {'phone-screen':[0,0],'phone-battery':[1,0],'phone-charging-port':[2,0],'phone-camera':[3,0],'phone-speaker':[0,1],'phone-motherboard':[1,1],'phone-back-glass':[2,1],'phone-flex-cable':[3,1],'laptop-screen':[0,2],'laptop-battery':[1,2],'laptop-keyboard':[2,2],'laptop-cooling-fan':[3,2],'ssd':[0,3],'ram':[1,3],'tv-panel':[2,3],'power-board':[3,3]};
@@ -219,7 +219,7 @@ function hubPage(brand) {
     'var tabs=document.getElementById("rpTabBar"),model=document.getElementById("rpModelSelect"),search=document.getElementById("rpSearchInput"),wrap=document.getElementById("rpTableWrap"),count=document.getElementById("rpResultsCount");' +
     'var activeCat=' + JSON.stringify(brand) + ',activeModel="all",term="";' +
     'var visuals={"phone-screen":[0,0],"phone-battery":[1,0],"phone-charging-port":[2,0],"phone-camera":[3,0],"phone-speaker":[0,1],"phone-motherboard":[1,1],"phone-back-glass":[2,1],"phone-flex-cable":[3,1],"laptop-screen":[0,2],"laptop-battery":[1,2],"laptop-keyboard":[2,2],"laptop-cooling-fan":[3,2],"ssd":[0,3],"ram":[1,3],"tv-panel":[2,3],"power-board":[3,3]};' +
-    'function esc(v){return String(v==null?"":v).replace(/[&<>"\\']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;","\\'":"&#39;"}[c];});}' +
+    'function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").split(String.fromCharCode(39)).join("&#39;");}' +
     'function fmt(n){return "UGX "+Number(n).toLocaleString("en-US");}' +
     'function pos(p){var n=(p.p+" "+p.c).toLowerCase(),k="phone-motherboard";if(/screen|display|digitizer|lcd|panel/.test(n))k=p.s==="laptops"?"laptop-screen":p.s==="tvs"?"tv-panel":"phone-screen";else if(/battery|cell replacement/.test(n))k=p.s==="laptops"?"laptop-battery":"phone-battery";else if(/charging port|dc jack|usb-c port|lightning connector|port repair/.test(n))k="phone-charging-port";else if(/camera/.test(n))k="phone-camera";else if(/speaker|earpiece|earbud/.test(n))k="phone-speaker";else if(/flex|cable|antenna/.test(n))k="phone-flex-cable";else if(/back glass|housing|back cover|controller shell/.test(n))k="phone-back-glass";else if(/keyboard|trackpad/.test(n))k="laptop-keyboard";else if(/cooling|fan/.test(n))k="laptop-cooling-fan";else if(/\\bssd\\b/.test(n))k="ssd";else if(/\\bram\\b|memory stick/.test(n))k="ram";else if(/power supply|power adapter|charger|cmos|pcb|circuit board/.test(n))k="power-board";else if(/motherboard|logic board|graphics card/.test(n))k=(p.s==="desktops"||p.s==="tvs")?"power-board":"phone-motherboard";var v=visuals[k]||[1,1];return (v[0]*100/3)+"% "+(v[1]*100/3)+"%";}' +
     'function wa(m,p,price){var msg="Hello, I want to book a repair: "+m+" - "+p+" ("+fmt(price)+")";return "https://wa.me/256756922058?text="+encodeURIComponent(msg);}' +
