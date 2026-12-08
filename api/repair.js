@@ -75,6 +75,8 @@ const pathOf = m => '/repair/' + m.slug;
 const hubPath = brand => '/repair/' + brand;
 
 const EXTRA_STYLE = `
+.rp-image-slot{min-height:190px;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border2);border-radius:14px;background:linear-gradient(135deg,var(--bg3),var(--surface));color:var(--text3);font-size:.88rem;font-weight:600}.rp-image-caption{font-size:.78rem;color:var(--text3);margin-top:8px}
+.rp-hub-controls{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(240px,1.2fr);gap:12px;margin:22px 0 10px}.rp-hub-controls select,.rp-hub-controls input{width:100%;min-height:46px;padding:11px 14px;border:1px solid var(--border2);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}.rp-hub-count{font-size:.8rem;color:var(--text2);margin:10px 0 14px}.rp-hub-table{width:100%;border-collapse:collapse;font-size:.88rem}.rp-hub-table th,.rp-hub-table td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--border);vertical-align:middle}.rp-hub-table th{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text2)}.rp-hub-table a{color:var(--text);font-weight:650}.rp-hub-table a:hover{color:var(--blue)}.rp-hub-model{display:block;font-size:.73rem;color:var(--text3);font-weight:400;margin-top:3px}.rp-hub-price{font-weight:800;white-space:nowrap}.rp-hub-empty{padding:24px;border:1px solid var(--border);border-radius:12px;color:var(--text2)}@media(max-width:650px){.rp-hub-controls{grid-template-columns:1fr}.rp-hub-table th:nth-child(2),.rp-hub-table td:nth-child(2){display:none}.rp-hub-table th,.rp-hub-table td{padding:10px 8px;font-size:.78rem}}
 .rp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
 .rp-table th,.rp-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
 .rp-table th{color:var(--text2);font-size:.74rem;text-transform:uppercase;letter-spacing:1px}
@@ -126,8 +128,9 @@ function modelPage(m) {
     'These are our current list prices; we confirm the exact price after a free diagnosis.</p>\n' +
     '<div class="pp-actions"><a class="pp-btn wa" href="' + esc(waLink('Hello Essimu Uganda, I need a repair for my ' + m.name)) + '" target="_blank" rel="noopener">' + WA_ICON + 'Book this repair on WhatsApp</a>' +
     '<a class="pp-btn" href="tel:+256756922058">Call 0756 922 058</a></div>\n' +
+    '<section class="pp-sec rp-image-section"><h2>Repair reference image</h2><div class="rp-image-slot" role="img" aria-label="Image space reserved for ' + esc(m.name) + ' repair parts"><span>Image coming soon</span></div><p class="rp-image-caption">A reference image for this device and its repair components will be added here.</p></section>\n' +
     '<section class="pp-sec"><h2>' + esc(m.name) + ' repair price list</h2><div class="rp-wrap"><table class="rp-table"><thead><tr><th>Repair</th><th>Type</th><th>Price</th><th>Time</th></tr></thead><tbody>' +
-    parts.map(p => '<tr><td>' + esc(p.p) + '</td><td>' + esc(p.c) + '</td><td class="price">' + esc(fmt(p.pr)) + '</td><td class="time">' + esc(p.d) + '</td></tr>').join('') +
+    parts.map((p, i) => '<tr id="repair-' + i + '"><td>' + esc(p.p) + '</td><td>' + esc(p.c) + '</td><td class="price">' + esc(fmt(p.pr)) + '</td><td class="time">' + esc(p.d) + '</td></tr>').join('') +
     '</tbody></table></div></section>\n' +
     '<section class="pp-sec"><h2>What to expect</h2><ul>' +
     '<li>Free diagnosis: send a photo or describe the fault on WhatsApp and we will quote you.</li>' +
@@ -152,20 +155,27 @@ function hubPage(brand) {
   const url = SITE + hubPath(brand);
   const title = HUB_TITLES[brand] || labelOf[brand];
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Repairs', path: '/repair.html' }, { name: title + ' repairs', path: null }];
-  const body = '<main class="pp">\n' + crumbsHtml(crumbs) + '\n<h1>' + esc(title) + ' Repair Prices in Kampala</h1>\n' +
-    '<p class="pp-note">Pick your model to see the price of each repair. Every repair is done at our shop on William Street, Kampala, with a 3-month repair warranty.</p>\n' +
-    '<div class="pp-actions"><a class="pp-btn wa" href="' + esc(waLink('Hello Essimu Uganda, I need a ' + title + ' repair')) + '" target="_blank" rel="noopener">' + WA_ICON + 'Ask on WhatsApp</a></div>\n' +
-    '<section class="pp-sec"><h2>' + list.length + ' ' + esc(title.toLowerCase()) + ' models</h2><div class="pp-grid">' +
-    list.map(m => {
-      const screen = m.parts.find(p => /^screen\b/i.test(p.p));
-      return '<a class="pp-card" href="' + pathOf(m) + '"><span class="pp-card-name">' + esc(m.name) + '</span><span class="pp-card-spec">' + m.parts.length + ' repairs priced</span>' +
-        (screen ? '<span class="pp-card-price">Screen from ' + esc(fmt(screen.pr)) + '</span>' : '') + '</a>';
-    }).join('') + '</div></section>\n' +
-    '<section class="pp-sec"><div class="pp-links"><a href="/repair.html">Full repair price guide</a></div></section>\n</main>';
+  const rows = list.flatMap(m => m.parts.slice().sort((a, b) => a.c.localeCompare(b.c) || a.p.localeCompare(b.p)).map((p, i) => ({
+    model: m, part: p, index: m.parts.indexOf(p)
+  })));
+  const body = '<main class="pp">\n' + crumbsHtml(crumbs) + '\n' +
+    '<div class="pp-brand">' + esc(title) + ' repair guide</div>\n<h1>' + esc(title) + ' Repair Prices in Kampala</h1>\n' +
+    '<p class="pp-note">Browse repair options from the same live repair catalogue used by our full Repair Price Guide. Filter by model or search for a part. Select any repair to open its model page at the exact repair and see the price, estimated time, warranty and booking details.</p>\n' +
+    '<div class="pp-actions"><a class="pp-btn wa" href="' + esc(waLink('Hello Essimu Uganda, I need a ' + title + ' repair')) + '" target="_blank" rel="noopener">' + WA_ICON + 'Ask on WhatsApp</a><a class="pp-btn" href="/repair.html">Full repair price guide</a></div>\n' +
+    '<section class="pp-sec"><h2>' + rows.length + ' repair options across ' + list.length + ' models</h2>' +
+    '<div class="rp-hub-controls"><select id="rpModelFilter" aria-label="Filter by model"><option value="">All ' + esc(title.toLowerCase()) + ' models</option>' +
+    list.map(m => '<option value="' + esc(m.name.toLowerCase()) + '">' + esc(m.name) + '</option>').join('') +
+    '</select><input id="rpPartSearch" type="search" placeholder="Search model or repair (screen, battery, camera…)" aria-label="Search repair options"></div>' +
+    '<p class="rp-hub-count" id="rpHubCount">' + rows.length + ' repair options found</p><div class="rp-wrap"><table class="rp-hub-table"><thead><tr><th>Repair / Model</th><th>Category</th><th>Estimated time</th><th>Price</th></tr></thead><tbody id="rpHubRows">' +
+    rows.map(r => '<tr data-model="' + esc(r.model.name.toLowerCase()) + '" data-search="' + esc((r.model.name + ' ' + r.part.p + ' ' + r.part.c).toLowerCase()) + '"><td><a href="' + pathOf(r.model) + '#repair-' + r.index + '">' + esc(r.part.p) + '<span class="rp-hub-model">' + esc(r.model.name) + '</span></a></td><td>' + esc(r.part.c) + '</td><td class="time">' + esc(r.part.d) + '</td><td class="rp-hub-price">' + esc(fmt(r.part.pr)) + '</td></tr>').join('') +
+    '</tbody></table></div><p class="rp-hub-empty" id="rpHubEmpty" hidden>No matching repairs found. Try another search or ask us for a quote on WhatsApp.</p></section>\n' +
+    '<section class="pp-sec"><h2>Repair information</h2><ul><li>Prices and estimated times are pulled from the same repair catalogue as the full price guide.</li><li>Every repair includes a 3-month warranty on the part replaced and repair done, subject to the <a href="/terms.html#repair-warranty">repair warranty terms</a>.</li><li>We confirm the exact quote after a free diagnosis.</li></ul></section>\n' +
+    '<section class="pp-sec"><div class="pp-links"><a href="/repair.html">Full repair price guide</a><a href="/terms.html#repair-warranty">Repair warranty terms</a></div></section>\n</main>' +
+    '<script>(function(){var model=document.getElementById("rpModelFilter"),search=document.getElementById("rpPartSearch"),rows=[].slice.call(document.querySelectorAll("#rpHubRows tr")),count=document.getElementById("rpHubCount"),empty=document.getElementById("rpHubEmpty");function apply(){var m=model.value,q=search.value.trim().toLowerCase(),n=0;rows.forEach(function(row){var show=(!m||row.getAttribute("data-model")===m)&&(!q||row.getAttribute("data-search").indexOf(q)!==-1);row.hidden=!show;if(show)n++;});count.textContent=n+" repair options found";empty.hidden=n!==0;}model.addEventListener("change",apply);search.addEventListener("input",apply);})();</script>';
   const schema = { '@context': 'https://schema.org', '@graph': [crumbsSchema(crumbs, url)] };
   return layout({
     title: title + ' Repair Prices Uganda | Essimu',
-    description: title + ' repair prices in Kampala for ' + list.length + ' models. Screen, battery and charging-port repairs with a 3-month warranty at Essimu Uganda.',
+    description: title + ' repair prices in Kampala. Browse ' + rows.length + ' model-specific screen, battery, camera and other repair options, with prices and estimated times from Essimu Uganda.',
     canonical: url, robots: 'index, follow', ogType: 'website', body, schema, extraStyle: EXTRA_STYLE
   });
 }
