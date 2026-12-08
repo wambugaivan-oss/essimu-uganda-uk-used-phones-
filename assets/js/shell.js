@@ -167,3 +167,42 @@
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', function () { window.setTimeout(start, 300); });
 })();
+
+// ------------------------------------------------------------
+// Sitewide repair links. Public pages load this shared shell,
+// so both repair hubs appear in every page footer.
+// ------------------------------------------------------------
+(function () {
+  function addRepairFooterLinks() {
+    var footer = document.querySelector('footer.site-footer, footer');
+    if (!footer) return;
+    var columns = Array.prototype.slice.call(footer.querySelectorAll('.footer-col'));
+    var services = columns.find(function (col) {
+      var heading = col.querySelector('.footer-col-title');
+      return heading && /shop\\s*&\\s*services/i.test(heading.textContent || '');
+    });
+    if (!services) {
+      var grid = footer.querySelector('.footer-grid');
+      if (!grid) return;
+      services = document.createElement('div');
+      services.className = 'footer-col';
+      var heading = document.createElement('div');
+      heading.className = 'footer-col-title';
+      heading.textContent = 'Repair Services';
+      services.appendChild(heading);
+      grid.appendChild(services);
+    }
+    [
+      ['/repair/samsung', 'Samsung Repairs'],
+      ['/repair/apple', 'Apple & iPhone Repairs']
+    ].forEach(function (item) {
+      if (services.querySelector('a[href="' + item[0] + '"]')) return;
+      var link = document.createElement('a');
+      link.href = item[0];
+      link.textContent = item[1];
+      services.appendChild(link);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addRepairFooterLinks);
+  else addRepairFooterLinks();
+})();
