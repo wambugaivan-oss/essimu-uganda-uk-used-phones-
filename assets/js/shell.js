@@ -179,7 +179,7 @@
     var columns = Array.prototype.slice.call(footer.querySelectorAll('.footer-col'));
     var services = columns.find(function (col) {
       var heading = col.querySelector('.footer-col-title');
-      return heading && /shop\\s*&\\s*services/i.test(heading.textContent || '');
+      return heading && /shop\s*&\s*services/i.test(heading.textContent || '');
     });
     if (!services) {
       var grid = footer.querySelector('.footer-grid');
@@ -194,7 +194,8 @@
     }
     [
       ['/repair/samsung', 'Samsung Repairs'],
-      ['/repair/apple', 'Apple & iPhone Repairs']
+      ['/repair/apple', 'Apple & iPhone Repairs'],
+      ['/foldable-phone-repairs', 'Fold & Flip Screen Repairs']
     ].forEach(function (item) {
       if (services.querySelector('a[href="' + item[0] + '"]')) return;
       var link = document.createElement('a');
