@@ -343,11 +343,11 @@ async function handler(req, res) {
   try {
     const slug = String((req.query && req.query.slug) || '').toLowerCase();
     const id = Catalogue.idFromSlug(slug);
-    if (!id) return send(res, 404, renderNotFound(), 'public, s-maxage=300');
+    if (!id) return send(res, 404, renderNotFound(), 'no-store');
 
     const found = await query('select=' + Catalogue.COLUMNS + '&id=eq.' + id + '&active=eq.true');
     const product = found[0] && Catalogue.toProduct(found[0]);
-    if (!product || !Catalogue.hasOwnPage(product)) return send(res, 404, renderNotFound(), 'public, s-maxage=300');
+    if (!product || !Catalogue.hasOwnPage(product)) return send(res, 404, renderNotFound(), 'no-store');
 
     const canonicalPath = Catalogue.productPath(product);
     if (canonicalPath !== '/product/' + slug.replace(/\/+$/, '')) {
