@@ -31,6 +31,15 @@
     (document.head || root).appendChild(link);
   }
 
+  // Shared premium visual layer. Kept separate from page and business logic.
+  if (!document.getElementById('essimu-premium-css')) {
+    var premium = document.createElement('link');
+    premium.id = 'essimu-premium-css';
+    premium.rel = 'stylesheet';
+    premium.href = '/assets/css/premium-ui.css';
+    (document.head || root).appendChild(premium);
+  }
+
   function saved() {
     try {
       var value = localStorage.getItem(KEY);
