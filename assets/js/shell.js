@@ -31,6 +31,15 @@
     (document.head || root).appendChild(link);
   }
 
+  // Premium visual layer (appearance only). Delete this block to undo it.
+  if (!document.getElementById('essimu-premium-css')) {
+    var premium = document.createElement('link');
+    premium.id = 'essimu-premium-css';
+    premium.rel = 'stylesheet';
+    premium.href = '/assets/css/premium.css';
+    (document.head || root).appendChild(premium);
+  }
+
   function saved() {
     try {
       var value = localStorage.getItem(KEY);
