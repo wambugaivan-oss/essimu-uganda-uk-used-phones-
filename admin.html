@@ -217,6 +217,7 @@ button,input,select{min-height:40px}
       <button class="tab-btn" data-tab="blog">Blog</button>
       <button class="tab-btn" data-tab="requests">Swaps &amp; Top-Ups <span id="reqNewCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
       <button class="tab-btn" data-tab="sales">Sales</button>
+      <button class="tab-btn" data-tab="orders">Website Orders <span id="websiteOrderCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
       <button class="tab-btn" data-tab="reviews">Product Reviews</button>
       <button class="tab-btn" data-tab="chats">Customer Chats <span id="chatNewCount" style="background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.7rem;display:none;"></span></button>
     </div>
@@ -280,6 +281,15 @@ button,input,select{min-height:40px}
         <strong>Recent sales</strong><button class="btn-outline" id="salesRefreshBtn">Refresh</button>
       </div>
       <div id="salesWrap"><div class="loading">Loading sales…</div></div>
+    </div>
+
+    <!-- ============ WEBSITE ORDERS TAB ============ -->
+    <div class="tab-panel" id="tab-orders">
+      <div class="toolbar">
+        <select id="websiteOrderStatus"><option value="">All order statuses</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+        <button class="btn-outline" id="websiteOrdersRefresh">Refresh orders</button>
+      </div>
+      <div id="websiteOrdersWrap"><div class="loading">Website orders will appear here.</div></div>
     </div>
 
     <!-- ============ PRODUCT REVIEWS TAB ============ -->
@@ -1074,6 +1084,40 @@ document.getElementById('saveSaleBtn').addEventListener('click',async()=>{
   document.getElementById('saleNotes').value='';
   initSaleRows();await loadProducts();await loadSales();
 });
+/* ============================================================
+   WEBSITE CHECKOUT ORDERS — owner-only admin view
+   ============================================================ */
+const websiteOrdersWrap=document.getElementById('websiteOrdersWrap');
+const orderMoney=n=>'UGX '+Number(n||0).toLocaleString('en-UG');
+async function loadWebsiteOrders(){
+  if(!websiteOrdersWrap)return;
+  websiteOrdersWrap.innerHTML='<div class="loading">Loading website orders…</div>';
+  let q=supabase.from('website_orders').select('id,order_reference,customer_name,customer_email,customer_phone,delivery_region,delivery_address,delivery_instructions,payment_method,status,total_ugx,created_at,website_order_items(id,product_name,quantity,unit_price_ugx,line_total_ugx)').order('created_at',{ascending:false}).limit(150);
+  const status=document.getElementById('websiteOrderStatus').value;if(status)q=q.eq('status',status);
+  const {data,error}=await q;
+  if(error){websiteOrdersWrap.innerHTML='<div class="req-card">Could not load website orders: '+reqEsc(error.message)+'</div>';return;}
+  const pending=(data||[]).filter(o=>o.status==='pending').length;
+  const badge=document.getElementById('websiteOrderCount');badge.textContent=pending;badge.style.display=pending?'inline-block':'none';
+  if(!data?.length){websiteOrdersWrap.innerHTML='<div class="loading">No website orders in this filter.</div>';return;}
+  const statuses=['pending','confirmed','processing','shipped','completed','cancelled'];
+  websiteOrdersWrap.innerHTML=data.map(o=>{
+    const items=(o.website_order_items||[]).map(i=>'<div>'+reqEsc(i.product_name)+' × '+i.quantity+' · '+orderMoney(i.line_total_ugx)+'</div>').join('');
+    const paymentLabel=({cash_on_delivery:'Cash on delivery / collection',mtn_momo:'MTN Mobile Money',airtel_money:'Airtel Money',bank_transfer:'Bank transfer'})[o.payment_method]||o.payment_method;
+    const phone=String(o.customer_phone||'').replace(/[^0-9]/g,'');
+    const wa=phone?'<a target="_blank" rel="noopener" href="https://wa.me/'+(phone.startsWith('256')?phone:phone.startsWith('0')?'256'+phone.slice(1):phone)+'?text='+encodeURIComponent('Hello '+o.customer_name+', this is ESSIMU Uganda. We received your order '+o.order_reference+'. We are contacting you to confirm it.')+'">WhatsApp customer</a>':'';
+    return '<article class="req-card"><div class="req-top"><strong class="req-ref">'+reqEsc(o.order_reference)+'</strong><span class="pill '+(o.status==='pending'?'pill-used':o.status==='cancelled'?'pill-inactive':'pill-new')+'">'+reqEsc(o.status)+'</span><span class="req-date">'+new Date(o.created_at).toLocaleString('en-GB')+'</span></div><div class="req-grid"><div><small>Customer</small>'+reqEsc(o.customer_name)+'<br>'+reqEsc(o.customer_phone)+'<br><a href="mailto:'+encodeURIComponent(o.customer_email)+'">'+reqEsc(o.customer_email)+'</a><br>'+wa+'</div><div><small>Delivery</small>'+reqEsc(o.delivery_region)+'<br>'+reqEsc(o.delivery_address)+'<br>'+reqEsc(o.delivery_instructions||'No extra instructions')+'</div><div><small>Payment preference</small>'+reqEsc(paymentLabel)+'</div><div><small>Items</small>'+items+'</div><div><small>Order total</small><strong>'+orderMoney(o.total_ugx)+'</strong></div></div><div class="toolbar" style="margin:14px 0 0"><select aria-label="Update order status" data-order-status="'+reqEsc(o.id)+'">'+statuses.map(st=>'<option value="'+st+'" '+(st===o.status?'selected':'')+'>'+st+'</option>').join('')+'</select><button class="btn-primary" type="button" data-save-order="'+reqEsc(o.id)+'">Update status</button></div></article>';
+  }).join('');
+}
+websiteOrdersWrap.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-save-order]');if(!btn)return;
+  const id=btn.dataset.saveOrder;const select=websiteOrdersWrap.querySelector('[data-order-status="'+id+'"]');if(!select)return;
+  btn.disabled=true;const {error}=await supabase.from('website_orders').update({status:select.value}).eq('id',id);
+  btn.disabled=false;if(error){alert('Order status was not updated: '+error.message);return;}await loadWebsiteOrders();
+});
+document.getElementById('websiteOrdersRefresh').addEventListener('click',loadWebsiteOrders);
+document.getElementById('websiteOrderStatus').addEventListener('change',loadWebsiteOrders);
+document.querySelector('[data-tab="orders"]').addEventListener('click',loadWebsiteOrders);
+
 async function loadSales(){
   const wrap=document.getElementById('salesWrap');wrap.innerHTML='<div class="loading">Loading sales…</div>';
   const {data,error}=await supabase.from('sales').select('id,receipt_number,customer_name,customer_whatsapp,channel,payment_method,status,total_ugx,created_at,review_token,sale_items(id,product_id,product_name,quantity,unit_price_ugx)').order('created_at',{ascending:false}).limit(100);
