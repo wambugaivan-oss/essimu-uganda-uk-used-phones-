@@ -236,3 +236,27 @@
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
   (document.head || document.documentElement).appendChild(script);
 })();
+
+
+// ------------------------------------------------------------
+// GA4 enquiry tracking — WhatsApp and phone link clicks
+// Uses delegated clicks so dynamically rendered product links
+// are included without changing individual page components.
+// ------------------------------------------------------------
+(function () {
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link || typeof window.gtag !== 'function') return;
+
+    var href = (link.getAttribute('href') || '').trim().toLowerCase();
+    var isWhatsApp = /^(https?:)?\\/\\/(wa\\.me|api\\.whatsapp\\.com|web\\.whatsapp\\.com)\\//.test(href);
+    var isPhone = href.indexOf('tel:') === 0;
+    if (!isWhatsApp && !isPhone) return;
+
+    window.gtag('event', isWhatsApp ? 'essimu_whatsapp_click' : 'essimu_phone_click', {
+      link_text: (link.innerText || link.getAttribute('aria-label') || '').trim().slice(0, 100),
+      link_type: isWhatsApp ? 'whatsapp' : 'phone',
+      page_path: window.location.pathname
+    });
+  });
+})();
