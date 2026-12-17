@@ -216,3 +216,23 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addRepairFooterLinks);
   else addRepairFooterLinks();
 })();
+
+
+// ------------------------------------------------------------
+// Google Analytics 4 — sitewide measurement
+// Loads on every public page through this shared shell.
+// ------------------------------------------------------------
+(function () {
+  var ID = 'G-RWMTWGNH69';
+  if (window.__essimuGa4Loaded) return;
+  window.__essimuGa4Loaded = true;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', ID);
+  var script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
+  (document.head || document.documentElement).appendChild(script);
+})();
