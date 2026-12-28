@@ -59,11 +59,27 @@ const rows = [
 const xml = buildFeedXml(rows);
 assert.equal((xml.match(/<item>/g) || []).length, 2, 'only the two valid phone rows should be emitted');
 assert.match(xml, /<g:id>10001<\/g:id>/, 'known exact-model fallback should be included');
-assert.match(xml, /<g:image_link>https:\/\/fdn2\.gsmarena\.com\/vv\/bigpic\/samsung-galaxy-s7-edge\.jpg<\/g:image_link>/, 'Samsung fallback image should be exact-model');
+assert.match(xml, /<g:image_link>https:\/\/essimuuganda\.site\/api\/merchant-image\?src=https%3A%2F%2Ffdn2\.gsmarena\.com%2Fvv%2Fbigpic%2Fsamsung-galaxy-s7-edge\.jpg<\/g:image_link>/, 'GSM Arena fallback should be served from ESSIMU domain');
 assert.doesNotMatch(xml, /<g:identifier_exists>no<\/g:identifier_exists>/, 'do not falsely claim branded phones lack product identifiers');
 assert.match(xml, /<title>Oppo Reno17 Pro<\/title>/, 'brand should not be duplicated in title');
 assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive invented imagery');
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
+
+assert.equal(validImageUrl('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s7-edge.jpg'), true,
+  'the approved GSM Arena image path should be accepted');
+assert.equal(validImageUrl('https://example.com/image.jpg'), false,
+  'the image proxy must reject unapproved hosts');
+assert.equal(validImageUrl('http://fdn2.gsmarena.com/vv/bigpic/image.jpg'), false,
+  'the image proxy must require HTTPS');
+assert.equal(validImageUrl('https://fdn2.gsmarena.com.evil.example/vv/bigpic/image.jpg'), false,
+  'the image proxy must reject lookalike hostnames');
+
+const csvOutput = buildCsv(rows);
+assert.match(csvOutput, /https:\/\/essimuuganda\.site\/api\/merchant-image\?src=https%3A%2F%2Ffdn2\.gsmarena\.com%2Fvv%2Fbigpic%2Fsamsung-galaxy-s7-edge\.jpg/,
+  'CSV feed must proxy GSM Arena fallback images through ESSIMU');
+assert.match(csvOutput, /https:\/\/example\.com\/oppo-reno17-pro\.jpg/,
+  'other product image URLs must remain unchanged');
+
 
 // Keep each accessory fallback tied to its exact supported phone model.
 const fallbackCases = [
