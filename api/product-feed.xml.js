@@ -1,4 +1,5 @@
 import productImageFallback from '../lib/product-image-fallbacks.js';
+import knownBrokenMerchantImages from '../lib/merchant-broken-images.js';
 
 // ============================================================
 // ESSIMU UGANDA — LIVE GOOGLE MERCHANT CENTER PRODUCT FEED
@@ -108,7 +109,7 @@ function buildFeedXml(products) {
     // the product sitemap. Never substitute a generic brand image: unmatched
     // models remain excluded until a real product photo is supplied.
     const image = p.image_url || productImageFallback({ ...p, category: 'phone' });
-    return image ? { ...p, feedImage: merchantImageUrl(image) } : null;
+    return image && !knownBrokenMerchantImages.has(image) ? { ...p, feedImage: merchantImageUrl(image) } : null;
   }).filter(Boolean);
 
   const items = eligible.map(p => {
