@@ -276,6 +276,8 @@
     try {
       if (window.merchantwidget && typeof window.merchantwidget.start === 'function') {
         window.merchantwidget.start({
+          merchant_id: 5946980965,
+          region: 'UG',
           position: 'LEFT_BOTTOM',
           sideMargin: 24,
           bottomMargin: 24,
