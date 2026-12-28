@@ -260,3 +260,32 @@
     });
   });
 })();
+
+// ------------------------------------------------------------
+// Google Merchant Center — Customer Reviews store widget
+// Optional sitewide widget; it never blocks checkout or navigation.
+// ------------------------------------------------------------
+(function () {
+  if (window.__essimuMerchantWidgetLoaded) return;
+  window.__essimuMerchantWidgetLoaded = true;
+  var script = document.createElement('script');
+  script.id = 'merchantWidgetScript';
+  script.src = 'https://www.gstatic.com/shopping/merchant/merchantwidget.js';
+  script.defer = true;
+  script.addEventListener('load', function () {
+    try {
+      if (window.merchantwidget && typeof window.merchantwidget.start === 'function') {
+        window.merchantwidget.start({
+          position: 'LEFT_BOTTOM',
+          sideMargin: 24,
+          bottomMargin: 24,
+          mobileSideMargin: 16,
+          mobileBottomMargin: 70
+        });
+      }
+    } catch (error) {
+      console.warn('Google Merchant Center store widget could not start.', error);
+    }
+  });
+  (document.head || document.documentElement).appendChild(script);
+})();
