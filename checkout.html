@@ -112,6 +112,52 @@ textarea{min-height:86px;resize:vertical}
     const fmt = n => 'UGX ' + Number(n||0).toLocaleString('en-UG');
     const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const itemsEl=document.getElementById('orderItems'), totalEl=document.getElementById('orderTotal'), form=document.getElementById('checkoutForm');
+    function googleEstimatedDeliveryDate(region) {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Kampala', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const part = key => parts.find(x => x.type === key)?.value;
+      const year = Number(part('year')), month = Number(part('month')), day = Number(part('day'));
+      const bufferDays = region === 'Kampala' ? 1 : 2;
+      return new Date(Date.UTC(year, month - 1, day + bufferDays)).toISOString().slice(0, 10);
+    }
+
+    function showGoogleCustomerReviewsOptIn(orderId, email, region) {
+      if (!orderId || !email) return;
+      const reviewData = {
+        merchant_id: 5946980965,
+        order_id: String(orderId),
+        email: String(email),
+        delivery_country: 'UG',
+        estimated_delivery_date: googleEstimatedDeliveryDate(region)
+      };
+      let rendered = false;
+      window.renderOptIn = function () {
+        if (rendered || !window.gapi || typeof window.gapi.load !== 'function') return;
+        rendered = true;
+        window.gapi.load('surveyoptin', function () {
+          if (window.gapi.surveyoptin && typeof window.gapi.surveyoptin.render === 'function') {
+            window.gapi.surveyoptin.render(reviewData);
+          }
+        });
+      };
+      if (window.gapi && typeof window.gapi.load === 'function') {
+        window.renderOptIn();
+        return;
+      }
+      let script = document.querySelector('script[data-essimu-google-reviews]');
+      if (!script) {
+        script = document.createElement('script');
+        script.async = true;
+        script.defer = true;
+        script.dataset.essimuGoogleReviews = 'true';
+        script.src = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
+        script.onerror = function () { console.warn('Google Customer Reviews could not be loaded.'); };
+        document.head.appendChild(script);
+      } else {
+        script.addEventListener('load', window.renderOptIn, { once: true });
+      }
+    }
     let validCart=[];
     if (!cart.length) { itemsEl.innerHTML='<p class="error">Your cart is empty. Return to the shop and add products first.</p>'; document.getElementById('submitOrder').disabled=true; }
     else {
@@ -138,6 +184,7 @@ textarea{min-height:86px;resize:vertical}
         const ref=data?.order_reference; const total=Number(data?.total_ugx||0);
         document.querySelector('.layout').innerHTML='<section class="panel"><h2 class="success">Order received</h2><p>Your order has been recorded successfully.</p><p style="font-size:22px;font-weight:800;margin:18px 0">Reference: '+esc(ref)+'</p><p>Total: <strong>'+fmt(total)+'</strong></p><p class="muted">ESSIMU Uganda will contact you to confirm availability, delivery and payment arrangements.</p><a class="btn" style="display:block;text-align:center;text-decoration:none" href="/">Continue shopping</a></section>';
         document.querySelector('.intro').textContent='Thank you for shopping with ESSIMU Uganda.';
+        showGoogleCustomerReviewsOptIn(ref, payload.p_customer_email, payload.p_delivery_region);
       } catch(err) {
         console.error('Checkout error',err);msg.textContent=err?.message||'We could not place your order. Please check your details or use WhatsApp to order.';msg.className='error';
         button.disabled=false;button.textContent='Place order';
