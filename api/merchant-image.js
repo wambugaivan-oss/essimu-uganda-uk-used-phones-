@@ -60,7 +60,7 @@ export default async function handler(req, res) {
     }
 
     if (!upstream || !upstream.ok) {
-      return res.status(502).send('Image source could not be retrieved');
+      return res.status(502).send('Image source could not be retrieved (upstream status ' + (upstream ? upstream.status : 'unknown') + ')');
     }
 
     const contentType = String(upstream.headers.get('content-type') || '')
