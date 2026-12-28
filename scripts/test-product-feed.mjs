@@ -78,7 +78,7 @@ assert.equal(knownBrokenMerchantImages.has('https://fdn2.gsmarena.com/vv/bigpic/
   'known 404 fallback images must be excluded from Merchant Center feeds');
 
 const csvOutput = buildCsv(rows);
-assert.match(csvOutput, /https:\/\/essimuuganda\.site\/api\/merchant-image\?src=https%3A%2F%2Ffdn2\.gsmarena\.com%2Fvv%2Fbigpic%2Fsamsung-galaxy-s7-edge\.jpg/,
+assert.match(csvOutput, /https:\/\/essimuuganda\.site\/api\/merchant-image\?src=https%3A%2F%2Ffdn2\.gsmarena\.com%2Fvv%2Fbigpic%2Fsamsung-galaxy-s23-ultra-5g\.jpg/,
   'CSV feed must proxy GSM Arena fallback images through ESSIMU');
 assert.match(csvOutput, /https:\/\/example\.com\/oppo-reno17-pro\.jpg/,
   'other product image URLs must remain unchanged');
