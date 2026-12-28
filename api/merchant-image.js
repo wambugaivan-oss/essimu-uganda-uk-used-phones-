@@ -21,10 +21,52 @@ function validImageUrl(value) {
   }
 }
 
+async function inspectSource(source) {
+  let target = source;
+  for (let redirects = 0; redirects <= 3; redirects++) {
+    const response = await fetch(target, {
+      method: 'GET',
+      redirect: 'manual',
+      signal: AbortSignal.timeout(12000),
+      headers: {
+        Accept: 'image/*,*/*;q=0.8',
+        Referer: 'https://www.gsmarena.com/',
+        'User-Agent': 'Mozilla/5.0 (compatible; EssimuProductImage/1.0; +https://essimuuganda.site/)'
+      }
+    });
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      const location = response.headers.get('location');
+      if (!location || redirects === 3) return { source, status: response.status, contentType: null };
+      target = new URL(location, target).toString();
+      if (!validImageUrl(target)) return { source, status: 'redirect-outside-approved-host', contentType: null };
+      continue;
+    }
+    const contentType = String(response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    try { await response.body?.cancel(); } catch (_) {}
+    return { source, status: response.status, contentType };
+  }
+  return { source, status: 'redirect-limit', contentType: null };
+}
+
 export default async function handler(req, res) {
   if (!['GET', 'HEAD'].includes(req.method)) {
     res.setHeader('Allow', 'GET, HEAD');
     return res.status(405).send('Method not allowed');
+  }
+
+  if (req.query && req.query.check === '1') {
+    let sources;
+    try { sources = JSON.parse(String(req.query.srcs || '[]')); } catch (_) {
+      return res.status(400).json({ error: 'Invalid source list' });
+    }
+    if (!Array.isArray(sources) || sources.length > 20 || !sources.every(validImageUrl)) {
+      return res.status(400).json({ error: 'Provide up to 20 approved GSM Arena image URLs' });
+    }
+    const results = await Promise.all(sources.map(source =>
+      inspectSource(source).catch(() => ({ source, status: 'fetch-error', contentType: null }))
+    ));
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ results });
   }
 
   const source = String((req.query && req.query.src) || '');
