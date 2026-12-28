@@ -1,4 +1,5 @@
 import productImageFallback from '../lib/product-image-fallbacks.js';
+import knownBrokenMerchantImages from '../lib/merchant-broken-images.js';
 
 // ============================================================
 // ESSIMU UGANDA — LIVE GOOGLE MERCHANT CENTER PRODUCT FEED
@@ -84,6 +85,17 @@ function specsLine(product) {
 // since this sandbox has no route to the live Supabase API to test that
 // part end-to-end — the transformation logic itself is fully verifiable
 // without it.
+function merchantImageUrl(image) {
+  try {
+    const parsed = new URL(image);
+    if (parsed.protocol === 'https:' && parsed.hostname === 'fdn2.gsmarena.com' &&
+        parsed.pathname.startsWith('/vv/bigpic/')) {
+      return SITE_URL + '/api/merchant-image?src=' + encodeURIComponent(parsed.toString());
+    }
+  } catch (_) {}
+  return image;
+}
+
 function buildFeedXml(products) {
   const eligible = (products || []).map(p => {
     if (!p || !Object.prototype.hasOwnProperty.call(BRAND_PAGE, p.brand)) return null;
@@ -97,7 +109,7 @@ function buildFeedXml(products) {
     // the product sitemap. Never substitute a generic brand image: unmatched
     // models remain excluded until a real product photo is supplied.
     const image = p.image_url || productImageFallback({ ...p, category: 'phone' });
-    return image ? { ...p, feedImage: image } : null;
+    return image && !knownBrokenMerchantImages.has(image) ? { ...p, feedImage: merchantImageUrl(image) } : null;
   }).filter(Boolean);
 
   const items = eligible.map(p => {
