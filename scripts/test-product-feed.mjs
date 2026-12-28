@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { buildFeedXml, buildFeedPageUrl, fetchFeedProducts } from '../api/product-feed.xml.js';
 import { buildCsv } from '../api/product-feed.csv.js';
 import { validImageUrl } from '../api/merchant-image.js';
+import knownBrokenMerchantImages from '../lib/merchant-broken-images.js';
 import productImageFallback from '../lib/product-image-fallbacks.js';
 
 const blogTemplate = readFileSync(new URL('../blog-post.html', import.meta.url), 'utf8');
@@ -26,7 +27,7 @@ for (let i = 0; i < accessoryBrands.length; i++) {
 
 const rows = [
   {
-    id: 10001, brand: 'Samsung', model: 'Galaxy S7 Edge', category: 'Phone',
+    id: 10001, brand: 'Samsung', model: 'Galaxy S23 Ultra', category: 'Phone',
     condition: 'Brand New', price: 350000, stock: 2, image_url: null,
     storage: '32GB', ram: '4GB'
   },
@@ -40,17 +41,17 @@ const rows = [
     condition: 'Brand New', price: 100000, stock: 1, image_url: null
   },
   {
-    id: 10004, brand: 'Samsung', model: 'Galaxy S7 Edge', category: 'Phone',
+    id: 10004, brand: 'Samsung', model: 'Galaxy S23 Ultra', category: 'Phone',
     condition: 'Brand New', price: 350000, stock: 0,
     image_url: 'https://example.com/s7.jpg'
   },
   {
-    id: 10005, brand: 'Samsung', model: 'Galaxy S7 Edge', category: 'Phone',
+    id: 10005, brand: 'Samsung', model: 'Galaxy S23 Ultra', category: 'Phone',
     condition: 'Brand New', price: 0, stock: 1,
     image_url: 'https://example.com/s7.jpg'
   },
   {
-    id: 10006, brand: 'Samsung', model: 'Galaxy S7 Edge', category: 'Laptop',
+    id: 10006, brand: 'Samsung', model: 'Galaxy S23 Ultra', category: 'Laptop',
     condition: 'Brand New', price: 350000, stock: 1,
     image_url: 'https://example.com/s7.jpg'
   }
@@ -65,7 +66,7 @@ assert.match(xml, /<title>Oppo Reno17 Pro<\/title>/, 'brand should not be duplic
 assert.doesNotMatch(xml, /Unmapped Prototype/, 'unmapped models must not receive invented imagery');
 assert.doesNotMatch(xml, /10004|10005|10006/, 'zero-stock, invalid-price and non-phone rows must be excluded');
 
-assert.equal(validImageUrl('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s7-edge.jpg'), true,
+assert.equal(validImageUrl('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg'), true,
   'the approved GSM Arena image path should be accepted');
 assert.equal(validImageUrl('https://example.com/image.jpg'), false,
   'the image proxy must reject unapproved hosts');
@@ -73,6 +74,8 @@ assert.equal(validImageUrl('http://fdn2.gsmarena.com/vv/bigpic/image.jpg'), fals
   'the image proxy must require HTTPS');
 assert.equal(validImageUrl('https://fdn2.gsmarena.com.evil.example/vv/bigpic/image.jpg'), false,
   'the image proxy must reject lookalike hostnames');
+assert.equal(knownBrokenMerchantImages.has('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s7-edge.jpg'), true,
+  'known 404 fallback images must be excluded from Merchant Center feeds');
 
 const csvOutput = buildCsv(rows);
 assert.match(csvOutput, /https:\/\/essimuuganda\.site\/api\/merchant-image\?src=https%3A%2F%2Ffdn2\.gsmarena\.com%2Fvv%2Fbigpic%2Fsamsung-galaxy-s7-edge\.jpg/,
