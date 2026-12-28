@@ -1,4 +1,5 @@
 import productImageFallback from '../lib/product-image-fallbacks.js';
+import knownBrokenMerchantImages from '../lib/merchant-broken-images.js';
 
 const SUPABASE_URL = 'https://ptlciktuhfmmbrgmowid.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_lBRCkzGE-erx7XgD3NhPag_3znsuUju';
@@ -46,7 +47,7 @@ function buildCsv(products) {
     if (category !== 'phone' || !['Brand New','UK Used'].includes(condition)) return null;
     if (p.id == null || !Number.isFinite(Number(p.price)) || Number(p.price) <= 0 || Number(p.stock) <= 0) return null;
     const image = p.image_url || productImageFallback({ ...p, category: 'phone' });
-    if (!image) return null;
+    if (!image || knownBrokenMerchantImages.has(image)) return null;
     const title = titleFor(p);
     const description = String(p.description || specsLine(p) || (title + ' (' + condition + ') — available at Essimu Uganda, William Street, Kampala.'));
     const link = SITE_URL + '/' + BRAND_PAGE[p.brand] + '#product-' + encodeURIComponent(p.id);
