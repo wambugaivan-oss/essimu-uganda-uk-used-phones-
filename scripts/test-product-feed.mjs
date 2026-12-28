@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildFeedXml, buildFeedPageUrl, fetchFeedProducts } from '../api/product-feed.xml.js';
+import { buildCsv } from '../api/product-feed.csv.js';
+import { validImageUrl } from '../api/merchant-image.js';
 import productImageFallback from '../lib/product-image-fallbacks.js';
 
 const blogTemplate = readFileSync(new URL('../blog-post.html', import.meta.url), 'utf8');
