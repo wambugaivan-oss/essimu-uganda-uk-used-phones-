@@ -74,7 +74,7 @@ assert.equal(validImageUrl('http://fdn2.gsmarena.com/vv/bigpic/image.jpg'), fals
   'the image proxy must require HTTPS');
 assert.equal(validImageUrl('https://fdn2.gsmarena.com.evil.example/vv/bigpic/image.jpg'), false,
   'the image proxy must reject lookalike hostnames');
-assert.equal(knownBrokenMerchantImages.has('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra-5g.jpg'), true,
+assert.equal(knownBrokenMerchantImages.has('https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s7-edge.jpg'), true,
   'known 404 fallback images must be excluded from Merchant Center feeds');
 
 const csvOutput = buildCsv(rows);
