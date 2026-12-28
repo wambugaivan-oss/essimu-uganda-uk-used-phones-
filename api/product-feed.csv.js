@@ -27,6 +27,16 @@ function titleFor(p) {
   else if (lowerModel.startsWith(lowerBrand + ' ')) titleModel = model.slice(brand.length + 1);
   return (brand + ' ' + titleModel).trim();
 }
+function merchantImageUrl(image) {
+  try {
+    const parsed = new URL(image);
+    if (parsed.protocol === 'https:' && parsed.hostname === 'fdn2.gsmarena.com' &&
+        parsed.pathname.startsWith('/vv/bigpic/')) {
+      return SITE_URL + '/api/merchant-image?src=' + encodeURIComponent(parsed.toString());
+    }
+  } catch (_) {}
+  return image;
+}
 function buildCsv(products) {
   const header = ['id','title','description','link','image_link','availability','price','brand','condition','google_product_category'];
   const rows = (products || []).map(p => {
@@ -41,7 +51,7 @@ function buildCsv(products) {
     const description = String(p.description || specsLine(p) || (title + ' (' + condition + ') — available at Essimu Uganda, William Street, Kampala.'));
     const link = SITE_URL + '/' + BRAND_PAGE[p.brand] + '#product-' + encodeURIComponent(p.id);
     return [
-      p.id, title, description, link, image, 'in stock', Number(p.price) + ' UGX',
+      p.id, title, description, link, merchantImageUrl(image), 'in stock', Number(p.price) + ' UGX',
       p.brand, condition === 'Brand New' ? 'new' : 'used', GOOGLE_PRODUCT_CATEGORY_MOBILE_PHONES
     ].map(csv).join(',');
   }).filter(Boolean);
