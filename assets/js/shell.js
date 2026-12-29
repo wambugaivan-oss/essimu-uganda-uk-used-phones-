@@ -223,7 +223,7 @@
 // Loads on every public page through this shared shell.
 // ------------------------------------------------------------
 (function () {
-  var ID = 'G-RWMTWGNH69';
+  var ID = 'G-4LVJRL1YMP';
   if (window.__essimuGa4Loaded) return;
   window.__essimuGa4Loaded = true;
   window.dataLayer = window.dataLayer || [];
