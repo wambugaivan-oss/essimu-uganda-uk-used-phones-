@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /api/product-feed.xml
+Allow: /api/merchant-image
 Disallow: /api/
 Disallow: /admin.html
 
